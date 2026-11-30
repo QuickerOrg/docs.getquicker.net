@@ -61,9 +61,18 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.50**；版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.51**；版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.51 · 语音输入与独立暂存区 {/* #2351 */}
+
+- [录制声音/语音识别](/v2/xaction/modules/recordsound#quicker-speech)和[脚本动作](/v2/script-action/api/speech)可在静音后结束识别，也可跨动作开始、结束或取消录音。常驻语音按钮能将每次识别的文字交给子程序或脚本处理。首次上传前需登录并同意，可在「基本工具」中撤回授权。
+- [本机动作暂存区](/v2/features/action-panel/action-drafts)可在主面板和独立窗口之间切换，也可通过功能快捷键、组合动作或脚本打开。
+- [文本窗口](/v2/xaction/modules/showtext)追加内容时可保留阅读位置、光标和选区。翻译语言代码、浏览器事件名和哈希算法恢复自定义输入。
+- [桌面录屏](/v2/features/screenshot/screen-recording)在录制期间静默处理音频回退，预览时可查看音轨故障。截图工具栏分组按钮的快捷键提示跟随当前操作。
+- 修复深色模式下动作直达词名称难以辨认的问题，缩小亮度调节提示的两侧留白并将数值居中。[直达词反馈 #692](https://github.com/QuickerOrg/Quicker2-issues/issues/692) · [亮度提示反馈 #691](https://github.com/QuickerOrg/Quicker2-issues/issues/691)
+- 回退前可先记下暂存区快捷键和窗口模式。[2.3.51 兼容提醒](/v2/migration/upgrade-and-rollback#drafts-and-speech-2351)
 
 ### 2.3.50 · 分组背景、规则复制与 AI 推理档位 {/* #2350 */}
 

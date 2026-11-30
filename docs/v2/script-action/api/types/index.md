@@ -57,6 +57,7 @@ sidebar_position: 1
 - [SelectManyResult](./selectmanyresult.md)
 - [SelectResult](./selectresult.md)
 - [SettingsPage](./settingspage.md)
+- [SpeechButtonOptions](./speechbuttonoptions.md)
 - [SysInfo](./sysinfo.md)
 - [Tab](./tab.md)
 - [TextResult](./textresult.md)

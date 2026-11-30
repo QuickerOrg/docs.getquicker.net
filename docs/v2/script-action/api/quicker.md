@@ -6,6 +6,8 @@ comments: false
 sidebar_position: 10
 ---
 
+用 `qk.Quicker.Command("showActionDrafts")` 可以直接打开[本机动作暂存区](/v2/features/action-panel/action-drafts)，窗口模式随本机偏好。
+
 {/* script-api:start */}
 
 Quicker 自身与账号服务（信息、命令、云端数据、临时分享、账号绑定加解密、一次性提醒）；调用其他动作见 qk.Actions。云端数据（GetCloud/SetCloud/RemoveCloud）按 Quicker 用户跨动作、跨设备共享。

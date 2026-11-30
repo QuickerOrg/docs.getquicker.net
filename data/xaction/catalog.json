@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-26 19:08:20",
+  "generatedAt": "2026-11-29 17:50:03",
   "moduleCount": 176,
   "legacyMappedModuleCount": 0,
   "migratedLegacyModuleCount": 0,
@@ -39707,6 +39707,94 @@
           "variableMode": "Input"
         },
         {
+          "key": "asrSilenceSeconds",
+          "name": "说话后静音秒数",
+          "type": "Number",
+          "description": "Quicker语音专用，范围0.3至10秒；未开口等待8秒，不影响旧录音的静音参数。",
+          "validForList": [
+            "asr_auto"
+          ],
+          "condition": "仅：asr_auto",
+          "defaultValue": "1.5",
+          "defaultValueRaw": 1.5,
+          "variableMode": "UseVarOrInput"
+        },
+        {
+          "key": "speechHandler",
+          "name": "文字处理子程序",
+          "type": "Text",
+          "description": "每次识别成功调用此子程序，传入文本参数text；关闭窗口后本步骤结束。",
+          "validForList": [
+            "asr_button"
+          ],
+          "condition": "仅：asr_button",
+          "defaultValue": "",
+          "required": true,
+          "variableMode": "UseVarOrInput"
+        },
+        {
+          "key": "speechButtonText",
+          "name": "按钮文字",
+          "type": "Text",
+          "description": "留空显示圆形话筒，填写后显示胶囊按钮；最多32字符。",
+          "validForList": [
+            "asr_button"
+          ],
+          "condition": "仅：asr_button",
+          "defaultValue": "",
+          "variableMode": "UseVarOrInput"
+        },
+        {
+          "key": "speechHint",
+          "name": "提示文字",
+          "type": "Text",
+          "description": "按钮下方的提示文字，可留空，最多200字符。",
+          "validForList": [
+            "asr_button"
+          ],
+          "condition": "仅：asr_button",
+          "defaultValue": "",
+          "variableMode": "UseVarOrInput"
+        },
+        {
+          "key": "speechSize",
+          "name": "按钮大小",
+          "type": "Integer",
+          "description": "按钮高度，32–96逻辑像素；默认48。",
+          "validForList": [
+            "asr_button"
+          ],
+          "condition": "仅：asr_button",
+          "defaultValue": "48",
+          "defaultValueRaw": 48,
+          "variableMode": "UseVarOrInput"
+        },
+        {
+          "key": "speechColor",
+          "name": "按钮主题色",
+          "type": "Text",
+          "description": "可留空使用Quicker蓝；颜色格式#RRGGBB。录音时通过外圈和话筒内部填充显示音量。",
+          "validForList": [
+            "asr_button"
+          ],
+          "condition": "仅：asr_button",
+          "defaultValue": "",
+          "variableMode": "UseVarOrInput"
+        },
+        {
+          "key": "speechToggle",
+          "name": "开关模式",
+          "type": "Boolean",
+          "description": "默认短按后自动结束、长按松开结束；开启后点一次开始，再点一次结束。",
+          "validForList": [
+            "asr_button"
+          ],
+          "condition": "仅：asr_button",
+          "defaultValue": "false",
+          "defaultValueRaw": false,
+          "variableMode": "UseVarOrInput"
+        },
+        {
           "key": "stopIfFail",
           "name": "失败后停止",
           "type": "Boolean",
@@ -39740,9 +39828,38 @@
           "type": "Text",
           "description": "获得的语音输入内容",
           "validForList": [
-            "short_voice_input"
+            "short_voice_input",
+            "asr_auto",
+            "asr_end",
+            "asr_toggle"
           ],
-          "condition": "仅：short_voice_input"
+          "condition": "仅：short_voice_input, asr_auto, asr_end, asr_toggle"
+        },
+        {
+          "key": "hasSpeechText",
+          "name": "有文字",
+          "type": "Boolean",
+          "description": "本次返回有效文字时为true。仅在此值为true时执行后续文字输入。",
+          "validForList": [
+            "asr_auto",
+            "asr_end",
+            "asr_toggle"
+          ],
+          "condition": "仅：asr_auto, asr_end, asr_toggle"
+        },
+        {
+          "key": "speechStatus",
+          "name": "语音状态",
+          "type": "Text",
+          "description": "started/completed/cancelled/busy/none/retained/no-speech/failed。是否成功表示命令成功，不代表返回了文字。",
+          "validForList": [
+            "asr_auto",
+            "asr_start",
+            "asr_end",
+            "asr_cancel",
+            "asr_toggle"
+          ],
+          "condition": "仅：asr_auto, asr_start, asr_end, asr_cancel, asr_toggle"
         },
         {
           "key": "error",
@@ -39753,6 +39870,21 @@
             "short_voice_input"
           ],
           "condition": "仅：short_voice_input"
+        },
+        {
+          "key": "errMessage",
+          "name": "错误消息",
+          "type": "Text",
+          "description": "步骤执行出错时的消息",
+          "validForList": [
+            "asr_auto",
+            "asr_start",
+            "asr_end",
+            "asr_cancel",
+            "asr_toggle",
+            "asr_button"
+          ],
+          "condition": "仅：asr_auto, asr_start, asr_end, asr_cancel, asr_toggle, asr_button"
         }
       ],
       "selections": {
@@ -39770,6 +39902,30 @@
             {
               "value": "short_voice_input",
               "name": "短语音输入"
+            },
+            {
+              "value": "asr_auto",
+              "name": "Quicker语音：自动结束并识别"
+            },
+            {
+              "value": "asr_start",
+              "name": "Quicker语音：开始录音"
+            },
+            {
+              "value": "asr_end",
+              "name": "Quicker语音：结束并识别"
+            },
+            {
+              "value": "asr_cancel",
+              "name": "Quicker语音：取消录音"
+            },
+            {
+              "value": "asr_toggle",
+              "name": "Quicker语音：切换录音"
+            },
+            {
+              "value": "asr_button",
+              "name": "Quicker语音：显示常驻按钮"
             }
           ]
         },
@@ -41635,6 +41791,10 @@
             {
               "value": "GetRecentActions",
               "name": "获取最近使用的动作列表"
+            },
+            {
+              "value": "showActionDrafts",
+              "name": "打开暂存区"
             }
           ]
         },
@@ -42499,10 +42659,6 @@
             {
               "value": "HMACSHA512",
               "name": "HMACSHA512"
-            },
-            {
-              "value": "MACTripleDES",
-              "name": "MACTripleDES"
             },
             {
               "value": "HMACMD5",
@@ -43559,6 +43715,21 @@
           "defaultValue": "false",
           "defaultValueRaw": false,
           "variableMode": "Input"
+        },
+        {
+          "key": "autoScrollWhenAppend",
+          "name": "追加时自动滚动",
+          "type": "Boolean",
+          "description": "关闭后，追加内容时保留阅读位置、光标和选区。",
+          "isAdvanced": true,
+          "validForList": [
+            "WAIT",
+            "NO_WAIT"
+          ],
+          "condition": "仅：WAIT, NO_WAIT",
+          "defaultValue": "true",
+          "defaultValueRaw": true,
+          "variableMode": "UseVarOrInput"
         },
         {
           "key": "showBuildInToolbar",

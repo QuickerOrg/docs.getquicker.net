@@ -105,8 +105,8 @@ string Translate(string text, string targetLanguage = "zh", string? sourceLangua
 | 参数声明 | 说明 |
 |---|---|
 | `string text` | 见本成员和所在域的说明。 |
-| `string targetLanguage = "zh"` | zh&#124;en&#124;ja&#124;ko。 取值：`zh`、`en`、`ja`、`ko`。 |
-| `string? sourceLanguage = null` | zh&#124;en&#124;ja&#124;ko；null 为自动检测。 取值：`zh`、`en`、`ja`、`ko`。 |
+| `string targetLanguage = "zh"` | 常用别名 zh&#124;en&#124;ja&#124;ko，也支持 es、pt-BR 等厂商语言代码。 取值：`zh`、`en`、`ja`、`ko`。也接受其他值，详见成员说明。 |
+| `string? sourceLanguage = null` | 常用别名 zh&#124;en&#124;ja&#124;ko 或厂商语言代码；null 为自动检测。 取值：`zh`、`en`、`ja`、`ko`。也接受其他值，详见成员说明。 |
 | `string? vendor = null` | quicker&#124;aliyun&#124;baidu&#124;tencent&#124;youdao&#124;caiyun&#124;xunfei&#124;xunfei2（讯飞 2 代）&#124;google；null 为默认（youdao）。 |
 | `int timeoutMs = 120000` | 单次超时毫秒（默认 120000；0 为只受动作超时约束）；超时报 TRANSLATE_TIMEOUT。 |
 

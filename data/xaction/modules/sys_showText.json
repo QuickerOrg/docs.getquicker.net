@@ -307,6 +307,21 @@
       "variableMode": "Input"
     },
     {
+      "key": "autoScrollWhenAppend",
+      "name": "追加时自动滚动",
+      "type": "Boolean",
+      "description": "关闭后，追加内容时保留阅读位置、光标和选区。",
+      "isAdvanced": true,
+      "validForList": [
+        "WAIT",
+        "NO_WAIT"
+      ],
+      "condition": "仅：WAIT, NO_WAIT",
+      "defaultValue": "true",
+      "defaultValueRaw": true,
+      "variableMode": "UseVarOrInput"
+    },
+    {
       "key": "showBuildInToolbar",
       "name": "显示内置工具栏",
       "type": "Boolean",

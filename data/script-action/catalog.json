@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "52f4959a192d90b55e323b4fd185d2954bb5c2c8",
-  "productVersion": "2.3.45+Branch.dev-v2.Sha.52f4959a192d90b55e323b4fd185d2954bb5c2c8.52f4959a192d90b55e323b4fd185d2954bb5c2c8",
-  "assemblySha256": "17dee57f048b37cba47e82dfe60bd2db10d1d7f4d2645cfcc4df29fe8eba6256",
+  "sourceCommit": "451610f8984fa9afa5e17309924cc1e8120a7e11",
+  "productVersion": "2.3.51+Branch.codex-docs-export-2351.Sha.451610f8984fa9afa5e17309924cc1e8120a7e11.451610f8984fa9afa5e17309924cc1e8120a7e11",
+  "assemblySha256": "35f950fce95d89b3957f0e1b15d076562dfdf224e4c4a4aaa3d5b403cbd026cb",
   "apiVersion": 1,
   "domains": [
     {
@@ -6469,7 +6469,7 @@
               "type": "string",
               "declaration": "string targetLanguage = \"zh\"",
               "optional": true,
-              "description": "zh|en|ja|ko。",
+              "description": "常用别名 zh|en|ja|ko，也支持 es、pt-BR 等厂商语言代码。",
               "values": {
                 "owner": "Ai.Translate",
                 "target": "targetLanguage",
@@ -6479,7 +6479,7 @@
                   "ja",
                   "ko"
                 ],
-                "open": false
+                "open": true
               }
             },
             {
@@ -6487,7 +6487,7 @@
               "type": "string?",
               "declaration": "string? sourceLanguage = null",
               "optional": true,
-              "description": "zh|en|ja|ko；null 为自动检测。",
+              "description": "常用别名 zh|en|ja|ko 或厂商语言代码；null 为自动检测。",
               "values": {
                 "owner": "Ai.Translate",
                 "target": "sourceLanguage",
@@ -6497,7 +6497,7 @@
                   "ja",
                   "ko"
                 ],
-                "open": false
+                "open": true
               }
             },
             {
@@ -8005,6 +8005,98 @@
           "returns": "PerfInfo",
           "description": "整机性能（只读）：CPU 占用（约 0.5 秒采样，调用阻塞约半秒）与物理内存已用/总量（字节）；开机时长请用 Sys.Info().UptimeMs。",
           "parameters": [],
+          "usesDesktopInput": false,
+          "cleanup": false
+        }
+      ]
+    },
+    {
+      "name": "Speech",
+      "description": "Quicker云端语音识别，共用全局录音和桌面指示。首次须同意上传；文本方法返回最终文字，无文字返回空字符串，失败报SOUND_FAILED。",
+      "methods": [
+        {
+          "key": "Speech.Recognize",
+          "name": "Recognize",
+          "signature": "string Recognize(double silenceSeconds = 1.5)",
+          "returns": "string",
+          "description": "开始录音，说话后静音结束并返回最终文字；未开口等待8秒，采集最长118秒。",
+          "parameters": [
+            {
+              "name": "silenceSeconds",
+              "type": "double",
+              "declaration": "double silenceSeconds = 1.5",
+              "optional": true,
+              "description": "说话后静音秒数，0.3–10之间的有限值，默认1.5秒。",
+              "values": null
+            }
+          ],
+          "usesDesktopInput": false,
+          "cleanup": false
+        },
+        {
+          "key": "Speech.Start",
+          "name": "Start",
+          "signature": "void Start()",
+          "returns": "void",
+          "description": "开始全局录音，设备就绪后返回；脚本结束后仍继续，由End或Cancel控制。118秒后停止采集并等待手动提交。",
+          "parameters": [],
+          "usesDesktopInput": false,
+          "cleanup": false
+        },
+        {
+          "key": "Speech.End",
+          "name": "End",
+          "signature": "string End()",
+          "returns": "string",
+          "description": "结束当前录音并等待文字，或人工重试保留的失败录音；无会话报SOUND_FAILED。停止脚本仅退出等待。",
+          "parameters": [],
+          "usesDesktopInput": false,
+          "cleanup": false
+        },
+        {
+          "key": "Speech.Cancel",
+          "name": "Cancel",
+          "signature": "void Cancel()",
+          "returns": "void",
+          "description": "取消并删除当前录音，无录音时无操作；停止后的finally中仅取消本次脚本最近绑定的会话，不误停后来录音。",
+          "parameters": [],
+          "usesDesktopInput": false,
+          "cleanup": true
+        },
+        {
+          "key": "Speech.Toggle",
+          "name": "Toggle",
+          "signature": "string Toggle()",
+          "returns": "string",
+          "description": "无会话则开始并返回空字符串；录音中结束并返回文字；准备中取消；收尾、上传或失败保留时提示繁忙。同热键使用须允许动作多实例。",
+          "parameters": [],
+          "usesDesktopInput": false,
+          "cleanup": false
+        },
+        {
+          "key": "Speech.ShowButton",
+          "name": "ShowButton",
+          "signature": "void ShowButton(Action<string> onText, SpeechButtonOptions? options = null)",
+          "returns": "void",
+          "description": "显示不抢焦点的常驻语音按钮，直到窗口关闭；每次识别完成在原脚本线程调用处理函数，重复文字也会调用。识别和处理串行执行，处理失败保留文字供重试。需为常驻使用配置合适的动作时限。",
+          "parameters": [
+            {
+              "name": "onText",
+              "type": "Action<string>",
+              "declaration": "Action<string> onText",
+              "optional": false,
+              "description": "本次文字的处理函数；可以调用其他qk方法，不可在其中再次ShowButton。",
+              "values": null
+            },
+            {
+              "name": "options",
+              "type": "SpeechButtonOptions?",
+              "declaration": "SpeechButtonOptions? options = null",
+              "optional": true,
+              "description": "按钮文字、提示、大小、空闲主题色和开关模式。",
+              "values": null
+            }
+          ],
           "usesDesktopInput": false,
           "cleanup": false
         }
@@ -10120,6 +10212,46 @@
       "methods": []
     },
     {
+      "name": "SpeechButtonOptions",
+      "description": "常驻语音按钮外观设置，仅本次运行有效，不能返回或写入State。",
+      "constructors": [
+        "SpeechButtonOptions(string? Text = null, string? Hint = null, int Size = 48, string? Color = null, bool ToggleMode = false)"
+      ],
+      "properties": [
+        {
+          "name": "Text",
+          "type": "string?",
+          "description": "按钮文字；null显示圆形话筒，填写后显示胶囊按钮，最多32字符。",
+          "writable": true
+        },
+        {
+          "name": "Hint",
+          "type": "string?",
+          "description": "按钮下方的提示文字，可留空，最多200字符。",
+          "writable": true
+        },
+        {
+          "name": "Size",
+          "type": "int",
+          "description": "按钮高度，32–96个WPF逻辑像素，默认48。",
+          "writable": true
+        },
+        {
+          "name": "Color",
+          "type": "string?",
+          "description": "空闲主题色，null使用默认色，或填写#RRGGBB；不能关闭录音状态指示。",
+          "writable": true
+        },
+        {
+          "name": "ToggleMode",
+          "type": "bool",
+          "description": "默认短按后自动结束、长按松开结束；true改为点一次开始、再点一次结束。",
+          "writable": true
+        }
+      ],
+      "methods": []
+    },
+    {
       "name": "SysInfo",
       "description": "系统信息。",
       "constructors": [
@@ -11194,7 +11326,7 @@
         "ja",
         "ko"
       ],
-      "open": false
+      "open": true
     },
     {
       "owner": "Ai.Translate",
@@ -11205,7 +11337,7 @@
         "ja",
         "ko"
       ],
-      "open": false
+      "open": true
     },
     {
       "owner": "ChatMessage",

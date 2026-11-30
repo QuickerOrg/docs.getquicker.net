@@ -25,6 +25,8 @@ legacyContentUpdatedAt: "2024-08-20T01:16:01.000Z"
 
 换 **类型** 后只显示该操作需要的参数。常见组合：先 **显示面板**，稍等再 **加载动作页**，把面板切到指定页。
 
+选择「打开暂存区」，可按本机保存的窗口模式打开[本机动作暂存区](/v2/features/action-panel/action-drafts)。
+
 <ModuleParamPreview moduleKey="sys:quickeroperations" />
 
 ## 设置页与悬浮分组管理 {/* #management-2325 */}

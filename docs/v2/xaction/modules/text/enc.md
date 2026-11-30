@@ -41,7 +41,7 @@ legacyContentUpdatedAt: "2023-06-09T12:24:24.000Z"
 
 **公钥/私钥**：仅 RSA。XML 格式，加密用公钥、解密用私钥。
 
-**算法**：哈希选 MD5 / SHA1 / SHA256 / SHA384 / SHA512；HMAC 另有一套算法列表。
+**算法**：普通哈希可从列表选择，也可输入当前运行环境支持的非键控哈希算法名称。需要密钥时，选择「键控哈希 HMAC」及其对应算法。
 
 <ModuleParamPreview
   moduleKey="sys:enc"

@@ -33,6 +33,7 @@ sidebar_position: 1
 - [qk.Quicker：Quicker 服务](./quicker.md)
 - [qk.Text：文本工具](./text.md)
 - [qk.Sys：系统](./sys.md)
+- [qk.Speech：语音输入](./speech.md)
 - [qk.Steps：组合动作步骤](./steps.md)
 
 - [公共类型](./types/index.md)

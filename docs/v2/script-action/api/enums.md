@@ -52,8 +52,8 @@ sidebar_position: 10
 | `Apps.Run` | `app` | `word`、`excel`、`ppt`、`wps`、`et`、`wpp`、`visio`、`wordOrWps`、`excelOrEt`、`pptOrWpp`、`photoshop`、`illustrator`、`autocad`、`rhino` | 是，见成员说明 |
 | `Apps.RunOfficeCommand` | `app` | `word`、`excel`、`ppt`、`wps`、`et`、`wpp`、`visio`、`wordOrWps`、`excelOrEt`、`pptOrWpp` | 否 |
 | `BridgeTarget` | `Kind` | `wps`、`et`、`wpp` | 否 |
-| `Ai.Translate` | `targetLanguage` | `zh`、`en`、`ja`、`ko` | 否 |
-| `Ai.Translate` | `sourceLanguage` | `zh`、`en`、`ja`、`ko` | 否 |
+| `Ai.Translate` | `targetLanguage` | `zh`、`en`、`ja`、`ko` | 是，见成员说明 |
+| `Ai.Translate` | `sourceLanguage` | `zh`、`en`、`ja`、`ko` | 是，见成员说明 |
 | `ChatMessage` | `Role` | `user`、`assistant` | 否 |
 | `Uia.Act` | `action` | `invoke`、`click`、`toggle`、`check`、`uncheck`、`expand`、`collapse`、`select`、`focus`、`scroll` | 否 |
 | `Uia.Find` | `controlType` |  | 是，见成员说明 |

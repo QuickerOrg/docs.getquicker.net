@@ -1,33 +1,1189 @@
 {
   "schemaVersion": 1,
   "baselineCreated": false,
-  "fromGeneratedAt": "2026-11-22 17:10:45",
-  "toGeneratedAt": "2026-11-26 19:08:20",
+  "fromGeneratedAt": "2026-11-26 19:08:20",
+  "toGeneratedAt": "2026-11-29 17:50:03",
   "summary": {
     "addedModules": 0,
     "removedModules": 0,
-    "changedModules": 6
+    "changedModules": 4
   },
   "addedModules": [],
   "removedModules": [],
   "changedModules": [
     {
-      "key": "sys:ai",
-      "name": "AI 调用",
+      "key": "sys:recordSound",
+      "name": "录制声音/语音识别",
       "changedFields": [],
       "inputs": {
         "added": [
           {
-            "key": "reasoningEffort",
-            "name": "推理强度",
-            "type": "Enum",
-            "description": "跟随模型默认保持现有行为；自动不发送推理参数。其它档位覆盖模型默认值，须由实际模型支持；Extra/Max 可兼容映射，不支持且无法映射时执行失败。",
+            "key": "asrSilenceSeconds",
+            "name": "说话后静音秒数",
+            "type": "Number",
+            "description": "Quicker语音专用，范围0.3至10秒；未开口等待8秒，不影响旧录音的静音参数。",
+            "validForList": [
+              "asr_auto"
+            ],
+            "condition": "仅：asr_auto",
+            "defaultValue": "1.5",
+            "defaultValueRaw": 1.5,
+            "variableMode": "UseVarOrInput"
+          },
+          {
+            "key": "speechHandler",
+            "name": "文字处理子程序",
+            "type": "Text",
+            "description": "每次识别成功调用此子程序，传入文本参数text；关闭窗口后本步骤结束。",
+            "validForList": [
+              "asr_button"
+            ],
+            "condition": "仅：asr_button",
+            "defaultValue": "",
+            "required": true,
+            "variableMode": "UseVarOrInput"
+          },
+          {
+            "key": "speechButtonText",
+            "name": "按钮文字",
+            "type": "Text",
+            "description": "留空显示圆形话筒，填写后显示胶囊按钮；最多32字符。",
+            "validForList": [
+              "asr_button"
+            ],
+            "condition": "仅：asr_button",
+            "defaultValue": "",
+            "variableMode": "UseVarOrInput"
+          },
+          {
+            "key": "speechHint",
+            "name": "提示文字",
+            "type": "Text",
+            "description": "按钮下方的提示文字，可留空，最多200字符。",
+            "validForList": [
+              "asr_button"
+            ],
+            "condition": "仅：asr_button",
+            "defaultValue": "",
+            "variableMode": "UseVarOrInput"
+          },
+          {
+            "key": "speechSize",
+            "name": "按钮大小",
+            "type": "Integer",
+            "description": "按钮高度，32–96逻辑像素；默认48。",
+            "validForList": [
+              "asr_button"
+            ],
+            "condition": "仅：asr_button",
+            "defaultValue": "48",
+            "defaultValueRaw": 48,
+            "variableMode": "UseVarOrInput"
+          },
+          {
+            "key": "speechColor",
+            "name": "按钮主题色",
+            "type": "Text",
+            "description": "可留空使用Quicker蓝；颜色格式#RRGGBB。录音时通过外圈和话筒内部填充显示音量。",
+            "validForList": [
+              "asr_button"
+            ],
+            "condition": "仅：asr_button",
+            "defaultValue": "",
+            "variableMode": "UseVarOrInput"
+          },
+          {
+            "key": "speechToggle",
+            "name": "开关模式",
+            "type": "Boolean",
+            "description": "默认短按后自动结束、长按松开结束；开启后点一次开始，再点一次结束。",
+            "validForList": [
+              "asr_button"
+            ],
+            "condition": "仅：asr_button",
+            "defaultValue": "false",
+            "defaultValueRaw": false,
+            "variableMode": "UseVarOrInput"
+          }
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "outputs": {
+        "added": [
+          {
+            "key": "hasSpeechText",
+            "name": "有文字",
+            "type": "Boolean",
+            "description": "本次返回有效文字时为true。仅在此值为true时执行后续文字输入。",
+            "validForList": [
+              "asr_auto",
+              "asr_end",
+              "asr_toggle"
+            ],
+            "condition": "仅：asr_auto, asr_end, asr_toggle"
+          },
+          {
+            "key": "speechStatus",
+            "name": "语音状态",
+            "type": "Text",
+            "description": "started/completed/cancelled/busy/none/retained/no-speech/failed。是否成功表示命令成功，不代表返回了文字。",
+            "validForList": [
+              "asr_auto",
+              "asr_start",
+              "asr_end",
+              "asr_cancel",
+              "asr_toggle"
+            ],
+            "condition": "仅：asr_auto, asr_start, asr_end, asr_cancel, asr_toggle"
+          },
+          {
+            "key": "errMessage",
+            "name": "错误消息",
+            "type": "Text",
+            "description": "步骤执行出错时的消息",
+            "validForList": [
+              "asr_auto",
+              "asr_start",
+              "asr_end",
+              "asr_cancel",
+              "asr_toggle",
+              "asr_button"
+            ],
+            "condition": "仅：asr_auto, asr_start, asr_end, asr_cancel, asr_toggle, asr_button"
+          }
+        ],
+        "removed": [],
+        "changed": [
+          {
+            "key": "speechContent",
+            "before": {
+              "key": "speechContent",
+              "name": "语音文字内容",
+              "type": "Text",
+              "description": "获得的语音输入内容",
+              "validForList": [
+                "short_voice_input"
+              ],
+              "condition": "仅：short_voice_input"
+            },
+            "after": {
+              "key": "speechContent",
+              "name": "语音文字内容",
+              "type": "Text",
+              "description": "获得的语音输入内容",
+              "validForList": [
+                "short_voice_input",
+                "asr_auto",
+                "asr_end",
+                "asr_toggle"
+              ],
+              "condition": "仅：short_voice_input, asr_auto, asr_end, asr_toggle"
+            }
+          }
+        ]
+      },
+      "selectionsChanged": true,
+      "selections": {
+        "before": {
+          "operation": {
+            "name": "操作类型",
+            "items": [
+              {
+                "value": "record",
+                "name": "录制外部声音"
+              },
+              {
+                "value": "record_internal",
+                "name": "录制正在播放的声音"
+              },
+              {
+                "value": "short_voice_input",
+                "name": "短语音输入"
+              }
+            ]
+          },
+          "waveFormat": {
+            "name": "采样率和声道",
+            "items": [
+              {
+                "value": "8000|1",
+                "name": "单声道，8 kHz"
+              },
+              {
+                "value": "16000|1",
+                "name": "单声道，16 kHz"
+              },
+              {
+                "value": "22050|1",
+                "name": "单声道，22.05 kHz"
+              },
+              {
+                "value": "32000|1",
+                "name": "单声道，32 kHz"
+              },
+              {
+                "value": "44100|1",
+                "name": "单声道，44.1 kHz"
+              },
+              {
+                "value": "8000|2",
+                "name": "双声道，8 kHz"
+              },
+              {
+                "value": "16000|2",
+                "name": "双声道，16 kHz"
+              },
+              {
+                "value": "22050|2",
+                "name": "双声道，22.05 kHz"
+              },
+              {
+                "value": "32000|2",
+                "name": "双声道，32 kHz"
+              },
+              {
+                "value": "44100|2",
+                "name": "双声道，44.1 kHz"
+              }
+            ]
+          }
+        },
+        "after": {
+          "operation": {
+            "name": "操作类型",
+            "items": [
+              {
+                "value": "record",
+                "name": "录制外部声音"
+              },
+              {
+                "value": "record_internal",
+                "name": "录制正在播放的声音"
+              },
+              {
+                "value": "short_voice_input",
+                "name": "短语音输入"
+              },
+              {
+                "value": "asr_auto",
+                "name": "Quicker语音：自动结束并识别"
+              },
+              {
+                "value": "asr_start",
+                "name": "Quicker语音：开始录音"
+              },
+              {
+                "value": "asr_end",
+                "name": "Quicker语音：结束并识别"
+              },
+              {
+                "value": "asr_cancel",
+                "name": "Quicker语音：取消录音"
+              },
+              {
+                "value": "asr_toggle",
+                "name": "Quicker语音：切换录音"
+              },
+              {
+                "value": "asr_button",
+                "name": "Quicker语音：显示常驻按钮"
+              }
+            ]
+          },
+          "waveFormat": {
+            "name": "采样率和声道",
+            "items": [
+              {
+                "value": "8000|1",
+                "name": "单声道，8 kHz"
+              },
+              {
+                "value": "16000|1",
+                "name": "单声道，16 kHz"
+              },
+              {
+                "value": "22050|1",
+                "name": "单声道，22.05 kHz"
+              },
+              {
+                "value": "32000|1",
+                "name": "单声道，32 kHz"
+              },
+              {
+                "value": "44100|1",
+                "name": "单声道，44.1 kHz"
+              },
+              {
+                "value": "8000|2",
+                "name": "双声道，8 kHz"
+              },
+              {
+                "value": "16000|2",
+                "name": "双声道，16 kHz"
+              },
+              {
+                "value": "22050|2",
+                "name": "双声道，22.05 kHz"
+              },
+              {
+                "value": "32000|2",
+                "name": "双声道，32 kHz"
+              },
+              {
+                "value": "44100|2",
+                "name": "双声道，44.1 kHz"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "sys:quickeroperations",
+      "name": "Quicker操作",
+      "changedFields": [],
+      "inputs": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "outputs": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "selectionsChanged": true,
+      "selections": {
+        "before": {
+          "type": {
+            "name": "类型",
+            "items": [
+              {
+                "value": "showPanel",
+                "name": "显示面板"
+              },
+              {
+                "value": "showSearch",
+                "name": "显示搜索框"
+              },
+              {
+                "value": "closeSearch",
+                "name": "关闭搜索框"
+              },
+              {
+                "value": "showCircleMenu",
+                "name": "显示轮盘菜单 (点击)"
+              },
+              {
+                "value": "showTextSelectionToolbar",
+                "name": "显示选中文本工具条"
+              },
+              {
+                "value": "togglePause",
+                "name": "禁用/启用"
+              },
+              {
+                "value": "runLastAction",
+                "name": "运行最后使用的动作"
+              },
+              {
+                "value": "startAppVoiceInput",
+                "name": "启动App语音输入"
+              },
+              {
+                "value": "stopAllActions",
+                "name": "停止运行中的动作"
+              },
+              {
+                "value": "reinstallMouseHook",
+                "name": "重新加载键鼠挂钩"
+              },
+              {
+                "value": "ResetKeyboard",
+                "name": "重置键盘状态"
+              },
+              {
+                "value": "showDashboardWindow",
+                "name": "显示仪表盘窗口"
+              },
+              {
+                "value": "showConfigWindow",
+                "name": "显示设置窗口"
+              },
+              {
+                "value": "showExeSettingWindow",
+                "name": "显示场景、动作与触发管理窗口"
+              },
+              {
+                "value": "closeAllFloatWindow",
+                "name": "关闭所有悬浮按钮"
+              },
+              {
+                "value": "loadProfile",
+                "name": "加载动作页"
+              },
+              {
+                "value": "loadExeProfiles",
+                "name": "加载场景动作（锁定切换）"
+              },
+              {
+                "value": "loadExeProfilesNoLock",
+                "name": "加载场景动作（不锁定切换）"
+              },
+              {
+                "value": "ToggleLockPanel",
+                "name": "锁定/解锁 动作页自动切换"
+              },
+              {
+                "value": "editAction",
+                "name": "编辑动作"
+              },
+              {
+                "value": "RestartQuicker",
+                "name": "重启Quicker"
+              },
+              {
+                "value": "SetPushActiveClient",
+                "name": "推送服务：设置为活动客户端"
+              },
+              {
+                "value": "StartSearchWithAction",
+                "name": "使用当前动作进行实时搜索"
+              },
+              {
+                "value": "SearchWithCertainAction",
+                "name": "使用指定动作进行实时搜索"
+              },
+              {
+                "value": "operation_show_context_menu",
+                "name": "显示剪贴板上下文菜单"
+              },
+              {
+                "value": "LoadSkin",
+                "name": "加载外观/切换主题(专业版功能)"
+              },
+              {
+                "value": "ExitQuicker",
+                "name": "退出Quicker"
+              },
+              {
+                "value": "FloatAction",
+                "name": "悬浮动作(专业版功能)"
+              },
+              {
+                "value": "ToggleFloatButtons",
+                "name": "切换所有悬浮按钮显示"
+              },
+              {
+                "value": "ShowHideImageWindows",
+                "name": "显示或隐藏所有图片窗口"
+              },
+              {
+                "value": "RemoveAction",
+                "name": "删除当前动作"
+              },
+              {
+                "value": "GetActionInfo",
+                "name": "根据ID获取动作信息"
+              },
+              {
+                "value": "GetLastEditedAction",
+                "name": "获取最后打开编辑器的动作"
+              },
+              {
+                "value": "showFloatingGroupManager",
+                "name": "打开悬浮分组管理"
+              },
+              {
+                "value": "GetRecentActions",
+                "name": "获取最近使用的动作列表"
+              }
+            ]
+          },
+          "theme": {
+            "name": "主题模式",
+            "items": [
+              {
+                "value": "",
+                "name": "不改变"
+              },
+              {
+                "value": "auto",
+                "name": "跟随Windows"
+              },
+              {
+                "value": "light",
+                "name": "浅色"
+              },
+              {
+                "value": "dark",
+                "name": "暗色"
+              },
+              {
+                "value": "toggle",
+                "name": "切换浅色和暗色"
+              }
+            ]
+          },
+          "viewMode": {
+            "name": "显示状态",
+            "items": [
+              {
+                "value": "HideAll",
+                "name": "隐藏全部"
+              },
+              {
+                "value": "ByProcess",
+                "name": "自动(按关联进程切换)"
+              },
+              {
+                "value": "ShowAll",
+                "name": "显示全部"
+              },
+              {
+                "value": "ToggleHideAndAuto",
+                "name": "切换隐藏和自动"
+              }
+            ]
+          }
+        },
+        "after": {
+          "type": {
+            "name": "类型",
+            "items": [
+              {
+                "value": "showPanel",
+                "name": "显示面板"
+              },
+              {
+                "value": "showSearch",
+                "name": "显示搜索框"
+              },
+              {
+                "value": "closeSearch",
+                "name": "关闭搜索框"
+              },
+              {
+                "value": "showCircleMenu",
+                "name": "显示轮盘菜单 (点击)"
+              },
+              {
+                "value": "showTextSelectionToolbar",
+                "name": "显示选中文本工具条"
+              },
+              {
+                "value": "togglePause",
+                "name": "禁用/启用"
+              },
+              {
+                "value": "runLastAction",
+                "name": "运行最后使用的动作"
+              },
+              {
+                "value": "startAppVoiceInput",
+                "name": "启动App语音输入"
+              },
+              {
+                "value": "stopAllActions",
+                "name": "停止运行中的动作"
+              },
+              {
+                "value": "reinstallMouseHook",
+                "name": "重新加载键鼠挂钩"
+              },
+              {
+                "value": "ResetKeyboard",
+                "name": "重置键盘状态"
+              },
+              {
+                "value": "showDashboardWindow",
+                "name": "显示仪表盘窗口"
+              },
+              {
+                "value": "showConfigWindow",
+                "name": "显示设置窗口"
+              },
+              {
+                "value": "showExeSettingWindow",
+                "name": "显示场景、动作与触发管理窗口"
+              },
+              {
+                "value": "closeAllFloatWindow",
+                "name": "关闭所有悬浮按钮"
+              },
+              {
+                "value": "loadProfile",
+                "name": "加载动作页"
+              },
+              {
+                "value": "loadExeProfiles",
+                "name": "加载场景动作（锁定切换）"
+              },
+              {
+                "value": "loadExeProfilesNoLock",
+                "name": "加载场景动作（不锁定切换）"
+              },
+              {
+                "value": "ToggleLockPanel",
+                "name": "锁定/解锁 动作页自动切换"
+              },
+              {
+                "value": "editAction",
+                "name": "编辑动作"
+              },
+              {
+                "value": "RestartQuicker",
+                "name": "重启Quicker"
+              },
+              {
+                "value": "SetPushActiveClient",
+                "name": "推送服务：设置为活动客户端"
+              },
+              {
+                "value": "StartSearchWithAction",
+                "name": "使用当前动作进行实时搜索"
+              },
+              {
+                "value": "SearchWithCertainAction",
+                "name": "使用指定动作进行实时搜索"
+              },
+              {
+                "value": "operation_show_context_menu",
+                "name": "显示剪贴板上下文菜单"
+              },
+              {
+                "value": "LoadSkin",
+                "name": "加载外观/切换主题(专业版功能)"
+              },
+              {
+                "value": "ExitQuicker",
+                "name": "退出Quicker"
+              },
+              {
+                "value": "FloatAction",
+                "name": "悬浮动作(专业版功能)"
+              },
+              {
+                "value": "ToggleFloatButtons",
+                "name": "切换所有悬浮按钮显示"
+              },
+              {
+                "value": "ShowHideImageWindows",
+                "name": "显示或隐藏所有图片窗口"
+              },
+              {
+                "value": "RemoveAction",
+                "name": "删除当前动作"
+              },
+              {
+                "value": "GetActionInfo",
+                "name": "根据ID获取动作信息"
+              },
+              {
+                "value": "GetLastEditedAction",
+                "name": "获取最后打开编辑器的动作"
+              },
+              {
+                "value": "showFloatingGroupManager",
+                "name": "打开悬浮分组管理"
+              },
+              {
+                "value": "GetRecentActions",
+                "name": "获取最近使用的动作列表"
+              },
+              {
+                "value": "showActionDrafts",
+                "name": "打开暂存区"
+              }
+            ]
+          },
+          "theme": {
+            "name": "主题模式",
+            "items": [
+              {
+                "value": "",
+                "name": "不改变"
+              },
+              {
+                "value": "auto",
+                "name": "跟随Windows"
+              },
+              {
+                "value": "light",
+                "name": "浅色"
+              },
+              {
+                "value": "dark",
+                "name": "暗色"
+              },
+              {
+                "value": "toggle",
+                "name": "切换浅色和暗色"
+              }
+            ]
+          },
+          "viewMode": {
+            "name": "显示状态",
+            "items": [
+              {
+                "value": "HideAll",
+                "name": "隐藏全部"
+              },
+              {
+                "value": "ByProcess",
+                "name": "自动(按关联进程切换)"
+              },
+              {
+                "value": "ShowAll",
+                "name": "显示全部"
+              },
+              {
+                "value": "ToggleHideAndAuto",
+                "name": "切换隐藏和自动"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "sys:enc",
+      "name": "加密/解密/哈希",
+      "changedFields": [],
+      "inputs": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "outputs": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "selectionsChanged": true,
+      "selections": {
+        "before": {
+          "operation": {
+            "name": "操作类型",
+            "items": [
+              {
+                "value": "enc_des",
+                "name": "DES 加密"
+              },
+              {
+                "value": "dec_des",
+                "name": "DES 解密"
+              },
+              {
+                "value": "enc_aes",
+                "name": "AES 加密"
+              },
+              {
+                "value": "dec_aes",
+                "name": "AES 解密"
+              },
+              {
+                "value": "enc_rsa",
+                "name": "RSA 加密"
+              },
+              {
+                "value": "dec_rsa",
+                "name": "RSA 解密"
+              },
+              {
+                "value": "hash_hmac",
+                "name": "键控哈希 HMAC"
+              },
+              {
+                "value": "hash",
+                "name": "哈希（MD5、SHA1等）"
+              },
+              {
+                "value": "local_enc",
+                "name": "自用加密"
+              },
+              {
+                "value": "local_dec",
+                "name": "自用解密"
+              }
+            ]
+          },
+          "inputContentType": {
+            "name": "输入内容类型",
+            "items": [
+              {
+                "value": "text",
+                "name": "文本"
+              },
+              {
+                "value": "base64",
+                "name": "Base64编码"
+              },
+              {
+                "value": "hex",
+                "name": "十六进制编码"
+              }
+            ]
+          },
+          "keyContentType": {
+            "name": "密钥内容类型",
+            "items": [
+              {
+                "value": "text",
+                "name": "文本"
+              },
+              {
+                "value": "base64",
+                "name": "Base64编码"
+              },
+              {
+                "value": "hex",
+                "name": "十六进制编码"
+              }
+            ]
+          },
+          "ivContentType": {
+            "name": "初始化向量IV内容类型",
+            "items": [
+              {
+                "value": "text",
+                "name": "文本"
+              },
+              {
+                "value": "base64",
+                "name": "Base64编码"
+              },
+              {
+                "value": "hex",
+                "name": "十六进制编码"
+              }
+            ]
+          },
+          "hashType": {
+            "name": "算法",
+            "items": [
+              {
+                "value": "MD5",
+                "name": "MD5"
+              },
+              {
+                "value": "SHA1",
+                "name": "SHA1"
+              },
+              {
+                "value": "SHA256",
+                "name": "SHA256"
+              },
+              {
+                "value": "SHA384",
+                "name": "SHA384"
+              },
+              {
+                "value": "SHA512",
+                "name": "SHA512"
+              }
+            ]
+          },
+          "hmacAlgorithm": {
+            "name": "算法",
+            "items": [
+              {
+                "value": "HMACSHA1",
+                "name": "HMACSHA1"
+              },
+              {
+                "value": "HMACSHA256",
+                "name": "HMACSHA256"
+              },
+              {
+                "value": "HMACSHA384",
+                "name": "HMACSHA384"
+              },
+              {
+                "value": "HMACSHA512",
+                "name": "HMACSHA512"
+              },
+              {
+                "value": "MACTripleDES",
+                "name": "MACTripleDES"
+              },
+              {
+                "value": "HMACMD5",
+                "name": "HMACMD5"
+              }
+            ]
+          },
+          "cipherMode": {
+            "name": "运算模式",
+            "items": [
+              {
+                "value": "CBC",
+                "name": "CBC(密码块链，默认)"
+              },
+              {
+                "value": "CFB",
+                "name": "CFB(加密反馈)"
+              },
+              {
+                "value": "CTS",
+                "name": "CTS(密文窃取)"
+              },
+              {
+                "value": "ECB",
+                "name": "ECB(电子密码本)"
+              },
+              {
+                "value": "OFB",
+                "name": "OFB(输出反馈)"
+              }
+            ]
+          },
+          "paddingMode": {
+            "name": "填充模式",
+            "items": [
+              {
+                "value": "PKCS7",
+                "name": "PKCS7"
+              },
+              {
+                "value": "None",
+                "name": "None"
+              },
+              {
+                "value": "ANSIX923",
+                "name": "ANSIX923"
+              },
+              {
+                "value": "ISO10126",
+                "name": "ISO10126"
+              },
+              {
+                "value": "Zeros",
+                "name": "Zeros"
+              }
+            ]
+          }
+        },
+        "after": {
+          "operation": {
+            "name": "操作类型",
+            "items": [
+              {
+                "value": "enc_des",
+                "name": "DES 加密"
+              },
+              {
+                "value": "dec_des",
+                "name": "DES 解密"
+              },
+              {
+                "value": "enc_aes",
+                "name": "AES 加密"
+              },
+              {
+                "value": "dec_aes",
+                "name": "AES 解密"
+              },
+              {
+                "value": "enc_rsa",
+                "name": "RSA 加密"
+              },
+              {
+                "value": "dec_rsa",
+                "name": "RSA 解密"
+              },
+              {
+                "value": "hash_hmac",
+                "name": "键控哈希 HMAC"
+              },
+              {
+                "value": "hash",
+                "name": "哈希（MD5、SHA1等）"
+              },
+              {
+                "value": "local_enc",
+                "name": "自用加密"
+              },
+              {
+                "value": "local_dec",
+                "name": "自用解密"
+              }
+            ]
+          },
+          "inputContentType": {
+            "name": "输入内容类型",
+            "items": [
+              {
+                "value": "text",
+                "name": "文本"
+              },
+              {
+                "value": "base64",
+                "name": "Base64编码"
+              },
+              {
+                "value": "hex",
+                "name": "十六进制编码"
+              }
+            ]
+          },
+          "keyContentType": {
+            "name": "密钥内容类型",
+            "items": [
+              {
+                "value": "text",
+                "name": "文本"
+              },
+              {
+                "value": "base64",
+                "name": "Base64编码"
+              },
+              {
+                "value": "hex",
+                "name": "十六进制编码"
+              }
+            ]
+          },
+          "ivContentType": {
+            "name": "初始化向量IV内容类型",
+            "items": [
+              {
+                "value": "text",
+                "name": "文本"
+              },
+              {
+                "value": "base64",
+                "name": "Base64编码"
+              },
+              {
+                "value": "hex",
+                "name": "十六进制编码"
+              }
+            ]
+          },
+          "hashType": {
+            "name": "算法",
+            "items": [
+              {
+                "value": "MD5",
+                "name": "MD5"
+              },
+              {
+                "value": "SHA1",
+                "name": "SHA1"
+              },
+              {
+                "value": "SHA256",
+                "name": "SHA256"
+              },
+              {
+                "value": "SHA384",
+                "name": "SHA384"
+              },
+              {
+                "value": "SHA512",
+                "name": "SHA512"
+              }
+            ]
+          },
+          "hmacAlgorithm": {
+            "name": "算法",
+            "items": [
+              {
+                "value": "HMACSHA1",
+                "name": "HMACSHA1"
+              },
+              {
+                "value": "HMACSHA256",
+                "name": "HMACSHA256"
+              },
+              {
+                "value": "HMACSHA384",
+                "name": "HMACSHA384"
+              },
+              {
+                "value": "HMACSHA512",
+                "name": "HMACSHA512"
+              },
+              {
+                "value": "HMACMD5",
+                "name": "HMACMD5"
+              }
+            ]
+          },
+          "cipherMode": {
+            "name": "运算模式",
+            "items": [
+              {
+                "value": "CBC",
+                "name": "CBC(密码块链，默认)"
+              },
+              {
+                "value": "CFB",
+                "name": "CFB(加密反馈)"
+              },
+              {
+                "value": "CTS",
+                "name": "CTS(密文窃取)"
+              },
+              {
+                "value": "ECB",
+                "name": "ECB(电子密码本)"
+              },
+              {
+                "value": "OFB",
+                "name": "OFB(输出反馈)"
+              }
+            ]
+          },
+          "paddingMode": {
+            "name": "填充模式",
+            "items": [
+              {
+                "value": "PKCS7",
+                "name": "PKCS7"
+              },
+              {
+                "value": "None",
+                "name": "None"
+              },
+              {
+                "value": "ANSIX923",
+                "name": "ANSIX923"
+              },
+              {
+                "value": "ISO10126",
+                "name": "ISO10126"
+              },
+              {
+                "value": "Zeros",
+                "name": "Zeros"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "sys:showText",
+      "name": "文本窗口",
+      "changedFields": [],
+      "inputs": {
+        "added": [
+          {
+            "key": "autoScrollWhenAppend",
+            "name": "追加时自动滚动",
+            "type": "Boolean",
+            "description": "关闭后，追加内容时保留阅读位置、光标和选区。",
             "isAdvanced": true,
             "validForList": [
-              "global"
+              "WAIT",
+              "NO_WAIT"
             ],
-            "condition": "仅：global",
-            "defaultValue": "model",
+            "condition": "仅：WAIT, NO_WAIT",
+            "defaultValue": "true",
+            "defaultValueRaw": true,
             "variableMode": "UseVarOrInput"
           }
         ],
@@ -39,903 +1195,7 @@
         "removed": [],
         "changed": []
       },
-      "selectionsChanged": true,
-      "selections": {
-        "before": {
-          "modelSource": {
-            "name": "模型来源",
-            "items": [
-              {
-                "value": "custom",
-                "name": "步骤内自定义 API"
-              },
-              {
-                "value": "global",
-                "name": "全局 AI 配置"
-              }
-            ]
-          },
-          "globalUseCaseId": {
-            "name": "AI 任务场景",
-            "items": [
-              {
-                "value": "text.general",
-                "name": "日常文本处理与翻译"
-              }
-            ]
-          },
-          "endpoint": {
-            "name": "接口端点",
-            "items": [
-              {
-                "value": "chat",
-                "name": "Chat"
-              },
-              {
-                "value": "completions",
-                "name": "Completions"
-              }
-            ]
-          },
-          "respFormat": {
-            "name": "响应格式",
-            "items": [
-              {
-                "value": "",
-                "name": "文本"
-              },
-              {
-                "value": "json_object",
-                "name": "JSON对象"
-              }
-            ]
-          }
-        },
-        "after": {
-          "reasoningEffort": {
-            "name": "推理强度",
-            "items": [
-              {
-                "value": "model",
-                "name": "跟随模型默认"
-              },
-              {
-                "value": "auto",
-                "name": "自动（不发送参数）"
-              },
-              {
-                "value": "none",
-                "name": "Off · 关闭思考"
-              },
-              {
-                "value": "minimal",
-                "name": "Min · 最少思考"
-              },
-              {
-                "value": "low",
-                "name": "Low · 低"
-              },
-              {
-                "value": "medium",
-                "name": "Medium · 中"
-              },
-              {
-                "value": "high",
-                "name": "High · 高"
-              },
-              {
-                "value": "xhigh",
-                "name": "Extra · 极高"
-              },
-              {
-                "value": "max",
-                "name": "Max · 最强"
-              }
-            ]
-          },
-          "modelSource": {
-            "name": "模型来源",
-            "items": [
-              {
-                "value": "custom",
-                "name": "步骤内自定义 API"
-              },
-              {
-                "value": "global",
-                "name": "全局 AI 配置"
-              }
-            ]
-          },
-          "globalUseCaseId": {
-            "name": "AI 任务场景",
-            "items": [
-              {
-                "value": "text.general",
-                "name": "日常文本处理与翻译"
-              }
-            ]
-          },
-          "endpoint": {
-            "name": "接口端点",
-            "items": [
-              {
-                "value": "chat",
-                "name": "Chat"
-              },
-              {
-                "value": "completions",
-                "name": "Completions"
-              }
-            ]
-          },
-          "respFormat": {
-            "name": "响应格式",
-            "items": [
-              {
-                "value": "",
-                "name": "文本"
-              },
-              {
-                "value": "json_object",
-                "name": "JSON对象"
-              }
-            ]
-          }
-        }
-      }
-    },
-    {
-      "key": "sys:aiChat",
-      "name": "AI 交互对话",
-      "changedFields": [],
-      "inputs": {
-        "added": [
-          {
-            "key": "reasoningEffort",
-            "name": "推理强度",
-            "type": "Enum",
-            "description": "跟随模型默认保持现有行为；自动不发送推理参数。其它档位覆盖模型默认值，须由实际模型支持；Extra/Max 可兼容映射，不支持且无法映射时执行失败。",
-            "isAdvanced": true,
-            "defaultValue": "model",
-            "variableMode": "UseVarOrInput"
-          }
-        ],
-        "removed": [],
-        "changed": []
-      },
-      "outputs": {
-        "added": [],
-        "removed": [],
-        "changed": []
-      },
-      "selectionsChanged": true,
-      "selections": {
-        "before": {
-          "mode": {
-            "name": "会话方式",
-            "items": [
-              {
-                "value": "new",
-                "name": "新建会话"
-              },
-              {
-                "value": "continue",
-                "name": "继续指定会话"
-              }
-            ]
-          },
-          "useCaseId": {
-            "name": "AI 任务场景",
-            "items": [
-              {
-                "value": "text.general",
-                "name": "日常文本处理与翻译"
-              }
-            ]
-          },
-          "missingUseCaseBehavior": {
-            "name": "任务场景缺失时",
-            "items": [
-              {
-                "value": "UseBaseUseCase",
-                "name": "使用基础场景"
-              },
-              {
-                "value": "Fail",
-                "name": "执行失败"
-              }
-            ]
-          }
-        },
-        "after": {
-          "reasoningEffort": {
-            "name": "推理强度",
-            "items": [
-              {
-                "value": "model",
-                "name": "跟随模型默认"
-              },
-              {
-                "value": "auto",
-                "name": "自动（不发送参数）"
-              },
-              {
-                "value": "none",
-                "name": "Off · 关闭思考"
-              },
-              {
-                "value": "minimal",
-                "name": "Min · 最少思考"
-              },
-              {
-                "value": "low",
-                "name": "Low · 低"
-              },
-              {
-                "value": "medium",
-                "name": "Medium · 中"
-              },
-              {
-                "value": "high",
-                "name": "High · 高"
-              },
-              {
-                "value": "xhigh",
-                "name": "Extra · 极高"
-              },
-              {
-                "value": "max",
-                "name": "Max · 最强"
-              }
-            ]
-          },
-          "mode": {
-            "name": "会话方式",
-            "items": [
-              {
-                "value": "new",
-                "name": "新建会话"
-              },
-              {
-                "value": "continue",
-                "name": "继续指定会话"
-              }
-            ]
-          },
-          "useCaseId": {
-            "name": "AI 任务场景",
-            "items": [
-              {
-                "value": "text.general",
-                "name": "日常文本处理与翻译"
-              }
-            ]
-          },
-          "missingUseCaseBehavior": {
-            "name": "任务场景缺失时",
-            "items": [
-              {
-                "value": "UseBaseUseCase",
-                "name": "使用基础场景"
-              },
-              {
-                "value": "Fail",
-                "name": "执行失败"
-              }
-            ]
-          }
-        }
-      }
-    },
-    {
-      "key": "sys:aiExtract",
-      "name": "AI 结构化提取",
-      "changedFields": [],
-      "inputs": {
-        "added": [
-          {
-            "key": "reasoningEffort",
-            "name": "推理强度",
-            "type": "Enum",
-            "description": "跟随模型默认保持现有行为；自动不发送推理参数。其它档位覆盖模型默认值，须由实际模型支持；Extra/Max 可兼容映射，不支持且无法映射时执行失败。",
-            "isAdvanced": true,
-            "defaultValue": "model",
-            "variableMode": "UseVarOrInput"
-          }
-        ],
-        "removed": [],
-        "changed": []
-      },
-      "outputs": {
-        "added": [],
-        "removed": [],
-        "changed": []
-      },
-      "selectionsChanged": true,
-      "selections": {
-        "before": {
-          "useCaseId": {
-            "name": "AI 任务场景",
-            "items": [
-              {
-                "value": "text.general",
-                "name": "日常文本处理与翻译"
-              }
-            ]
-          },
-          "missingUseCaseBehavior": {
-            "name": "任务场景缺失时",
-            "items": [
-              {
-                "value": "UseBaseUseCase",
-                "name": "使用基础场景"
-              },
-              {
-                "value": "Fail",
-                "name": "执行失败"
-              }
-            ]
-          }
-        },
-        "after": {
-          "reasoningEffort": {
-            "name": "推理强度",
-            "items": [
-              {
-                "value": "model",
-                "name": "跟随模型默认"
-              },
-              {
-                "value": "auto",
-                "name": "自动（不发送参数）"
-              },
-              {
-                "value": "none",
-                "name": "Off · 关闭思考"
-              },
-              {
-                "value": "minimal",
-                "name": "Min · 最少思考"
-              },
-              {
-                "value": "low",
-                "name": "Low · 低"
-              },
-              {
-                "value": "medium",
-                "name": "Medium · 中"
-              },
-              {
-                "value": "high",
-                "name": "High · 高"
-              },
-              {
-                "value": "xhigh",
-                "name": "Extra · 极高"
-              },
-              {
-                "value": "max",
-                "name": "Max · 最强"
-              }
-            ]
-          },
-          "useCaseId": {
-            "name": "AI 任务场景",
-            "items": [
-              {
-                "value": "text.general",
-                "name": "日常文本处理与翻译"
-              }
-            ]
-          },
-          "missingUseCaseBehavior": {
-            "name": "任务场景缺失时",
-            "items": [
-              {
-                "value": "UseBaseUseCase",
-                "name": "使用基础场景"
-              },
-              {
-                "value": "Fail",
-                "name": "执行失败"
-              }
-            ]
-          }
-        }
-      }
-    },
-    {
-      "key": "sys:aiVision",
-      "name": "AI 图片理解",
-      "changedFields": [],
-      "inputs": {
-        "added": [
-          {
-            "key": "reasoningEffort",
-            "name": "推理强度",
-            "type": "Enum",
-            "description": "跟随模型默认保持现有行为；自动不发送推理参数。其它档位覆盖模型默认值，须由实际模型支持；Extra/Max 可兼容映射，不支持且无法映射时执行失败。",
-            "isAdvanced": true,
-            "defaultValue": "model",
-            "variableMode": "UseVarOrInput"
-          }
-        ],
-        "removed": [],
-        "changed": []
-      },
-      "outputs": {
-        "added": [],
-        "removed": [],
-        "changed": []
-      },
-      "selectionsChanged": true,
-      "selections": {
-        "before": {
-          "useCaseId": {
-            "name": "AI 任务场景",
-            "items": [
-              {
-                "value": "image.understanding",
-                "name": "图片理解"
-              }
-            ]
-          },
-          "outputMode": {
-            "name": "输出方式",
-            "items": [
-              {
-                "value": "direct",
-                "name": "直接返回"
-              },
-              {
-                "value": "interactive",
-                "name": "交互调整"
-              }
-            ]
-          },
-          "missingUseCaseBehavior": {
-            "name": "任务场景缺失时",
-            "items": [
-              {
-                "value": "UseBaseUseCase",
-                "name": "使用基础场景"
-              },
-              {
-                "value": "Fail",
-                "name": "执行失败"
-              }
-            ]
-          }
-        },
-        "after": {
-          "reasoningEffort": {
-            "name": "推理强度",
-            "items": [
-              {
-                "value": "model",
-                "name": "跟随模型默认"
-              },
-              {
-                "value": "auto",
-                "name": "自动（不发送参数）"
-              },
-              {
-                "value": "none",
-                "name": "Off · 关闭思考"
-              },
-              {
-                "value": "minimal",
-                "name": "Min · 最少思考"
-              },
-              {
-                "value": "low",
-                "name": "Low · 低"
-              },
-              {
-                "value": "medium",
-                "name": "Medium · 中"
-              },
-              {
-                "value": "high",
-                "name": "High · 高"
-              },
-              {
-                "value": "xhigh",
-                "name": "Extra · 极高"
-              },
-              {
-                "value": "max",
-                "name": "Max · 最强"
-              }
-            ]
-          },
-          "useCaseId": {
-            "name": "AI 任务场景",
-            "items": [
-              {
-                "value": "image.understanding",
-                "name": "图片理解"
-              }
-            ]
-          },
-          "outputMode": {
-            "name": "输出方式",
-            "items": [
-              {
-                "value": "direct",
-                "name": "直接返回"
-              },
-              {
-                "value": "interactive",
-                "name": "交互调整"
-              }
-            ]
-          },
-          "missingUseCaseBehavior": {
-            "name": "任务场景缺失时",
-            "items": [
-              {
-                "value": "UseBaseUseCase",
-                "name": "使用基础场景"
-              },
-              {
-                "value": "Fail",
-                "name": "执行失败"
-              }
-            ]
-          }
-        }
-      }
-    },
-    {
-      "key": "sys:aiText",
-      "name": "AI 文本处理",
-      "changedFields": [],
-      "inputs": {
-        "added": [
-          {
-            "key": "reasoningEffort",
-            "name": "推理强度",
-            "type": "Enum",
-            "description": "跟随模型默认保持现有行为；自动不发送推理参数。其它档位覆盖模型默认值，须由实际模型支持；Extra/Max 可兼容映射，不支持且无法映射时执行失败。",
-            "isAdvanced": true,
-            "defaultValue": "model",
-            "variableMode": "UseVarOrInput"
-          }
-        ],
-        "removed": [],
-        "changed": []
-      },
-      "outputs": {
-        "added": [],
-        "removed": [],
-        "changed": []
-      },
-      "selectionsChanged": true,
-      "selections": {
-        "before": {
-          "operation": {
-            "name": "操作",
-            "items": [
-              {
-                "value": "custom",
-                "name": "自定义"
-              },
-              {
-                "value": "summarize",
-                "name": "总结"
-              },
-              {
-                "value": "rewrite",
-                "name": "改写"
-              },
-              {
-                "value": "shorten",
-                "name": "精简"
-              },
-              {
-                "value": "expand",
-                "name": "扩写"
-              },
-              {
-                "value": "translate",
-                "name": "翻译"
-              },
-              {
-                "value": "proofread",
-                "name": "校对"
-              },
-              {
-                "value": "tone",
-                "name": "改变语气"
-              },
-              {
-                "value": "title",
-                "name": "生成标题"
-              },
-              {
-                "value": "keywords",
-                "name": "提取关键词"
-              }
-            ]
-          },
-          "useCaseId": {
-            "name": "AI 任务场景",
-            "items": [
-              {
-                "value": "text.general",
-                "name": "日常文本处理与翻译"
-              }
-            ]
-          },
-          "outputMode": {
-            "name": "输出方式",
-            "items": [
-              {
-                "value": "direct",
-                "name": "直接返回"
-              },
-              {
-                "value": "interactive",
-                "name": "交互调整"
-              }
-            ]
-          },
-          "missingUseCaseBehavior": {
-            "name": "任务场景缺失时",
-            "items": [
-              {
-                "value": "UseBaseUseCase",
-                "name": "使用基础场景"
-              },
-              {
-                "value": "Fail",
-                "name": "执行失败"
-              }
-            ]
-          }
-        },
-        "after": {
-          "reasoningEffort": {
-            "name": "推理强度",
-            "items": [
-              {
-                "value": "model",
-                "name": "跟随模型默认"
-              },
-              {
-                "value": "auto",
-                "name": "自动（不发送参数）"
-              },
-              {
-                "value": "none",
-                "name": "Off · 关闭思考"
-              },
-              {
-                "value": "minimal",
-                "name": "Min · 最少思考"
-              },
-              {
-                "value": "low",
-                "name": "Low · 低"
-              },
-              {
-                "value": "medium",
-                "name": "Medium · 中"
-              },
-              {
-                "value": "high",
-                "name": "High · 高"
-              },
-              {
-                "value": "xhigh",
-                "name": "Extra · 极高"
-              },
-              {
-                "value": "max",
-                "name": "Max · 最强"
-              }
-            ]
-          },
-          "operation": {
-            "name": "操作",
-            "items": [
-              {
-                "value": "custom",
-                "name": "自定义"
-              },
-              {
-                "value": "summarize",
-                "name": "总结"
-              },
-              {
-                "value": "rewrite",
-                "name": "改写"
-              },
-              {
-                "value": "shorten",
-                "name": "精简"
-              },
-              {
-                "value": "expand",
-                "name": "扩写"
-              },
-              {
-                "value": "translate",
-                "name": "翻译"
-              },
-              {
-                "value": "proofread",
-                "name": "校对"
-              },
-              {
-                "value": "tone",
-                "name": "改变语气"
-              },
-              {
-                "value": "title",
-                "name": "生成标题"
-              },
-              {
-                "value": "keywords",
-                "name": "提取关键词"
-              }
-            ]
-          },
-          "useCaseId": {
-            "name": "AI 任务场景",
-            "items": [
-              {
-                "value": "text.general",
-                "name": "日常文本处理与翻译"
-              }
-            ]
-          },
-          "outputMode": {
-            "name": "输出方式",
-            "items": [
-              {
-                "value": "direct",
-                "name": "直接返回"
-              },
-              {
-                "value": "interactive",
-                "name": "交互调整"
-              }
-            ]
-          },
-          "missingUseCaseBehavior": {
-            "name": "任务场景缺失时",
-            "items": [
-              {
-                "value": "UseBaseUseCase",
-                "name": "使用基础场景"
-              },
-              {
-                "value": "Fail",
-                "name": "执行失败"
-              }
-            ]
-          }
-        }
-      }
-    },
-    {
-      "key": "sys:aiClassify",
-      "name": "AI 文本分类",
-      "changedFields": [],
-      "inputs": {
-        "added": [
-          {
-            "key": "reasoningEffort",
-            "name": "推理强度",
-            "type": "Enum",
-            "description": "跟随模型默认保持现有行为；自动不发送推理参数。其它档位覆盖模型默认值，须由实际模型支持；Extra/Max 可兼容映射，不支持且无法映射时执行失败。",
-            "isAdvanced": true,
-            "defaultValue": "model",
-            "variableMode": "UseVarOrInput"
-          }
-        ],
-        "removed": [],
-        "changed": []
-      },
-      "outputs": {
-        "added": [],
-        "removed": [],
-        "changed": []
-      },
-      "selectionsChanged": true,
-      "selections": {
-        "before": {
-          "useCaseId": {
-            "name": "AI 任务场景",
-            "items": [
-              {
-                "value": "text.general",
-                "name": "日常文本处理与翻译"
-              }
-            ]
-          },
-          "missingUseCaseBehavior": {
-            "name": "任务场景缺失时",
-            "items": [
-              {
-                "value": "UseBaseUseCase",
-                "name": "使用基础场景"
-              },
-              {
-                "value": "Fail",
-                "name": "执行失败"
-              }
-            ]
-          }
-        },
-        "after": {
-          "reasoningEffort": {
-            "name": "推理强度",
-            "items": [
-              {
-                "value": "model",
-                "name": "跟随模型默认"
-              },
-              {
-                "value": "auto",
-                "name": "自动（不发送参数）"
-              },
-              {
-                "value": "none",
-                "name": "Off · 关闭思考"
-              },
-              {
-                "value": "minimal",
-                "name": "Min · 最少思考"
-              },
-              {
-                "value": "low",
-                "name": "Low · 低"
-              },
-              {
-                "value": "medium",
-                "name": "Medium · 中"
-              },
-              {
-                "value": "high",
-                "name": "High · 高"
-              },
-              {
-                "value": "xhigh",
-                "name": "Extra · 极高"
-              },
-              {
-                "value": "max",
-                "name": "Max · 最强"
-              }
-            ]
-          },
-          "useCaseId": {
-            "name": "AI 任务场景",
-            "items": [
-              {
-                "value": "text.general",
-                "name": "日常文本处理与翻译"
-              }
-            ]
-          },
-          "missingUseCaseBehavior": {
-            "name": "任务场景缺失时",
-            "items": [
-              {
-                "value": "UseBaseUseCase",
-                "name": "使用基础场景"
-              },
-              {
-                "value": "Fail",
-                "name": "执行失败"
-              }
-            ]
-          }
-        }
-      }
+      "selectionsChanged": false
     }
   ]
 }

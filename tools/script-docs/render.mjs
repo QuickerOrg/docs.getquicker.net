@@ -5,7 +5,7 @@ export const end = '{/* script-api:end */}';
 export const labels = {
   qk: '根成员与运行上下文', Selection: '选区', State: '动作状态', Actions: '动作与子程序',
   Ui: '对话框与界面', Window: '窗口', Keyboard: '键盘', Mouse: '鼠标', Clipboard: '剪贴板',
-  Files: '文件', Http: 'HTTP 请求', Process: '进程', Image: '图片', Screen: '截屏', Vision: '找图与 OCR',
+  Files: '文件', Http: 'HTTP 请求', Process: '进程', Image: '图片', Screen: '截屏', Vision: '找图与 OCR', Speech: '语音输入',
   Browser: '浏览器', Apps: '外部程序', Ai: 'AI 与翻译', Uia: '界面自动化', Quicker: 'Quicker 服务',
   Text: '文本工具', Sys: '系统', Steps: '组合动作步骤',
 };

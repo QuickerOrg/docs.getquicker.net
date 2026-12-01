@@ -61,9 +61,20 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.51**；版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.52**；版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.52 · 高级鼠标规则分组与 AI 配置同步 {/* #2352 */}
+
+- [高级鼠标触发](/v2/features/triggers/advanced-mouse-triggers#mouse-rule-groups)支持为全局和场景规则分组，以及按引导键筛选。优先级相同的规则按分组和组内顺序匹配。
+- [AI 服务](/v2/features/ai/services-and-models#ai-config-sync)可在单台电脑上暂停同步服务、模型和模型分配，恢复时可选择保留哪套配置。
+- [常驻语音按钮](/v2/xaction/modules/recordsound#quicker-speech)可直接拖动，首次录音后收起初始提示。
+- [WebView2 浏览器窗口](/v2/xaction/modules/webview2)的普通、多标签和多列窗口增加页面加载动画。
+- [显示图片](/v2/xaction/modules/showimage)修复读取云盘或共享文件时可能卡住界面的问题。[#699](https://github.com/QuickerOrg/Quicker2-issues/issues/699)
+- [简单动作的模拟输入](/v2/features/quick-operations#常用类型)可保存仅含空格的模拟按键B内容。[#695](https://github.com/QuickerOrg/Quicker2-issues/issues/695)
+- [本地 OCR](/v2/features/screenshot/ocr)的文字和表格识别需要 0.3.9 或更新版本的本机组件。
+- 旧客户端保存鼠标规则可能清除分组，回退也可能重新同步本机 AI 配置。[2.3.52 升级与回退](/v2/migration/upgrade-and-rollback#mouse-groups-and-ai-sync-2352)
 
 ### 2.3.51 · 语音输入与独立暂存区 {/* #2351 */}
 

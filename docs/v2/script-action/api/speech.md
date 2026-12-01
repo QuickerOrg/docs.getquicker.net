@@ -14,6 +14,8 @@ qk.Speech.ShowButton(text => qk.Keyboard.Type(text));
 
 按钮打开期间脚本会等待，关闭按钮后继续执行。首次上传授权适用于本机所有动作，要撤回时请到「基本工具」。[录音模式与上传说明](/v2/xaction/modules/recordsound#quicker-speech)
 
+脚本打开的常驻按钮与组合动作使用相同的[拖动及录音操作](/v2/xaction/modules/recordsound#quicker-speech)。
+
 {/* script-api:start */}
 
 Quicker云端语音识别，共用全局录音和桌面指示。首次须同意上传；文本方法返回最终文字，无文字返回空字符串，失败报SOUND_FAILED。

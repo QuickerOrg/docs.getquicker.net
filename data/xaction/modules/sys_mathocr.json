@@ -24,11 +24,12 @@
       "key": "image",
       "name": "公式图片",
       "type": "Image",
-      "description": "指定待识别的图片变量、图片文件的路径或网址(通过表达式传入)。",
+      "description": "指定待识别的图片变量或本地文件路径。Mathpix 也支持通过表达式传入图片网址。",
       "validForList": [
-        "Mathpix"
+        "Mathpix",
+        "Quicker"
       ],
-      "condition": "仅：Mathpix",
+      "condition": "仅：Mathpix, Quicker",
       "defaultValue": "",
       "required": true,
       "variableMode": "UseVarOrInput"
@@ -99,6 +100,11 @@
         {
           "value": "MathpixStrokes",
           "name": "手写并识别(Mathpix)"
+        },
+        {
+          "value": "Quicker",
+          "name": "Quicker 公式识别",
+          "description": "上传图片到 Quicker 进行识别，支持图片变量和本地文件。仅专业版可用，每个账号每 10 秒可请求一次。"
         }
       ]
     }

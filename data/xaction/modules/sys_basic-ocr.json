@@ -130,7 +130,7 @@
       "key": "offlineMode",
       "name": "离线模式",
       "type": "Enum",
-      "description": "Quicker 文字 OCR：旧动作选择仅离线时转为本地 OCR。表格识别：自动和在线均使用本地文字＋在线表格处理，不再支持仅离线。",
+      "description": "Quicker 文字 OCR：旧动作选择仅离线时转为本地 OCR。表格识别：在线模式完全由服务端识别，自动模式按全局 OCR 策略选择服务端识字或复用本地识字，不支持仅离线。",
       "isAdvanced": true,
       "validForList": [
         "QuickerServerOcr"
@@ -291,16 +291,12 @@
           "name": "百度通用文字识别（自定义帐号）"
         },
         {
-          "value": "baidu-quicker",
-          "name": "百度通用文字识别（Quicker帐号）"
-        },
-        {
           "value": "baidu-custom",
           "name": "百度自定义接口识别（自定义帐号）"
         },
         {
           "value": "table_quicker",
-          "name": "表格识别（本地文字＋在线表格，会员）"
+          "name": "表格识别（在线，会员）"
         },
         {
           "value": "LocalOcr",

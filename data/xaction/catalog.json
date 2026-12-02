@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29 17:50:03",
+  "generatedAt": "2026-12-01 16:09:34",
   "moduleCount": 176,
   "legacyMappedModuleCount": 0,
   "migratedLegacyModuleCount": 0,
@@ -16393,11 +16393,12 @@
           "key": "image",
           "name": "公式图片",
           "type": "Image",
-          "description": "指定待识别的图片变量、图片文件的路径或网址(通过表达式传入)。",
+          "description": "指定待识别的图片变量或本地文件路径。Mathpix 也支持通过表达式传入图片网址。",
           "validForList": [
-            "Mathpix"
+            "Mathpix",
+            "Quicker"
           ],
-          "condition": "仅：Mathpix",
+          "condition": "仅：Mathpix, Quicker",
           "defaultValue": "",
           "required": true,
           "variableMode": "UseVarOrInput"
@@ -16468,6 +16469,11 @@
             {
               "value": "MathpixStrokes",
               "name": "手写并识别(Mathpix)"
+            },
+            {
+              "value": "Quicker",
+              "name": "Quicker 公式识别",
+              "description": "上传图片到 Quicker 进行识别，支持图片变量和本地文件。仅专业版可用，每个账号每 10 秒可请求一次。"
             }
           ]
         }
@@ -16862,7 +16868,7 @@
           "key": "offlineMode",
           "name": "离线模式",
           "type": "Enum",
-          "description": "Quicker 文字 OCR：旧动作选择仅离线时转为本地 OCR。表格识别：自动和在线均使用本地文字＋在线表格处理，不再支持仅离线。",
+          "description": "Quicker 文字 OCR：旧动作选择仅离线时转为本地 OCR。表格识别：在线模式完全由服务端识别，自动模式按全局 OCR 策略选择服务端识字或复用本地识字，不支持仅离线。",
           "isAdvanced": true,
           "validForList": [
             "QuickerServerOcr"
@@ -17023,16 +17029,12 @@
               "name": "百度通用文字识别（自定义帐号）"
             },
             {
-              "value": "baidu-quicker",
-              "name": "百度通用文字识别（Quicker帐号）"
-            },
-            {
               "value": "baidu-custom",
               "name": "百度自定义接口识别（自定义帐号）"
             },
             {
               "value": "table_quicker",
-              "name": "表格识别（本地文字＋在线表格，会员）"
+              "name": "表格识别（在线，会员）"
             },
             {
               "value": "LocalOcr",
@@ -41674,7 +41676,7 @@
             },
             {
               "value": "togglePause",
-              "name": "禁用/启用"
+              "name": "切换暂停状态"
             },
             {
               "value": "runLastAction",
@@ -41795,6 +41797,14 @@
             {
               "value": "showActionDrafts",
               "name": "打开暂存区"
+            },
+            {
+              "value": "setPaused",
+              "name": "暂停Quicker"
+            },
+            {
+              "value": "setResumed",
+              "name": "恢复Quicker"
             }
           ]
         },

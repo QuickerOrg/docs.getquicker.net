@@ -61,9 +61,18 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.52**；版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.53**；版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.53 · 在线 OCR、公式识别与暂停设置 {/* #2353 */}
+
+- [截图文字识别与表格](/v2/features/screenshot/ocr)补充专业版 OCR 引擎自动选择、在线专用语种和纯在线表格用法。[基础 OCR](/v2/xaction/modules/basic-ocr)说明旧版百度 Quicker 帐号选项已隐藏，已有动作仍可使用。
+- [截图公式识别](/v2/features/screenshot/ocr#formula-ocr)介绍专业版免费服务、原图对照、子式编辑、复制 Word 公式及图像导出。[公式识别步骤](/v2/xaction/modules/mathocr)补充同一服务的动作参数和调用间隔。
+- [Quicker 截图](/v2/features/screenshot/capture-pro)加快 HDR 颜色校正。[图片、贴图与录屏历史管理](/v2/features/screenshot/media-history)可双击切换贴图组，并修复系统重启后贴图恢复失败。[录屏预览](/v2/features/screenshot/screen-recording)支持拖边调节大小。
+- [功能快捷键](/v2/features/settings#功能快捷键)可分别配置暂停时是否继续自动运行动作和事件触发。[Quicker 操作](/v2/xaction/modules/quickeroperations)和简单动作可明确暂停或恢复。[#631](https://github.com/QuickerOrg/Quicker2-issues/issues/631)
+- [外观设置](/v2/features/settings#默认字体)可调整 Quicker 的默认界面字体，仪表盘快捷键移至「1.x兼容功能」。软件同版修复步骤编辑器的勾选间距及任务栏遮挡问题、混合缩放下 AI 窗口越界、WebView2 首屏刷新后停在空白页和亮度提示消失时的黑块。[#701](https://github.com/QuickerOrg/Quicker2-issues/issues/701) · [#700](https://github.com/QuickerOrg/Quicker2-issues/issues/700)
+- 旧版保存可能清除新版暂停规则或 OCR 等本机偏好，新公式引擎及明确暂停、恢复操作也有最低版本要求。[2.3.53 升级与回退](/v2/migration/upgrade-and-rollback#ocr-and-pause-2353)
 
 ### 2.3.52 · 高级鼠标规则分组与 AI 配置同步 {/* #2352 */}
 

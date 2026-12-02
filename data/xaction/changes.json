@@ -1,338 +1,476 @@
 {
   "schemaVersion": 1,
   "baselineCreated": false,
-  "fromGeneratedAt": "2026-11-26 19:08:20",
-  "toGeneratedAt": "2026-11-29 17:50:03",
+  "fromGeneratedAt": "2026-11-29 17:50:03",
+  "toGeneratedAt": "2026-12-01 16:09:34",
   "summary": {
     "addedModules": 0,
     "removedModules": 0,
-    "changedModules": 4
+    "changedModules": 3
   },
   "addedModules": [],
   "removedModules": [],
   "changedModules": [
     {
-      "key": "sys:recordSound",
-      "name": "录制声音/语音识别",
+      "key": "sys:mathocr",
+      "name": "公式识别",
       "changedFields": [],
       "inputs": {
-        "added": [
-          {
-            "key": "asrSilenceSeconds",
-            "name": "说话后静音秒数",
-            "type": "Number",
-            "description": "Quicker语音专用，范围0.3至10秒；未开口等待8秒，不影响旧录音的静音参数。",
-            "validForList": [
-              "asr_auto"
-            ],
-            "condition": "仅：asr_auto",
-            "defaultValue": "1.5",
-            "defaultValueRaw": 1.5,
-            "variableMode": "UseVarOrInput"
-          },
-          {
-            "key": "speechHandler",
-            "name": "文字处理子程序",
-            "type": "Text",
-            "description": "每次识别成功调用此子程序，传入文本参数text；关闭窗口后本步骤结束。",
-            "validForList": [
-              "asr_button"
-            ],
-            "condition": "仅：asr_button",
-            "defaultValue": "",
-            "required": true,
-            "variableMode": "UseVarOrInput"
-          },
-          {
-            "key": "speechButtonText",
-            "name": "按钮文字",
-            "type": "Text",
-            "description": "留空显示圆形话筒，填写后显示胶囊按钮；最多32字符。",
-            "validForList": [
-              "asr_button"
-            ],
-            "condition": "仅：asr_button",
-            "defaultValue": "",
-            "variableMode": "UseVarOrInput"
-          },
-          {
-            "key": "speechHint",
-            "name": "提示文字",
-            "type": "Text",
-            "description": "按钮下方的提示文字，可留空，最多200字符。",
-            "validForList": [
-              "asr_button"
-            ],
-            "condition": "仅：asr_button",
-            "defaultValue": "",
-            "variableMode": "UseVarOrInput"
-          },
-          {
-            "key": "speechSize",
-            "name": "按钮大小",
-            "type": "Integer",
-            "description": "按钮高度，32–96逻辑像素；默认48。",
-            "validForList": [
-              "asr_button"
-            ],
-            "condition": "仅：asr_button",
-            "defaultValue": "48",
-            "defaultValueRaw": 48,
-            "variableMode": "UseVarOrInput"
-          },
-          {
-            "key": "speechColor",
-            "name": "按钮主题色",
-            "type": "Text",
-            "description": "可留空使用Quicker蓝；颜色格式#RRGGBB。录音时通过外圈和话筒内部填充显示音量。",
-            "validForList": [
-              "asr_button"
-            ],
-            "condition": "仅：asr_button",
-            "defaultValue": "",
-            "variableMode": "UseVarOrInput"
-          },
-          {
-            "key": "speechToggle",
-            "name": "开关模式",
-            "type": "Boolean",
-            "description": "默认短按后自动结束、长按松开结束；开启后点一次开始，再点一次结束。",
-            "validForList": [
-              "asr_button"
-            ],
-            "condition": "仅：asr_button",
-            "defaultValue": "false",
-            "defaultValueRaw": false,
-            "variableMode": "UseVarOrInput"
-          }
-        ],
-        "removed": [],
-        "changed": []
-      },
-      "outputs": {
-        "added": [
-          {
-            "key": "hasSpeechText",
-            "name": "有文字",
-            "type": "Boolean",
-            "description": "本次返回有效文字时为true。仅在此值为true时执行后续文字输入。",
-            "validForList": [
-              "asr_auto",
-              "asr_end",
-              "asr_toggle"
-            ],
-            "condition": "仅：asr_auto, asr_end, asr_toggle"
-          },
-          {
-            "key": "speechStatus",
-            "name": "语音状态",
-            "type": "Text",
-            "description": "started/completed/cancelled/busy/none/retained/no-speech/failed。是否成功表示命令成功，不代表返回了文字。",
-            "validForList": [
-              "asr_auto",
-              "asr_start",
-              "asr_end",
-              "asr_cancel",
-              "asr_toggle"
-            ],
-            "condition": "仅：asr_auto, asr_start, asr_end, asr_cancel, asr_toggle"
-          },
-          {
-            "key": "errMessage",
-            "name": "错误消息",
-            "type": "Text",
-            "description": "步骤执行出错时的消息",
-            "validForList": [
-              "asr_auto",
-              "asr_start",
-              "asr_end",
-              "asr_cancel",
-              "asr_toggle",
-              "asr_button"
-            ],
-            "condition": "仅：asr_auto, asr_start, asr_end, asr_cancel, asr_toggle, asr_button"
-          }
-        ],
+        "added": [],
         "removed": [],
         "changed": [
           {
-            "key": "speechContent",
+            "key": "image",
             "before": {
-              "key": "speechContent",
-              "name": "语音文字内容",
-              "type": "Text",
-              "description": "获得的语音输入内容",
+              "key": "image",
+              "name": "公式图片",
+              "type": "Image",
+              "description": "指定待识别的图片变量、图片文件的路径或网址(通过表达式传入)。",
               "validForList": [
-                "short_voice_input"
+                "Mathpix"
               ],
-              "condition": "仅：short_voice_input"
+              "condition": "仅：Mathpix",
+              "defaultValue": "",
+              "required": true,
+              "variableMode": "UseVarOrInput"
             },
             "after": {
-              "key": "speechContent",
-              "name": "语音文字内容",
-              "type": "Text",
-              "description": "获得的语音输入内容",
+              "key": "image",
+              "name": "公式图片",
+              "type": "Image",
+              "description": "指定待识别的图片变量或本地文件路径。Mathpix 也支持通过表达式传入图片网址。",
               "validForList": [
-                "short_voice_input",
-                "asr_auto",
-                "asr_end",
-                "asr_toggle"
+                "Mathpix",
+                "Quicker"
               ],
-              "condition": "仅：short_voice_input, asr_auto, asr_end, asr_toggle"
+              "condition": "仅：Mathpix, Quicker",
+              "defaultValue": "",
+              "required": true,
+              "variableMode": "UseVarOrInput"
             }
           }
         ]
+      },
+      "outputs": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "selectionsChanged": true,
+      "selections": {
+        "before": {
+          "vendor": {
+            "name": "厂商接口",
+            "items": [
+              {
+                "value": "Mathpix",
+                "name": "图片识别(Mathpix)"
+              },
+              {
+                "value": "MathpixStrokes",
+                "name": "手写并识别(Mathpix)"
+              }
+            ]
+          }
+        },
+        "after": {
+          "vendor": {
+            "name": "厂商接口",
+            "items": [
+              {
+                "value": "Mathpix",
+                "name": "图片识别(Mathpix)"
+              },
+              {
+                "value": "MathpixStrokes",
+                "name": "手写并识别(Mathpix)"
+              },
+              {
+                "value": "Quicker",
+                "name": "Quicker 公式识别",
+                "description": "上传图片到 Quicker 进行识别，支持图片变量和本地文件。仅专业版可用，每个账号每 10 秒可请求一次。"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "sys:basic-ocr",
+      "name": "基础OCR",
+      "changedFields": [],
+      "inputs": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          {
+            "key": "offlineMode",
+            "before": {
+              "key": "offlineMode",
+              "name": "离线模式",
+              "type": "Enum",
+              "description": "Quicker 文字 OCR：旧动作选择仅离线时转为本地 OCR。表格识别：自动和在线均使用本地文字＋在线表格处理，不再支持仅离线。",
+              "isAdvanced": true,
+              "validForList": [
+                "QuickerServerOcr"
+              ],
+              "condition": "仅：QuickerServerOcr",
+              "defaultValue": "Auto",
+              "variableMode": "Input"
+            },
+            "after": {
+              "key": "offlineMode",
+              "name": "离线模式",
+              "type": "Enum",
+              "description": "Quicker 文字 OCR：旧动作选择仅离线时转为本地 OCR。表格识别：在线模式完全由服务端识别，自动模式按全局 OCR 策略选择服务端识字或复用本地识字，不支持仅离线。",
+              "isAdvanced": true,
+              "validForList": [
+                "QuickerServerOcr"
+              ],
+              "condition": "仅：QuickerServerOcr",
+              "defaultValue": "Auto",
+              "variableMode": "Input"
+            }
+          }
+        ]
+      },
+      "outputs": {
+        "added": [],
+        "removed": [],
+        "changed": []
       },
       "selectionsChanged": true,
       "selections": {
         "before": {
           "operation": {
-            "name": "操作类型",
+            "name": "接口/引擎",
             "items": [
               {
-                "value": "record",
-                "name": "录制外部声音"
+                "value": "QuickerServerOcr",
+                "name": "Quicker OCR引擎"
               },
               {
-                "value": "record_internal",
-                "name": "录制正在播放的声音"
+                "value": "WindowsOcr",
+                "name": "Windows10/11 内置OCR引擎"
               },
               {
-                "value": "short_voice_input",
-                "name": "短语音输入"
+                "value": "baidu-basic",
+                "name": "百度通用文字识别（自定义帐号）"
+              },
+              {
+                "value": "baidu-quicker",
+                "name": "百度通用文字识别（Quicker帐号）"
+              },
+              {
+                "value": "baidu-custom",
+                "name": "百度自定义接口识别（自定义帐号）"
+              },
+              {
+                "value": "table_quicker",
+                "name": "表格识别（本地文字＋在线表格，会员）"
+              },
+              {
+                "value": "LocalOcr",
+                "name": "本地 OCR"
               }
             ]
           },
-          "waveFormat": {
-            "name": "采样率和声道",
+          "punctuationType": {
+            "name": "转换标点符号",
             "items": [
               {
-                "value": "8000|1",
-                "name": "单声道，8 kHz"
+                "value": "no",
+                "name": "不转换"
               },
               {
-                "value": "16000|1",
-                "name": "单声道，16 kHz"
+                "value": "sbc",
+                "name": "全角符号"
               },
               {
-                "value": "22050|1",
-                "name": "单声道，22.05 kHz"
+                "value": "dbc",
+                "name": "半角符号"
+              }
+            ]
+          },
+          "mergeChapter": {
+            "name": "合并段落",
+            "items": [
+              {
+                "value": "no",
+                "name": "不合并"
               },
               {
-                "value": "32000|1",
-                "name": "单声道，32 kHz"
+                "value": "merge",
+                "name": "合并"
+              }
+            ]
+          },
+          "interface": {
+            "name": "接口名称或网址",
+            "items": [
+              {
+                "value": "general_basic",
+                "name": "通用文字识别（标准版）"
               },
               {
-                "value": "44100|1",
-                "name": "单声道，44.1 kHz"
+                "value": "general",
+                "name": "通用文字识别（标准含位置版）"
               },
               {
-                "value": "8000|2",
-                "name": "双声道，8 kHz"
+                "value": "accurate_basic",
+                "name": "通用文字识别（高精度版）"
               },
               {
-                "value": "16000|2",
-                "name": "双声道，16 kHz"
+                "value": "accurate",
+                "name": "通用文字识别（高精度含位置版）"
               },
               {
-                "value": "22050|2",
-                "name": "双声道，22.05 kHz"
+                "value": "handwriting",
+                "name": "手写文字识别"
               },
               {
-                "value": "32000|2",
-                "name": "双声道，32 kHz"
+                "value": "numbers",
+                "name": "数字识别"
               },
               {
-                "value": "44100|2",
-                "name": "双声道，44.1 kHz"
+                "value": "doc_analysis_office",
+                "name": "办公文档识别"
+              },
+              {
+                "value": "form",
+                "name": "表格文字识别(同步接口)"
+              },
+              {
+                "value": "qrcode",
+                "name": "二维码识别"
+              }
+            ]
+          },
+          "lang": {
+            "name": "语言",
+            "items": [
+              {
+                "value": "CHN_ENG",
+                "name": "中英混合"
+              },
+              {
+                "value": "ENG",
+                "name": "英语"
+              },
+              {
+                "value": "KOR",
+                "name": "韩语"
+              },
+              {
+                "value": "JAP",
+                "name": "日语"
+              },
+              {
+                "value": "CHT",
+                "name": "繁体中文"
+              },
+              {
+                "value": "LAT",
+                "name": "拉丁语"
+              },
+              {
+                "value": "ARA",
+                "name": "阿拉伯语"
+              }
+            ]
+          },
+          "offlineMode": {
+            "name": "离线模式",
+            "items": [
+              {
+                "value": "Auto",
+                "name": "自动"
+              },
+              {
+                "value": "OnlineOnly",
+                "name": "仅使用在线服务"
+              },
+              {
+                "value": "OfflineOnly",
+                "name": "仅使用离线引擎"
+              }
+            ]
+          },
+          "modelTier": {
+            "name": "模型",
+            "items": [
+              {
+                "value": "tiny",
+                "name": "快速"
+              },
+              {
+                "value": "small",
+                "name": "标准"
               }
             ]
           }
         },
         "after": {
           "operation": {
-            "name": "操作类型",
+            "name": "接口/引擎",
             "items": [
               {
-                "value": "record",
-                "name": "录制外部声音"
+                "value": "QuickerServerOcr",
+                "name": "Quicker OCR引擎"
               },
               {
-                "value": "record_internal",
-                "name": "录制正在播放的声音"
+                "value": "WindowsOcr",
+                "name": "Windows10/11 内置OCR引擎"
               },
               {
-                "value": "short_voice_input",
-                "name": "短语音输入"
+                "value": "baidu-basic",
+                "name": "百度通用文字识别（自定义帐号）"
               },
               {
-                "value": "asr_auto",
-                "name": "Quicker语音：自动结束并识别"
+                "value": "baidu-custom",
+                "name": "百度自定义接口识别（自定义帐号）"
               },
               {
-                "value": "asr_start",
-                "name": "Quicker语音：开始录音"
+                "value": "table_quicker",
+                "name": "表格识别（在线，会员）"
               },
               {
-                "value": "asr_end",
-                "name": "Quicker语音：结束并识别"
-              },
-              {
-                "value": "asr_cancel",
-                "name": "Quicker语音：取消录音"
-              },
-              {
-                "value": "asr_toggle",
-                "name": "Quicker语音：切换录音"
-              },
-              {
-                "value": "asr_button",
-                "name": "Quicker语音：显示常驻按钮"
+                "value": "LocalOcr",
+                "name": "本地 OCR"
               }
             ]
           },
-          "waveFormat": {
-            "name": "采样率和声道",
+          "punctuationType": {
+            "name": "转换标点符号",
             "items": [
               {
-                "value": "8000|1",
-                "name": "单声道，8 kHz"
+                "value": "no",
+                "name": "不转换"
               },
               {
-                "value": "16000|1",
-                "name": "单声道，16 kHz"
+                "value": "sbc",
+                "name": "全角符号"
               },
               {
-                "value": "22050|1",
-                "name": "单声道，22.05 kHz"
+                "value": "dbc",
+                "name": "半角符号"
+              }
+            ]
+          },
+          "mergeChapter": {
+            "name": "合并段落",
+            "items": [
+              {
+                "value": "no",
+                "name": "不合并"
               },
               {
-                "value": "32000|1",
-                "name": "单声道，32 kHz"
+                "value": "merge",
+                "name": "合并"
+              }
+            ]
+          },
+          "interface": {
+            "name": "接口名称或网址",
+            "items": [
+              {
+                "value": "general_basic",
+                "name": "通用文字识别（标准版）"
               },
               {
-                "value": "44100|1",
-                "name": "单声道，44.1 kHz"
+                "value": "general",
+                "name": "通用文字识别（标准含位置版）"
               },
               {
-                "value": "8000|2",
-                "name": "双声道，8 kHz"
+                "value": "accurate_basic",
+                "name": "通用文字识别（高精度版）"
               },
               {
-                "value": "16000|2",
-                "name": "双声道，16 kHz"
+                "value": "accurate",
+                "name": "通用文字识别（高精度含位置版）"
               },
               {
-                "value": "22050|2",
-                "name": "双声道，22.05 kHz"
+                "value": "handwriting",
+                "name": "手写文字识别"
               },
               {
-                "value": "32000|2",
-                "name": "双声道，32 kHz"
+                "value": "numbers",
+                "name": "数字识别"
               },
               {
-                "value": "44100|2",
-                "name": "双声道，44.1 kHz"
+                "value": "doc_analysis_office",
+                "name": "办公文档识别"
+              },
+              {
+                "value": "form",
+                "name": "表格文字识别(同步接口)"
+              },
+              {
+                "value": "qrcode",
+                "name": "二维码识别"
+              }
+            ]
+          },
+          "lang": {
+            "name": "语言",
+            "items": [
+              {
+                "value": "CHN_ENG",
+                "name": "中英混合"
+              },
+              {
+                "value": "ENG",
+                "name": "英语"
+              },
+              {
+                "value": "KOR",
+                "name": "韩语"
+              },
+              {
+                "value": "JAP",
+                "name": "日语"
+              },
+              {
+                "value": "CHT",
+                "name": "繁体中文"
+              },
+              {
+                "value": "LAT",
+                "name": "拉丁语"
+              },
+              {
+                "value": "ARA",
+                "name": "阿拉伯语"
+              }
+            ]
+          },
+          "offlineMode": {
+            "name": "离线模式",
+            "items": [
+              {
+                "value": "Auto",
+                "name": "自动"
+              },
+              {
+                "value": "OnlineOnly",
+                "name": "仅使用在线服务"
+              },
+              {
+                "value": "OfflineOnly",
+                "name": "仅使用离线引擎"
+              }
+            ]
+          },
+          "modelTier": {
+            "name": "模型",
+            "items": [
+              {
+                "value": "tiny",
+                "name": "快速"
+              },
+              {
+                "value": "small",
+                "name": "标准"
               }
             ]
           }
@@ -356,199 +494,6 @@
       "selectionsChanged": true,
       "selections": {
         "before": {
-          "type": {
-            "name": "类型",
-            "items": [
-              {
-                "value": "showPanel",
-                "name": "显示面板"
-              },
-              {
-                "value": "showSearch",
-                "name": "显示搜索框"
-              },
-              {
-                "value": "closeSearch",
-                "name": "关闭搜索框"
-              },
-              {
-                "value": "showCircleMenu",
-                "name": "显示轮盘菜单 (点击)"
-              },
-              {
-                "value": "showTextSelectionToolbar",
-                "name": "显示选中文本工具条"
-              },
-              {
-                "value": "togglePause",
-                "name": "禁用/启用"
-              },
-              {
-                "value": "runLastAction",
-                "name": "运行最后使用的动作"
-              },
-              {
-                "value": "startAppVoiceInput",
-                "name": "启动App语音输入"
-              },
-              {
-                "value": "stopAllActions",
-                "name": "停止运行中的动作"
-              },
-              {
-                "value": "reinstallMouseHook",
-                "name": "重新加载键鼠挂钩"
-              },
-              {
-                "value": "ResetKeyboard",
-                "name": "重置键盘状态"
-              },
-              {
-                "value": "showDashboardWindow",
-                "name": "显示仪表盘窗口"
-              },
-              {
-                "value": "showConfigWindow",
-                "name": "显示设置窗口"
-              },
-              {
-                "value": "showExeSettingWindow",
-                "name": "显示场景、动作与触发管理窗口"
-              },
-              {
-                "value": "closeAllFloatWindow",
-                "name": "关闭所有悬浮按钮"
-              },
-              {
-                "value": "loadProfile",
-                "name": "加载动作页"
-              },
-              {
-                "value": "loadExeProfiles",
-                "name": "加载场景动作（锁定切换）"
-              },
-              {
-                "value": "loadExeProfilesNoLock",
-                "name": "加载场景动作（不锁定切换）"
-              },
-              {
-                "value": "ToggleLockPanel",
-                "name": "锁定/解锁 动作页自动切换"
-              },
-              {
-                "value": "editAction",
-                "name": "编辑动作"
-              },
-              {
-                "value": "RestartQuicker",
-                "name": "重启Quicker"
-              },
-              {
-                "value": "SetPushActiveClient",
-                "name": "推送服务：设置为活动客户端"
-              },
-              {
-                "value": "StartSearchWithAction",
-                "name": "使用当前动作进行实时搜索"
-              },
-              {
-                "value": "SearchWithCertainAction",
-                "name": "使用指定动作进行实时搜索"
-              },
-              {
-                "value": "operation_show_context_menu",
-                "name": "显示剪贴板上下文菜单"
-              },
-              {
-                "value": "LoadSkin",
-                "name": "加载外观/切换主题(专业版功能)"
-              },
-              {
-                "value": "ExitQuicker",
-                "name": "退出Quicker"
-              },
-              {
-                "value": "FloatAction",
-                "name": "悬浮动作(专业版功能)"
-              },
-              {
-                "value": "ToggleFloatButtons",
-                "name": "切换所有悬浮按钮显示"
-              },
-              {
-                "value": "ShowHideImageWindows",
-                "name": "显示或隐藏所有图片窗口"
-              },
-              {
-                "value": "RemoveAction",
-                "name": "删除当前动作"
-              },
-              {
-                "value": "GetActionInfo",
-                "name": "根据ID获取动作信息"
-              },
-              {
-                "value": "GetLastEditedAction",
-                "name": "获取最后打开编辑器的动作"
-              },
-              {
-                "value": "showFloatingGroupManager",
-                "name": "打开悬浮分组管理"
-              },
-              {
-                "value": "GetRecentActions",
-                "name": "获取最近使用的动作列表"
-              }
-            ]
-          },
-          "theme": {
-            "name": "主题模式",
-            "items": [
-              {
-                "value": "",
-                "name": "不改变"
-              },
-              {
-                "value": "auto",
-                "name": "跟随Windows"
-              },
-              {
-                "value": "light",
-                "name": "浅色"
-              },
-              {
-                "value": "dark",
-                "name": "暗色"
-              },
-              {
-                "value": "toggle",
-                "name": "切换浅色和暗色"
-              }
-            ]
-          },
-          "viewMode": {
-            "name": "显示状态",
-            "items": [
-              {
-                "value": "HideAll",
-                "name": "隐藏全部"
-              },
-              {
-                "value": "ByProcess",
-                "name": "自动(按关联进程切换)"
-              },
-              {
-                "value": "ShowAll",
-                "name": "显示全部"
-              },
-              {
-                "value": "ToggleHideAndAuto",
-                "name": "切换隐藏和自动"
-              }
-            ]
-          }
-        },
-        "after": {
           "type": {
             "name": "类型",
             "items": [
@@ -744,458 +689,213 @@
               }
             ]
           }
-        }
-      }
-    },
-    {
-      "key": "sys:enc",
-      "name": "加密/解密/哈希",
-      "changedFields": [],
-      "inputs": {
-        "added": [],
-        "removed": [],
-        "changed": []
-      },
-      "outputs": {
-        "added": [],
-        "removed": [],
-        "changed": []
-      },
-      "selectionsChanged": true,
-      "selections": {
-        "before": {
-          "operation": {
-            "name": "操作类型",
-            "items": [
-              {
-                "value": "enc_des",
-                "name": "DES 加密"
-              },
-              {
-                "value": "dec_des",
-                "name": "DES 解密"
-              },
-              {
-                "value": "enc_aes",
-                "name": "AES 加密"
-              },
-              {
-                "value": "dec_aes",
-                "name": "AES 解密"
-              },
-              {
-                "value": "enc_rsa",
-                "name": "RSA 加密"
-              },
-              {
-                "value": "dec_rsa",
-                "name": "RSA 解密"
-              },
-              {
-                "value": "hash_hmac",
-                "name": "键控哈希 HMAC"
-              },
-              {
-                "value": "hash",
-                "name": "哈希（MD5、SHA1等）"
-              },
-              {
-                "value": "local_enc",
-                "name": "自用加密"
-              },
-              {
-                "value": "local_dec",
-                "name": "自用解密"
-              }
-            ]
-          },
-          "inputContentType": {
-            "name": "输入内容类型",
-            "items": [
-              {
-                "value": "text",
-                "name": "文本"
-              },
-              {
-                "value": "base64",
-                "name": "Base64编码"
-              },
-              {
-                "value": "hex",
-                "name": "十六进制编码"
-              }
-            ]
-          },
-          "keyContentType": {
-            "name": "密钥内容类型",
-            "items": [
-              {
-                "value": "text",
-                "name": "文本"
-              },
-              {
-                "value": "base64",
-                "name": "Base64编码"
-              },
-              {
-                "value": "hex",
-                "name": "十六进制编码"
-              }
-            ]
-          },
-          "ivContentType": {
-            "name": "初始化向量IV内容类型",
-            "items": [
-              {
-                "value": "text",
-                "name": "文本"
-              },
-              {
-                "value": "base64",
-                "name": "Base64编码"
-              },
-              {
-                "value": "hex",
-                "name": "十六进制编码"
-              }
-            ]
-          },
-          "hashType": {
-            "name": "算法",
-            "items": [
-              {
-                "value": "MD5",
-                "name": "MD5"
-              },
-              {
-                "value": "SHA1",
-                "name": "SHA1"
-              },
-              {
-                "value": "SHA256",
-                "name": "SHA256"
-              },
-              {
-                "value": "SHA384",
-                "name": "SHA384"
-              },
-              {
-                "value": "SHA512",
-                "name": "SHA512"
-              }
-            ]
-          },
-          "hmacAlgorithm": {
-            "name": "算法",
-            "items": [
-              {
-                "value": "HMACSHA1",
-                "name": "HMACSHA1"
-              },
-              {
-                "value": "HMACSHA256",
-                "name": "HMACSHA256"
-              },
-              {
-                "value": "HMACSHA384",
-                "name": "HMACSHA384"
-              },
-              {
-                "value": "HMACSHA512",
-                "name": "HMACSHA512"
-              },
-              {
-                "value": "MACTripleDES",
-                "name": "MACTripleDES"
-              },
-              {
-                "value": "HMACMD5",
-                "name": "HMACMD5"
-              }
-            ]
-          },
-          "cipherMode": {
-            "name": "运算模式",
-            "items": [
-              {
-                "value": "CBC",
-                "name": "CBC(密码块链，默认)"
-              },
-              {
-                "value": "CFB",
-                "name": "CFB(加密反馈)"
-              },
-              {
-                "value": "CTS",
-                "name": "CTS(密文窃取)"
-              },
-              {
-                "value": "ECB",
-                "name": "ECB(电子密码本)"
-              },
-              {
-                "value": "OFB",
-                "name": "OFB(输出反馈)"
-              }
-            ]
-          },
-          "paddingMode": {
-            "name": "填充模式",
-            "items": [
-              {
-                "value": "PKCS7",
-                "name": "PKCS7"
-              },
-              {
-                "value": "None",
-                "name": "None"
-              },
-              {
-                "value": "ANSIX923",
-                "name": "ANSIX923"
-              },
-              {
-                "value": "ISO10126",
-                "name": "ISO10126"
-              },
-              {
-                "value": "Zeros",
-                "name": "Zeros"
-              }
-            ]
-          }
         },
         "after": {
-          "operation": {
-            "name": "操作类型",
+          "type": {
+            "name": "类型",
             "items": [
               {
-                "value": "enc_des",
-                "name": "DES 加密"
+                "value": "showPanel",
+                "name": "显示面板"
               },
               {
-                "value": "dec_des",
-                "name": "DES 解密"
+                "value": "showSearch",
+                "name": "显示搜索框"
               },
               {
-                "value": "enc_aes",
-                "name": "AES 加密"
+                "value": "closeSearch",
+                "name": "关闭搜索框"
               },
               {
-                "value": "dec_aes",
-                "name": "AES 解密"
+                "value": "showCircleMenu",
+                "name": "显示轮盘菜单 (点击)"
               },
               {
-                "value": "enc_rsa",
-                "name": "RSA 加密"
+                "value": "showTextSelectionToolbar",
+                "name": "显示选中文本工具条"
               },
               {
-                "value": "dec_rsa",
-                "name": "RSA 解密"
+                "value": "togglePause",
+                "name": "切换暂停状态"
               },
               {
-                "value": "hash_hmac",
-                "name": "键控哈希 HMAC"
+                "value": "runLastAction",
+                "name": "运行最后使用的动作"
               },
               {
-                "value": "hash",
-                "name": "哈希（MD5、SHA1等）"
+                "value": "startAppVoiceInput",
+                "name": "启动App语音输入"
               },
               {
-                "value": "local_enc",
-                "name": "自用加密"
+                "value": "stopAllActions",
+                "name": "停止运行中的动作"
               },
               {
-                "value": "local_dec",
-                "name": "自用解密"
+                "value": "reinstallMouseHook",
+                "name": "重新加载键鼠挂钩"
+              },
+              {
+                "value": "ResetKeyboard",
+                "name": "重置键盘状态"
+              },
+              {
+                "value": "showDashboardWindow",
+                "name": "显示仪表盘窗口"
+              },
+              {
+                "value": "showConfigWindow",
+                "name": "显示设置窗口"
+              },
+              {
+                "value": "showExeSettingWindow",
+                "name": "显示场景、动作与触发管理窗口"
+              },
+              {
+                "value": "closeAllFloatWindow",
+                "name": "关闭所有悬浮按钮"
+              },
+              {
+                "value": "loadProfile",
+                "name": "加载动作页"
+              },
+              {
+                "value": "loadExeProfiles",
+                "name": "加载场景动作（锁定切换）"
+              },
+              {
+                "value": "loadExeProfilesNoLock",
+                "name": "加载场景动作（不锁定切换）"
+              },
+              {
+                "value": "ToggleLockPanel",
+                "name": "锁定/解锁 动作页自动切换"
+              },
+              {
+                "value": "editAction",
+                "name": "编辑动作"
+              },
+              {
+                "value": "RestartQuicker",
+                "name": "重启Quicker"
+              },
+              {
+                "value": "SetPushActiveClient",
+                "name": "推送服务：设置为活动客户端"
+              },
+              {
+                "value": "StartSearchWithAction",
+                "name": "使用当前动作进行实时搜索"
+              },
+              {
+                "value": "SearchWithCertainAction",
+                "name": "使用指定动作进行实时搜索"
+              },
+              {
+                "value": "operation_show_context_menu",
+                "name": "显示剪贴板上下文菜单"
+              },
+              {
+                "value": "LoadSkin",
+                "name": "加载外观/切换主题(专业版功能)"
+              },
+              {
+                "value": "ExitQuicker",
+                "name": "退出Quicker"
+              },
+              {
+                "value": "FloatAction",
+                "name": "悬浮动作(专业版功能)"
+              },
+              {
+                "value": "ToggleFloatButtons",
+                "name": "切换所有悬浮按钮显示"
+              },
+              {
+                "value": "ShowHideImageWindows",
+                "name": "显示或隐藏所有图片窗口"
+              },
+              {
+                "value": "RemoveAction",
+                "name": "删除当前动作"
+              },
+              {
+                "value": "GetActionInfo",
+                "name": "根据ID获取动作信息"
+              },
+              {
+                "value": "GetLastEditedAction",
+                "name": "获取最后打开编辑器的动作"
+              },
+              {
+                "value": "showFloatingGroupManager",
+                "name": "打开悬浮分组管理"
+              },
+              {
+                "value": "GetRecentActions",
+                "name": "获取最近使用的动作列表"
+              },
+              {
+                "value": "showActionDrafts",
+                "name": "打开暂存区"
+              },
+              {
+                "value": "setPaused",
+                "name": "暂停Quicker"
+              },
+              {
+                "value": "setResumed",
+                "name": "恢复Quicker"
               }
             ]
           },
-          "inputContentType": {
-            "name": "输入内容类型",
+          "theme": {
+            "name": "主题模式",
             "items": [
               {
-                "value": "text",
-                "name": "文本"
+                "value": "",
+                "name": "不改变"
               },
               {
-                "value": "base64",
-                "name": "Base64编码"
+                "value": "auto",
+                "name": "跟随Windows"
               },
               {
-                "value": "hex",
-                "name": "十六进制编码"
+                "value": "light",
+                "name": "浅色"
+              },
+              {
+                "value": "dark",
+                "name": "暗色"
+              },
+              {
+                "value": "toggle",
+                "name": "切换浅色和暗色"
               }
             ]
           },
-          "keyContentType": {
-            "name": "密钥内容类型",
+          "viewMode": {
+            "name": "显示状态",
             "items": [
               {
-                "value": "text",
-                "name": "文本"
+                "value": "HideAll",
+                "name": "隐藏全部"
               },
               {
-                "value": "base64",
-                "name": "Base64编码"
+                "value": "ByProcess",
+                "name": "自动(按关联进程切换)"
               },
               {
-                "value": "hex",
-                "name": "十六进制编码"
-              }
-            ]
-          },
-          "ivContentType": {
-            "name": "初始化向量IV内容类型",
-            "items": [
-              {
-                "value": "text",
-                "name": "文本"
+                "value": "ShowAll",
+                "name": "显示全部"
               },
               {
-                "value": "base64",
-                "name": "Base64编码"
-              },
-              {
-                "value": "hex",
-                "name": "十六进制编码"
-              }
-            ]
-          },
-          "hashType": {
-            "name": "算法",
-            "items": [
-              {
-                "value": "MD5",
-                "name": "MD5"
-              },
-              {
-                "value": "SHA1",
-                "name": "SHA1"
-              },
-              {
-                "value": "SHA256",
-                "name": "SHA256"
-              },
-              {
-                "value": "SHA384",
-                "name": "SHA384"
-              },
-              {
-                "value": "SHA512",
-                "name": "SHA512"
-              }
-            ]
-          },
-          "hmacAlgorithm": {
-            "name": "算法",
-            "items": [
-              {
-                "value": "HMACSHA1",
-                "name": "HMACSHA1"
-              },
-              {
-                "value": "HMACSHA256",
-                "name": "HMACSHA256"
-              },
-              {
-                "value": "HMACSHA384",
-                "name": "HMACSHA384"
-              },
-              {
-                "value": "HMACSHA512",
-                "name": "HMACSHA512"
-              },
-              {
-                "value": "HMACMD5",
-                "name": "HMACMD5"
-              }
-            ]
-          },
-          "cipherMode": {
-            "name": "运算模式",
-            "items": [
-              {
-                "value": "CBC",
-                "name": "CBC(密码块链，默认)"
-              },
-              {
-                "value": "CFB",
-                "name": "CFB(加密反馈)"
-              },
-              {
-                "value": "CTS",
-                "name": "CTS(密文窃取)"
-              },
-              {
-                "value": "ECB",
-                "name": "ECB(电子密码本)"
-              },
-              {
-                "value": "OFB",
-                "name": "OFB(输出反馈)"
-              }
-            ]
-          },
-          "paddingMode": {
-            "name": "填充模式",
-            "items": [
-              {
-                "value": "PKCS7",
-                "name": "PKCS7"
-              },
-              {
-                "value": "None",
-                "name": "None"
-              },
-              {
-                "value": "ANSIX923",
-                "name": "ANSIX923"
-              },
-              {
-                "value": "ISO10126",
-                "name": "ISO10126"
-              },
-              {
-                "value": "Zeros",
-                "name": "Zeros"
+                "value": "ToggleHideAndAuto",
+                "name": "切换隐藏和自动"
               }
             ]
           }
         }
       }
-    },
-    {
-      "key": "sys:showText",
-      "name": "文本窗口",
-      "changedFields": [],
-      "inputs": {
-        "added": [
-          {
-            "key": "autoScrollWhenAppend",
-            "name": "追加时自动滚动",
-            "type": "Boolean",
-            "description": "关闭后，追加内容时保留阅读位置、光标和选区。",
-            "isAdvanced": true,
-            "validForList": [
-              "WAIT",
-              "NO_WAIT"
-            ],
-            "condition": "仅：WAIT, NO_WAIT",
-            "defaultValue": "true",
-            "defaultValueRaw": true,
-            "variableMode": "UseVarOrInput"
-          }
-        ],
-        "removed": [],
-        "changed": []
-      },
-      "outputs": {
-        "added": [],
-        "removed": [],
-        "changed": []
-      },
-      "selectionsChanged": false
     }
   ]
 }

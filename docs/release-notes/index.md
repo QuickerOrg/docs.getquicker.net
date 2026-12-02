@@ -61,9 +61,16 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.53**；版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.54**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.54 · 动作模板与程序路径触发 {/* #2354 */}
+
+- [动作模板与模板动作](/v2/features/template-actions)介绍如何将公共子程序设为可复用的模板，为不同动作保存各自的参数，以及如何编辑和调试。
+- [按程序路径限制触发](/v2/features/triggers/#trigger-process-paths)说明如何按绝对目录或完整 exe 路径限制触发。[动作快捷键](/v2/features/triggers/action-hotkeys#从动作入口编辑已有规则)支持将待删除规则与其它改动一起保存。[#694](https://github.com/QuickerOrg/Quicker2-issues/issues/694) · [#703](https://github.com/QuickerOrg/Quicker2-issues/issues/703)
+- [Quicker 截图](/v2/features/screenshot/capture-pro#capture-history-2325)在支持手动调整的模式下可直接拖动或缩放恢复的选区。[OCR 结果窗](/v2/features/screenshot/ocr#结果窗)的界面文字跟随默认字体。
+- [2.3.54 升级与回退](/v2/migration/upgrade-and-rollback#template-actions-and-process-paths-2354)说明混用旧版时的模板动作和路径匹配限制。
 
 ### 2.3.53 · 在线 OCR、公式识别与暂停设置 {/* #2353 */}
 

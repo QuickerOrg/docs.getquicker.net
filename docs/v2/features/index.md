@@ -24,6 +24,7 @@ hide_table_of_contents: true
   {href: '/v2/features/triggers/', label: '快捷键与鼠标触发', description: '快捷键、手势、轮盘、划词工具条和其他触发方式。'},
   {href: '/v2/features/floating-actions', label: '悬浮动作与分组', description: '把动作留在桌面上，整理悬浮布局或跟随程序窗口。'},
   {href: '/v2/features/actions', label: '动作的运行与管理', description: '了解动作、面板入口和引用关系，避免误删动作本体。'},
+  {href: '/v2/features/template-actions', label: '动作模板与模板动作', description: '将公共子程序设为模板，用不同参数复用同一流程。'},
   {href: '/v2/features/quick-operations', label: '快速操作与操作类型', description: '为轮盘、文本指令、超级键和触发规则选择操作。'},
   {href: '/v2/features/basic-actions', label: '基础操作：输入、打开与运行', description: '选择输入、运行程序、打开文件、网址和链接动作等操作。'},
   {href: '/v2/features/context-menu', label: '内容上下文菜单', description: '配置文本、图片和文件上下文菜单、搜索网址与文件移动目标。'},

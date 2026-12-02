@@ -293,6 +293,7 @@ const config: Config = {
                   'v2/features/triggers/index',
                   'v2/features/floating-actions',
                   'v2/features/actions',
+                  'v2/features/template-actions',
                   'v2/features/quick-operations',
                   'v2/features/basic-actions',
                   'v2/features/context-menu',

@@ -479,6 +479,8 @@ legacyContentUpdatedAt: "2025-10-30T03:16:55.000Z"
 
 子程序树在编辑器里另有一栏，操作见 [子程序](/v2/xaction/concepts/subprogram)。
 
+打开的子程序标签放不下时，可将鼠标放在标签栏上滚动，也可点击左右箭头横向浏览。
+
 ![](./img/xaction-editor-037-6427831871.png)
 
 变量列表见 [变量](/v2/xaction/concepts/variables)。
@@ -561,6 +563,7 @@ legacyContentUpdatedAt: "2025-10-30T03:16:55.000Z"
 
 ## 历史版本相关变化
 
+- [2.3.55](/release-notes#2355)：子程序标签栏支持横向滚动。
 以下为与本页相关的重要变化，当前用法以正文为准。
 
 - [2.3.25](/release-notes#2325--截图现场尺寸约束与-ai-编辑)：设计器助手可修改菜单和配置。

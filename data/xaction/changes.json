@@ -1,51 +1,42 @@
 {
   "schemaVersion": 1,
   "baselineCreated": false,
-  "fromGeneratedAt": "2026-11-29 17:50:03",
-  "toGeneratedAt": "2026-12-01 16:09:34",
+  "fromGeneratedAt": "2026-12-01 16:09:34",
+  "toGeneratedAt": "2026-12-04 19:32:21",
   "summary": {
     "addedModules": 0,
     "removedModules": 0,
-    "changedModules": 3
+    "changedModules": 5
   },
   "addedModules": [],
   "removedModules": [],
   "changedModules": [
     {
-      "key": "sys:mathocr",
-      "name": "公式识别",
+      "key": "sys:WriteImageFile",
+      "name": "写入图片文件",
       "changedFields": [],
       "inputs": {
         "added": [],
         "removed": [],
         "changed": [
           {
-            "key": "image",
+            "key": "quality",
             "before": {
-              "key": "image",
-              "name": "公式图片",
-              "type": "Image",
-              "description": "指定待识别的图片变量、图片文件的路径或网址(通过表达式传入)。",
-              "validForList": [
-                "Mathpix"
-              ],
-              "condition": "仅：Mathpix",
-              "defaultValue": "",
+              "key": "quality",
+              "name": "图片质量",
+              "type": "Text",
+              "description": "保存为JPG格式时的图片质量参数。范围10-100。",
+              "defaultValue": "95",
+              "defaultValueRaw": 95,
               "required": true,
               "variableMode": "UseVarOrInput"
             },
             "after": {
-              "key": "image",
-              "name": "公式图片",
-              "type": "Image",
-              "description": "指定待识别的图片变量或本地文件路径。Mathpix 也支持通过表达式传入图片网址。",
-              "validForList": [
-                "Mathpix",
-                "Quicker"
-              ],
-              "condition": "仅：Mathpix, Quicker",
+              "key": "quality",
+              "name": "图片质量",
+              "type": "Text",
+              "description": "JPEG/WebP 质量10-100。留空时 JPEG 使用95，WebP 使用无损；填写后 WebP 使用有损。",
               "defaultValue": "",
-              "required": true,
               "variableMode": "UseVarOrInput"
             }
           }
@@ -56,39 +47,218 @@
         "removed": [],
         "changed": []
       },
+      "selectionsChanged": false
+    },
+    {
+      "key": "sys:screenCapturePro",
+      "name": "交互截图",
+      "changedFields": [],
+      "inputs": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "outputs": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
       "selectionsChanged": true,
       "selections": {
         "before": {
-          "vendor": {
-            "name": "厂商接口",
+          "operation": {
+            "name": "操作",
             "items": [
               {
-                "value": "Mathpix",
-                "name": "图片识别(Mathpix)"
+                "value": "capture",
+                "name": "截图"
               },
               {
-                "value": "MathpixStrokes",
-                "name": "手写并识别(Mathpix)"
+                "value": "capture_now",
+                "name": "框选即出图"
+              },
+              {
+                "value": "copy",
+                "name": "立刻复制"
+              },
+              {
+                "value": "pin",
+                "name": "立刻贴图"
+              },
+              {
+                "value": "ocr_copy",
+                "name": "识别并复制"
+              },
+              {
+                "value": "ocr",
+                "name": "文本识别"
+              },
+              {
+                "value": "table",
+                "name": "表格识别"
+              },
+              {
+                "value": "formula",
+                "name": "公式识别"
+              },
+              {
+                "value": "translate",
+                "name": "文本翻译"
+              },
+              {
+                "value": "image_translate",
+                "name": "图片翻译"
+              },
+              {
+                "value": "quick_save",
+                "name": "快速保存"
+              },
+              {
+                "value": "historyCaptures",
+                "name": "打开截图历史"
+              },
+              {
+                "value": "historyRecordings",
+                "name": "打开录屏历史"
+              },
+              {
+                "value": "settings",
+                "name": "打开截图设置"
+              }
+            ]
+          },
+          "includeCursor": {
+            "name": "包含鼠标指针",
+            "items": [
+              {
+                "value": "inherit",
+                "name": "跟随设置"
+              },
+              {
+                "value": "include",
+                "name": "包含"
+              },
+              {
+                "value": "exclude",
+                "name": "不包含"
+              }
+            ]
+          },
+          "saveFormat": {
+            "name": "保存格式",
+            "items": [
+              {
+                "value": "inherit",
+                "name": "跟随设置"
+              },
+              {
+                "value": "png",
+                "name": "PNG"
+              },
+              {
+                "value": "jpeg",
+                "name": "JPEG"
               }
             ]
           }
         },
         "after": {
-          "vendor": {
-            "name": "厂商接口",
+          "operation": {
+            "name": "操作",
             "items": [
               {
-                "value": "Mathpix",
-                "name": "图片识别(Mathpix)"
+                "value": "capture",
+                "name": "截图"
               },
               {
-                "value": "MathpixStrokes",
-                "name": "手写并识别(Mathpix)"
+                "value": "capture_now",
+                "name": "框选即出图"
               },
               {
-                "value": "Quicker",
-                "name": "Quicker 公式识别",
-                "description": "上传图片到 Quicker 进行识别，支持图片变量和本地文件。仅专业版可用，每个账号每 10 秒可请求一次。"
+                "value": "copy",
+                "name": "立刻复制"
+              },
+              {
+                "value": "pin",
+                "name": "立刻贴图"
+              },
+              {
+                "value": "ocr_copy",
+                "name": "识别并复制"
+              },
+              {
+                "value": "ocr",
+                "name": "文本识别"
+              },
+              {
+                "value": "table",
+                "name": "表格识别"
+              },
+              {
+                "value": "formula",
+                "name": "公式识别"
+              },
+              {
+                "value": "translate",
+                "name": "文本翻译"
+              },
+              {
+                "value": "image_translate",
+                "name": "图片翻译"
+              },
+              {
+                "value": "quick_save",
+                "name": "快速保存"
+              },
+              {
+                "value": "historyCaptures",
+                "name": "打开截图历史"
+              },
+              {
+                "value": "historyRecordings",
+                "name": "打开录屏历史"
+              },
+              {
+                "value": "settings",
+                "name": "打开截图设置"
+              }
+            ]
+          },
+          "includeCursor": {
+            "name": "包含鼠标指针",
+            "items": [
+              {
+                "value": "inherit",
+                "name": "跟随设置"
+              },
+              {
+                "value": "include",
+                "name": "包含"
+              },
+              {
+                "value": "exclude",
+                "name": "不包含"
+              }
+            ]
+          },
+          "saveFormat": {
+            "name": "保存格式",
+            "items": [
+              {
+                "value": "inherit",
+                "name": "跟随设置"
+              },
+              {
+                "value": "png",
+                "name": "PNG"
+              },
+              {
+                "value": "jpeg",
+                "name": "JPEG"
+              },
+              {
+                "value": "webp",
+                "name": "WebP（无损）"
               }
             ]
           }
@@ -96,40 +266,199 @@
       }
     },
     {
-      "key": "sys:basic-ocr",
-      "name": "基础OCR",
+      "key": "sys:imgProcess",
+      "name": "图片处理",
       "changedFields": [],
       "inputs": {
         "added": [],
         "removed": [],
         "changed": [
           {
-            "key": "offlineMode",
+            "key": "filterParams",
             "before": {
-              "key": "offlineMode",
-              "name": "离线模式",
-              "type": "Enum",
-              "description": "Quicker 文字 OCR：旧动作选择仅离线时转为本地 OCR。表格识别：自动和在线均使用本地文字＋在线表格处理，不再支持仅离线。",
-              "isAdvanced": true,
+              "key": "filterParams",
+              "name": "处理参数",
+              "type": "Text",
+              "description": "每行设定一个处理步骤，具体设置请参考文档",
               "validForList": [
-                "QuickerServerOcr"
+                "Filters"
               ],
-              "condition": "仅：QuickerServerOcr",
-              "defaultValue": "Auto",
+              "condition": "仅：Filters",
+              "defaultValue": "",
               "variableMode": "Input"
             },
             "after": {
-              "key": "offlineMode",
-              "name": "离线模式",
-              "type": "Enum",
-              "description": "Quicker 文字 OCR：旧动作选择仅离线时转为本地 OCR。表格识别：在线模式完全由服务端识别，自动模式按全局 OCR 策略选择服务端识字或复用本地识字，不支持仅离线。",
-              "isAdvanced": true,
+              "key": "filterParams",
+              "name": "处理参数",
+              "type": "Text",
+              "description": "每行设定一个处理步骤，具体设置请参考文档。支持 Load:WebP路径、Format:webp；WebP 未指定 Quality 时无损，指定时有损。",
               "validForList": [
-                "QuickerServerOcr"
+                "Filters"
               ],
-              "condition": "仅：QuickerServerOcr",
-              "defaultValue": "Auto",
+              "condition": "仅：Filters",
+              "defaultValue": "",
               "variableMode": "Input"
+            }
+          }
+        ]
+      },
+      "outputs": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "selectionsChanged": false
+    },
+    {
+      "key": "sys:remoteFile",
+      "name": "远程文件",
+      "changedFields": [],
+      "inputs": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          {
+            "key": "imageFormat",
+            "before": {
+              "key": "imageFormat",
+              "name": "图片格式",
+              "type": "Enum",
+              "description": "远端文件扩展名须与格式一致：PNG 用 .png，JPEG 用 .jpg 或 .jpeg。",
+              "visibleWhen": {
+                "kind": "All",
+                "conditions": [
+                  {
+                    "kind": "Field",
+                    "fieldKey": "operation",
+                    "operator": "In",
+                    "values": [
+                      "upload"
+                    ]
+                  },
+                  {
+                    "kind": "Field",
+                    "fieldKey": "uploadSource",
+                    "operator": "In",
+                    "values": [
+                      "image"
+                    ]
+                  }
+                ]
+              },
+              "condition": "(operation 为 \"upload\" 且 uploadSource 为 \"image\")",
+              "defaultValue": "png",
+              "variableMode": "UseVarOrInput"
+            },
+            "after": {
+              "key": "imageFormat",
+              "name": "图片格式",
+              "type": "Enum",
+              "description": "远端文件扩展名须与格式一致：PNG 用 .png，JPEG 用 .jpg 或 .jpeg，WebP 用 .webp。",
+              "visibleWhen": {
+                "kind": "All",
+                "conditions": [
+                  {
+                    "kind": "Field",
+                    "fieldKey": "operation",
+                    "operator": "In",
+                    "values": [
+                      "upload"
+                    ]
+                  },
+                  {
+                    "kind": "Field",
+                    "fieldKey": "uploadSource",
+                    "operator": "In",
+                    "values": [
+                      "image"
+                    ]
+                  }
+                ]
+              },
+              "condition": "(operation 为 \"upload\" 且 uploadSource 为 \"image\")",
+              "defaultValue": "png",
+              "variableMode": "UseVarOrInput"
+            }
+          },
+          {
+            "key": "jpegQuality",
+            "before": {
+              "key": "jpegQuality",
+              "name": "JPEG 质量",
+              "type": "Number",
+              "description": "1–100；透明部分使用白色背景。",
+              "visibleWhen": {
+                "kind": "All",
+                "conditions": [
+                  {
+                    "kind": "Field",
+                    "fieldKey": "operation",
+                    "operator": "In",
+                    "values": [
+                      "upload"
+                    ]
+                  },
+                  {
+                    "kind": "Field",
+                    "fieldKey": "uploadSource",
+                    "operator": "In",
+                    "values": [
+                      "image"
+                    ]
+                  },
+                  {
+                    "kind": "Field",
+                    "fieldKey": "imageFormat",
+                    "operator": "In",
+                    "values": [
+                      "jpeg"
+                    ]
+                  }
+                ]
+              },
+              "condition": "(operation 为 \"upload\" 且 uploadSource 为 \"image\" 且 imageFormat 为 \"jpeg\")",
+              "defaultValue": "90",
+              "defaultValueRaw": 90,
+              "variableMode": "UseVarOrInput"
+            },
+            "after": {
+              "key": "jpegQuality",
+              "name": "JPEG/WebP 质量",
+              "type": "Number",
+              "description": "1–100；留空时 JPEG 使用 90、WebP 无损。JPEG 透明部分使用白色背景。",
+              "visibleWhen": {
+                "kind": "All",
+                "conditions": [
+                  {
+                    "kind": "Field",
+                    "fieldKey": "operation",
+                    "operator": "In",
+                    "values": [
+                      "upload"
+                    ]
+                  },
+                  {
+                    "kind": "Field",
+                    "fieldKey": "uploadSource",
+                    "operator": "In",
+                    "values": [
+                      "image"
+                    ]
+                  },
+                  {
+                    "kind": "Field",
+                    "fieldKey": "imageFormat",
+                    "operator": "In",
+                    "values": [
+                      "jpeg",
+                      "webp"
+                    ]
+                  }
+                ]
+              },
+              "condition": "(operation 为 \"upload\" 且 uploadSource 为 \"image\" 且 imageFormat 为 \"jpeg\"、\"webp\")",
+              "defaultValue": "",
+              "variableMode": "UseVarOrInput"
             }
           }
         ]
@@ -143,334 +472,360 @@
       "selections": {
         "before": {
           "operation": {
-            "name": "接口/引擎",
+            "name": "操作",
             "items": [
               {
-                "value": "QuickerServerOcr",
-                "name": "Quicker OCR引擎"
+                "value": "listAccounts",
+                "name": "获取账号列表"
               },
               {
-                "value": "WindowsOcr",
-                "name": "Windows10/11 内置OCR引擎"
+                "value": "upload",
+                "name": "上传"
               },
               {
-                "value": "baidu-basic",
-                "name": "百度通用文字识别（自定义帐号）"
+                "value": "download",
+                "name": "下载/读取内容"
               },
               {
-                "value": "baidu-quicker",
-                "name": "百度通用文字识别（Quicker帐号）"
+                "value": "list",
+                "name": "列目录"
               },
               {
-                "value": "baidu-custom",
-                "name": "百度自定义接口识别（自定义帐号）"
+                "value": "query",
+                "name": "查询"
               },
               {
-                "value": "table_quicker",
-                "name": "表格识别（本地文字＋在线表格，会员）"
+                "value": "createDirectory",
+                "name": "新建目录"
               },
               {
-                "value": "LocalOcr",
-                "name": "本地 OCR"
+                "value": "deleteFile",
+                "name": "删除文件"
+              },
+              {
+                "value": "deleteDirectory",
+                "name": "删除目录"
+              },
+              {
+                "value": "moveFile",
+                "name": "移动/重命名文件"
+              },
+              {
+                "value": "copyFile",
+                "name": "复制文件"
+              },
+              {
+                "value": "batchRead",
+                "name": "批量读取内容"
+              },
+              {
+                "value": "batchDownload",
+                "name": "批量下载文件"
+              },
+              {
+                "value": "uploadFolder",
+                "name": "上传文件夹"
+              },
+              {
+                "value": "downloadFolder",
+                "name": "下载文件夹"
               }
             ]
           },
-          "punctuationType": {
-            "name": "转换标点符号",
+          "uploadSource": {
+            "name": "上传内容",
             "items": [
               {
-                "value": "no",
-                "name": "不转换"
+                "value": "file",
+                "name": "本地文件"
               },
               {
-                "value": "sbc",
-                "name": "全角符号"
+                "value": "text",
+                "name": "文本"
               },
               {
-                "value": "dbc",
-                "name": "半角符号"
+                "value": "bytes",
+                "name": "字节数组"
+              },
+              {
+                "value": "image",
+                "name": "图片"
               }
             ]
           },
-          "mergeChapter": {
-            "name": "合并段落",
+          "batchContent": {
+            "name": "读取内容",
             "items": [
               {
-                "value": "no",
-                "name": "不合并"
+                "value": "text",
+                "name": "文本"
               },
               {
-                "value": "merge",
-                "name": "合并"
+                "value": "bytes",
+                "name": "字节数组"
               }
             ]
           },
-          "interface": {
-            "name": "接口名称或网址",
+          "downloadMode": {
+            "name": "下载方式",
             "items": [
               {
-                "value": "general_basic",
-                "name": "通用文字识别（标准版）"
+                "value": "file",
+                "name": "保存为本地文件"
               },
               {
-                "value": "general",
-                "name": "通用文字识别（标准含位置版）"
+                "value": "text",
+                "name": "读取为文本"
               },
               {
-                "value": "accurate_basic",
-                "name": "通用文字识别（高精度版）"
+                "value": "bytes",
+                "name": "读取为字节数组"
               },
               {
-                "value": "accurate",
-                "name": "通用文字识别（高精度含位置版）"
-              },
-              {
-                "value": "handwriting",
-                "name": "手写文字识别"
-              },
-              {
-                "value": "numbers",
-                "name": "数字识别"
-              },
-              {
-                "value": "doc_analysis_office",
-                "name": "办公文档识别"
-              },
-              {
-                "value": "form",
-                "name": "表格文字识别(同步接口)"
-              },
-              {
-                "value": "qrcode",
-                "name": "二维码识别"
+                "value": "image",
+                "name": "图片"
               }
             ]
           },
-          "lang": {
-            "name": "语言",
+          "imageFormat": {
+            "name": "图片格式",
             "items": [
               {
-                "value": "CHN_ENG",
-                "name": "中英混合"
+                "value": "png",
+                "name": "PNG"
               },
               {
-                "value": "ENG",
-                "name": "英语"
-              },
-              {
-                "value": "KOR",
-                "name": "韩语"
-              },
-              {
-                "value": "JAP",
-                "name": "日语"
-              },
-              {
-                "value": "CHT",
-                "name": "繁体中文"
-              },
-              {
-                "value": "LAT",
-                "name": "拉丁语"
-              },
-              {
-                "value": "ARA",
-                "name": "阿拉伯语"
+                "value": "jpeg",
+                "name": "JPEG"
               }
             ]
           },
-          "offlineMode": {
-            "name": "离线模式",
+          "existsPolicy": {
+            "name": "已存在时",
             "items": [
               {
-                "value": "Auto",
-                "name": "自动"
+                "value": "fail",
+                "name": "失败"
               },
               {
-                "value": "OnlineOnly",
-                "name": "仅使用在线服务"
+                "value": "skip",
+                "name": "跳过"
               },
               {
-                "value": "OfflineOnly",
-                "name": "仅使用离线引擎"
+                "value": "overwrite",
+                "name": "覆盖"
               }
             ]
           },
-          "modelTier": {
-            "name": "模型",
+          "moveExistsPolicy": {
+            "name": "目标已存在时",
             "items": [
               {
-                "value": "tiny",
-                "name": "快速"
+                "value": "fail",
+                "name": "失败"
               },
               {
-                "value": "small",
-                "name": "标准"
+                "value": "overwrite",
+                "name": "覆盖"
+              }
+            ]
+          },
+          "listFilter": {
+            "name": "列出",
+            "items": [
+              {
+                "value": "all",
+                "name": "全部"
+              },
+              {
+                "value": "files",
+                "name": "只列文件"
+              },
+              {
+                "value": "directories",
+                "name": "只列目录"
               }
             ]
           }
         },
         "after": {
           "operation": {
-            "name": "接口/引擎",
+            "name": "操作",
             "items": [
               {
-                "value": "QuickerServerOcr",
-                "name": "Quicker OCR引擎"
+                "value": "listAccounts",
+                "name": "获取账号列表"
               },
               {
-                "value": "WindowsOcr",
-                "name": "Windows10/11 内置OCR引擎"
+                "value": "upload",
+                "name": "上传"
               },
               {
-                "value": "baidu-basic",
-                "name": "百度通用文字识别（自定义帐号）"
+                "value": "download",
+                "name": "下载/读取内容"
               },
               {
-                "value": "baidu-custom",
-                "name": "百度自定义接口识别（自定义帐号）"
+                "value": "list",
+                "name": "列目录"
               },
               {
-                "value": "table_quicker",
-                "name": "表格识别（在线，会员）"
+                "value": "query",
+                "name": "查询"
               },
               {
-                "value": "LocalOcr",
-                "name": "本地 OCR"
+                "value": "createDirectory",
+                "name": "新建目录"
+              },
+              {
+                "value": "deleteFile",
+                "name": "删除文件"
+              },
+              {
+                "value": "deleteDirectory",
+                "name": "删除目录"
+              },
+              {
+                "value": "moveFile",
+                "name": "移动/重命名文件"
+              },
+              {
+                "value": "copyFile",
+                "name": "复制文件"
+              },
+              {
+                "value": "batchRead",
+                "name": "批量读取内容"
+              },
+              {
+                "value": "batchDownload",
+                "name": "批量下载文件"
+              },
+              {
+                "value": "uploadFolder",
+                "name": "上传文件夹"
+              },
+              {
+                "value": "downloadFolder",
+                "name": "下载文件夹"
               }
             ]
           },
-          "punctuationType": {
-            "name": "转换标点符号",
+          "uploadSource": {
+            "name": "上传内容",
             "items": [
               {
-                "value": "no",
-                "name": "不转换"
+                "value": "file",
+                "name": "本地文件"
               },
               {
-                "value": "sbc",
-                "name": "全角符号"
+                "value": "text",
+                "name": "文本"
               },
               {
-                "value": "dbc",
-                "name": "半角符号"
+                "value": "bytes",
+                "name": "字节数组"
+              },
+              {
+                "value": "image",
+                "name": "图片"
               }
             ]
           },
-          "mergeChapter": {
-            "name": "合并段落",
+          "batchContent": {
+            "name": "读取内容",
             "items": [
               {
-                "value": "no",
-                "name": "不合并"
+                "value": "text",
+                "name": "文本"
               },
               {
-                "value": "merge",
-                "name": "合并"
+                "value": "bytes",
+                "name": "字节数组"
               }
             ]
           },
-          "interface": {
-            "name": "接口名称或网址",
+          "downloadMode": {
+            "name": "下载方式",
             "items": [
               {
-                "value": "general_basic",
-                "name": "通用文字识别（标准版）"
+                "value": "file",
+                "name": "保存为本地文件"
               },
               {
-                "value": "general",
-                "name": "通用文字识别（标准含位置版）"
+                "value": "text",
+                "name": "读取为文本"
               },
               {
-                "value": "accurate_basic",
-                "name": "通用文字识别（高精度版）"
+                "value": "bytes",
+                "name": "读取为字节数组"
               },
               {
-                "value": "accurate",
-                "name": "通用文字识别（高精度含位置版）"
-              },
-              {
-                "value": "handwriting",
-                "name": "手写文字识别"
-              },
-              {
-                "value": "numbers",
-                "name": "数字识别"
-              },
-              {
-                "value": "doc_analysis_office",
-                "name": "办公文档识别"
-              },
-              {
-                "value": "form",
-                "name": "表格文字识别(同步接口)"
-              },
-              {
-                "value": "qrcode",
-                "name": "二维码识别"
+                "value": "image",
+                "name": "图片"
               }
             ]
           },
-          "lang": {
-            "name": "语言",
+          "imageFormat": {
+            "name": "图片格式",
             "items": [
               {
-                "value": "CHN_ENG",
-                "name": "中英混合"
+                "value": "png",
+                "name": "PNG"
               },
               {
-                "value": "ENG",
-                "name": "英语"
+                "value": "jpeg",
+                "name": "JPEG"
               },
               {
-                "value": "KOR",
-                "name": "韩语"
-              },
-              {
-                "value": "JAP",
-                "name": "日语"
-              },
-              {
-                "value": "CHT",
-                "name": "繁体中文"
-              },
-              {
-                "value": "LAT",
-                "name": "拉丁语"
-              },
-              {
-                "value": "ARA",
-                "name": "阿拉伯语"
+                "value": "webp",
+                "name": "WebP"
               }
             ]
           },
-          "offlineMode": {
-            "name": "离线模式",
+          "existsPolicy": {
+            "name": "已存在时",
             "items": [
               {
-                "value": "Auto",
-                "name": "自动"
+                "value": "fail",
+                "name": "失败"
               },
               {
-                "value": "OnlineOnly",
-                "name": "仅使用在线服务"
+                "value": "skip",
+                "name": "跳过"
               },
               {
-                "value": "OfflineOnly",
-                "name": "仅使用离线引擎"
+                "value": "overwrite",
+                "name": "覆盖"
               }
             ]
           },
-          "modelTier": {
-            "name": "模型",
+          "moveExistsPolicy": {
+            "name": "目标已存在时",
             "items": [
               {
-                "value": "tiny",
-                "name": "快速"
+                "value": "fail",
+                "name": "失败"
               },
               {
-                "value": "small",
-                "name": "标准"
+                "value": "overwrite",
+                "name": "覆盖"
+              }
+            ]
+          },
+          "listFilter": {
+            "name": "列出",
+            "items": [
+              {
+                "value": "all",
+                "name": "全部"
+              },
+              {
+                "value": "files",
+                "name": "只列文件"
+              },
+              {
+                "value": "directories",
+                "name": "只列目录"
               }
             ]
           }
@@ -484,7 +839,37 @@
       "inputs": {
         "added": [],
         "removed": [],
-        "changed": []
+        "changed": [
+          {
+            "key": "skinId",
+            "before": {
+              "key": "skinId",
+              "name": "外观ID",
+              "type": "Text",
+              "description": "请在外观网页中复制外观ID",
+              "validForList": [
+                "LoadSkin"
+              ],
+              "condition": "仅：LoadSkin",
+              "defaultValue": "",
+              "required": true,
+              "variableMode": "UseVarOrInput"
+            },
+            "after": {
+              "key": "skinId",
+              "name": "旧外观 ID",
+              "type": "Text",
+              "description": "仅用于兼容旧外观库 ID。设置主题模式后会忽略此项，新建动作请留空。",
+              "isAdvanced": true,
+              "validForList": [
+                "LoadSkin"
+              ],
+              "condition": "仅：LoadSkin",
+              "defaultValue": "",
+              "variableMode": "UseVarOrInput"
+            }
+          }
+        ]
       },
       "outputs": {
         "added": [],
@@ -519,7 +904,7 @@
               },
               {
                 "value": "togglePause",
-                "name": "禁用/启用"
+                "name": "切换暂停状态"
               },
               {
                 "value": "runLastAction",
@@ -640,6 +1025,14 @@
               {
                 "value": "showActionDrafts",
                 "name": "打开暂存区"
+              },
+              {
+                "value": "setPaused",
+                "name": "暂停Quicker"
+              },
+              {
+                "value": "setResumed",
+                "name": "恢复Quicker"
               }
             ]
           },
@@ -796,7 +1189,7 @@
               },
               {
                 "value": "LoadSkin",
-                "name": "加载外观/切换主题(专业版功能)"
+                "name": "切换主题（专业版功能）"
               },
               {
                 "value": "ExitQuicker",

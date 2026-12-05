@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01 16:09:34",
+  "generatedAt": "2026-12-04 19:32:21",
   "moduleCount": 176,
   "legacyMappedModuleCount": 0,
   "migratedLegacyModuleCount": 0,
@@ -8835,10 +8835,8 @@
           "key": "quality",
           "name": "图片质量",
           "type": "Text",
-          "description": "保存为JPG格式时的图片质量参数。范围10-100。",
-          "defaultValue": "95",
-          "defaultValueRaw": 95,
-          "required": true,
+          "description": "JPEG/WebP 质量10-100。留空时 JPEG 使用95，WebP 使用无损；填写后 WebP 使用有损。",
+          "defaultValue": "",
           "variableMode": "UseVarOrInput"
         },
         {
@@ -12932,6 +12930,10 @@
             {
               "value": "jpeg",
               "name": "JPEG"
+            },
+            {
+              "value": "webp",
+              "name": "WebP（无损）"
             }
           ]
         }
@@ -15211,7 +15213,7 @@
           "key": "filterParams",
           "name": "处理参数",
           "type": "Text",
-          "description": "每行设定一个处理步骤，具体设置请参考文档",
+          "description": "每行设定一个处理步骤，具体设置请参考文档。支持 Load:WebP路径、Format:webp；WebP 未指定 Quality 时无损，指定时有损。",
           "validForList": [
             "Filters"
           ],
@@ -17904,7 +17906,7 @@
           "key": "imageFormat",
           "name": "图片格式",
           "type": "Enum",
-          "description": "远端文件扩展名须与格式一致：PNG 用 .png，JPEG 用 .jpg 或 .jpeg。",
+          "description": "远端文件扩展名须与格式一致：PNG 用 .png，JPEG 用 .jpg 或 .jpeg，WebP 用 .webp。",
           "visibleWhen": {
             "kind": "All",
             "conditions": [
@@ -17963,9 +17965,9 @@
         },
         {
           "key": "jpegQuality",
-          "name": "JPEG 质量",
+          "name": "JPEG/WebP 质量",
           "type": "Number",
-          "description": "1–100；透明部分使用白色背景。",
+          "description": "1–100；留空时 JPEG 使用 90、WebP 无损。JPEG 透明部分使用白色背景。",
           "visibleWhen": {
             "kind": "All",
             "conditions": [
@@ -17990,14 +17992,14 @@
                 "fieldKey": "imageFormat",
                 "operator": "In",
                 "values": [
-                  "jpeg"
+                  "jpeg",
+                  "webp"
                 ]
               }
             ]
           },
-          "condition": "(operation 为 \"upload\" 且 uploadSource 为 \"image\" 且 imageFormat 为 \"jpeg\")",
-          "defaultValue": "90",
-          "defaultValueRaw": 90,
+          "condition": "(operation 为 \"upload\" 且 uploadSource 为 \"image\" 且 imageFormat 为 \"jpeg\"、\"webp\")",
+          "defaultValue": "",
           "variableMode": "UseVarOrInput"
         },
         {
@@ -18551,6 +18553,10 @@
             {
               "value": "jpeg",
               "name": "JPEG"
+            },
+            {
+              "value": "webp",
+              "name": "WebP"
             }
           ]
         },
@@ -41513,15 +41519,15 @@
         },
         {
           "key": "skinId",
-          "name": "外观ID",
+          "name": "旧外观 ID",
           "type": "Text",
-          "description": "请在外观网页中复制外观ID",
+          "description": "仅用于兼容旧外观库 ID。设置主题模式后会忽略此项，新建动作请留空。",
+          "isAdvanced": true,
           "validForList": [
             "LoadSkin"
           ],
           "condition": "仅：LoadSkin",
           "defaultValue": "",
-          "required": true,
           "variableMode": "UseVarOrInput"
         },
         {
@@ -41756,7 +41762,7 @@
             },
             {
               "value": "LoadSkin",
-              "name": "加载外观/切换主题(专业版功能)"
+              "name": "切换主题（专业版功能）"
             },
             {
               "value": "ExitQuicker",

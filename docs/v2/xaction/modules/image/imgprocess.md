@@ -136,7 +136,7 @@ Save:{savePath}
 | EntropyCrop | `EntropyCrop:阈值`（0–255）。[原始文档](https://imageprocessor.org/imageprocessor/imagefactory/entropycrop/)。四周大面积单色时较好 |
 | 滤镜 | `Filter:序号`。0 黑白、1 漫画、2 Gotham、3 灰度、4 HiSatch、5 反转、6 Lomograph、7 LoSatch、8 宝丽来、9 棕褐。[原始文档](https://imageprocessor.org/imageprocessor/imagefactory/filter/) |
 | 翻转 | `Flip:true` 垂直；`Flip:false` 水平 |
-| 设置保存格式 | `Format:png\|jpg\|tiff\|bmp\|gif`。透明色请先 `Format:png` |
+| 设置保存格式 | `Format:png\|jpg\|tiff\|bmp\|gif\|webp`。透明色请先 `Format:png` |
 | Gamma | `Gamma:值`，通常 0.2–0.5 |
 | 高斯模糊 | `GaussianBlur:像素数`，越大越糊 |
 | 高斯锐化 | `GaussianSharpen:像素数` |
@@ -159,7 +159,7 @@ Save:{savePath}
 | 文字水印 | `Watermark:字体;字号;颜色;风格;透明度;位置;阴影;垂直;RTL;文字`。风格可用 Bold / Italic / Underline / Strikeout，逗号分隔。位置 `x,y`，或 `x,y,锚点`，或 `x,y,锚点,顺时针角度`；空则居中。锚点含义同 ResizeEx。文字可用 `\r\n` 换行。垂直、RTL 官方文档无对应参数，可能无效 |
 | 二值化 | `Threshold:亮度`（0–255）。高于变白，低于变黑 |
 | 底色过滤 | `WhiteThreshold:亮度`。高于变白，其余不变。常用于扫描件去纸色 |
-| 输出质量 | `Quality:0-100`。只对 Save 到 jpg 有效 |
+| 输出质量 | `Quality:0-100`。适用于 JPEG 和 WebP。WebP 省略此命令时使用无损编码 |
 | 清除 Exif | `ClearMetaData:` |
 
 ### 参考图片

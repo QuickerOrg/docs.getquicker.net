@@ -61,9 +61,21 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.54**，版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.55**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.55 · 外观、WebP 与触发规则 {/* #2355 */}
+
+- [面板外观](/v2/features/settings#面板外观)说明浅色、深色配色的启用方法，以及如何只恢复配色和背景。旧外观库、外观分享和旧预置风格入口已退出 V2。
+- [Quicker 截图](/v2/features/screenshot/capture-pro#保存为-webp)可保存无损 WebP。[写入图片文件](/v2/xaction/modules/writeimagefile)、[图片处理](/v2/xaction/modules/imgprocess)和[远程文件](/v2/features/remote-files)支持 WebP 输出。Markdown 支持播放 GIF 和动态 WebP。
+- [截图文字识别](/v2/features/screenshot/ocr#截图内选字与全文编辑)可在复制时合并多行，[公式结果](/v2/features/screenshot/ocr#formula-ocr)可复制带右编号的 Markdown。录屏修复了裁剪后导出可能丢失音频的问题。
+- [动作快捷键](/v2/features/triggers/action-hotkeys#从动作入口编辑已有规则)可启停已有规则，按实际生效范围提示同键冲突，录入时会提示小键盘回车不受支持。[#710](https://github.com/QuickerOrg/Quicker2-issues/issues/710) · [#709](https://github.com/QuickerOrg/Quicker2-issues/issues/709) · [#705](https://github.com/QuickerOrg/Quicker2-issues/issues/705)
+- [扩展热键](/v2/features/triggers/powerkeys#copy-rules)可复制为新规则。[触发与引用](/v2/features/actions#trigger-and-reference-2336)把高级鼠标触发和左键辅助列在「直接触发」中。[#706](https://github.com/QuickerOrg/Quicker2-issues/issues/706) · [#708](https://github.com/QuickerOrg/Quicker2-issues/issues/708)
+- [动作编辑器](/v2/xaction/concepts/xaction-editor#子程序和变量)支持横向滚动子程序标签，修复嵌套步骤点击，并恢复多线程步骤组失败时的提示。模板动作可在可编辑下拉框输入自定义值。[#712](https://github.com/QuickerOrg/Quicker2-issues/issues/712) · [#713](https://github.com/QuickerOrg/Quicker2-issues/issues/713) · [#711](https://github.com/QuickerOrg/Quicker2-issues/issues/711) · [#704（运行动作输入框对齐）](https://github.com/QuickerOrg/Quicker2-issues/issues/704)
+- [新版动作面板](/v2/features/action-panel/usage#场景标签和分组)可同时显示程序场景与附加场景。[轮盘菜单](/v2/features/triggers/circle-menu)可预览引用动作的图标。[分享动作](/v2/features/action-sharing#分享或更新动作)会恢复上次保存的分享范围。
+- [AI 工作台](/v2/features/ai/mcp-and-external-agents#tool-budget-and-mcp-2331)会为新对话沿用上次手动选择的每轮工具调用额度，新建公共子程序时即可打开窗口助手。
+- [2.3.55 升级与回退](/v2/migration/upgrade-and-rollback#appearance-webp-and-local-preferences-2355)说明旧外观 ID、WebP 格式与新增本机偏好的影响。
 
 ### 2.3.54 · 动作模板与程序路径触发 {/* #2354 */}
 

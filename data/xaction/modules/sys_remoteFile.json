@@ -268,7 +268,7 @@
       "key": "imageFormat",
       "name": "图片格式",
       "type": "Enum",
-      "description": "远端文件扩展名须与格式一致：PNG 用 .png，JPEG 用 .jpg 或 .jpeg。",
+      "description": "远端文件扩展名须与格式一致：PNG 用 .png，JPEG 用 .jpg 或 .jpeg，WebP 用 .webp。",
       "visibleWhen": {
         "kind": "All",
         "conditions": [
@@ -327,9 +327,9 @@
     },
     {
       "key": "jpegQuality",
-      "name": "JPEG 质量",
+      "name": "JPEG/WebP 质量",
       "type": "Number",
-      "description": "1–100；透明部分使用白色背景。",
+      "description": "1–100；留空时 JPEG 使用 90、WebP 无损。JPEG 透明部分使用白色背景。",
       "visibleWhen": {
         "kind": "All",
         "conditions": [
@@ -354,14 +354,14 @@
             "fieldKey": "imageFormat",
             "operator": "In",
             "values": [
-              "jpeg"
+              "jpeg",
+              "webp"
             ]
           }
         ]
       },
-      "condition": "(operation 为 \"upload\" 且 uploadSource 为 \"image\" 且 imageFormat 为 \"jpeg\")",
-      "defaultValue": "90",
-      "defaultValueRaw": 90,
+      "condition": "(operation 为 \"upload\" 且 uploadSource 为 \"image\" 且 imageFormat 为 \"jpeg\"、\"webp\")",
+      "defaultValue": "",
       "variableMode": "UseVarOrInput"
     },
     {
@@ -915,6 +915,10 @@
         {
           "value": "jpeg",
           "name": "JPEG"
+        },
+        {
+          "value": "webp",
+          "name": "WebP"
         }
       ]
     },

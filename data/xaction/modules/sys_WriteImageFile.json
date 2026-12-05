@@ -32,10 +32,8 @@
       "key": "quality",
       "name": "图片质量",
       "type": "Text",
-      "description": "保存为JPG格式时的图片质量参数。范围10-100。",
-      "defaultValue": "95",
-      "defaultValueRaw": 95,
-      "required": true,
+      "description": "JPEG/WebP 质量10-100。留空时 JPEG 使用95，WebP 使用无损；填写后 WebP 使用有损。",
+      "defaultValue": "",
       "variableMode": "UseVarOrInput"
     },
     {

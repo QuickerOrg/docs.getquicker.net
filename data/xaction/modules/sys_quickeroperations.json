@@ -145,15 +145,15 @@
     },
     {
       "key": "skinId",
-      "name": "外观ID",
+      "name": "旧外观 ID",
       "type": "Text",
-      "description": "请在外观网页中复制外观ID",
+      "description": "仅用于兼容旧外观库 ID。设置主题模式后会忽略此项，新建动作请留空。",
+      "isAdvanced": true,
       "validForList": [
         "LoadSkin"
       ],
       "condition": "仅：LoadSkin",
       "defaultValue": "",
-      "required": true,
       "variableMode": "UseVarOrInput"
     },
     {
@@ -388,7 +388,7 @@
         },
         {
           "value": "LoadSkin",
-          "name": "加载外观/切换主题(专业版功能)"
+          "name": "切换主题（专业版功能）"
         },
         {
           "value": "ExitQuicker",

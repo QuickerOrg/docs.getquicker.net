@@ -315,23 +315,19 @@ legacyContentUpdatedAt: "2024-08-20T01:16:01.000Z"
 
 按当前剪贴板内容弹出内容上下文菜单。
 
-### 加载外观/切换主题(专业版功能)
+### 切换主题（专业版功能） {/* #加载外观切换主题专业版功能 */}
 
-加载指定外观，并可切换浅色 / 暗色。需要专业版。只改主题时，**外观ID** 可留空。
+为 Quicker 切换浅色、深色或跟随系统的主题模式。需要专业版。
 
 <ModuleParamPreview
   moduleKey="sys:quickeroperations"
-  focusKeys={['type', 'skinId', 'theme', 'isSuccess']}
+  focusKeys={['type', 'theme', 'isSuccess']}
   values={{
     type: 'LoadSkin',
-    skinId: '16e905c4-bdab-40d6-ff8e-08dcbaf60df3',
-    theme: '',
   }}
 />
 
-**外观ID**：在外观库详情页复制。
-
-![](./img/quickeroperations-021-c3af82bff7.png)
+使用已有「加载外观」步骤时，请设置 **主题模式**。旧外观 ID 仅供 Quicker 1.x 使用，V2 中只填写外观 ID 会执行失败。
 
 **主题模式**：不改变、跟随 Windows、浅色、暗色、切换浅色和暗色。
 

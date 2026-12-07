@@ -44,9 +44,9 @@
     },
     {
       "key": "pid",
-      "name": "进程ID",
+      "name": "首个匹配进程ID",
       "type": "Integer",
-      "description": "找到的第一个匹配进程的ID"
+      "description": "按进程名查询时，返回本次匹配列表第一项的进程ID，列表顺序没有保证。按有效PID查询时，返回指定进程的ID。未找到时返回0。"
     },
     {
       "key": "pidList",

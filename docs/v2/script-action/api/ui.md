@@ -8,6 +8,8 @@ sidebar_position: 10
 
 `Ui.React` 的窗口控制选项见 [UiOptions](./types/uioptions.md)；设置 `AllowResize`、`ShowMinimizeButton` 或 `ShowMaximizeButton` 后可调整窗口尺寸，默认均关闭。TSX 输入控件的自动聚焦及窗口命令用法见 [React 界面](../../xaction/modules/ui/reactui.md#window-controls-2337)。这些选项只用于 `Ui.React`，不要据此推断其它对话框也支持。
 
+`Ui.Form` 的 `buttons` 第一项是确认按钮。需要显示图标时，可写成 `"[fa:Regular_RedoAlt]刷新(重新加载数据)|refresh"`。括号内是悬停说明，可省略。使用带图标的按钮需要 2.3.56 或更新版本。
+
 {/* script-api:start */}
 
 Quicker 自己弹出的对话框、通知与窗口；操作其他程序窗口里的界面元素见 qk.Uia。用户取消返回 null（Confirm 返回 false）；每次运行最多 100 个对话框（OpenText/ShowMenu/ShowToolbar/OpenProgress/ShowImage/Pin 各计 1 次，ProgressWin 更新不计）、100 条通知（另限每秒 5 条）。各窗口的 operations 按钮（Select/ShowText/OpenText/OpenProgress）点击即关闭该窗口并返回 Operation，不执行任何操作。
@@ -191,7 +193,7 @@ FormResult? Form(IEnumerable<Field> fields, IDictionary<string, object?>? values
 | `IEnumerable<Field> fields` | 字段列表（Field）。 |
 | `IDictionary<string, object?>? values = null` | 初值，覆盖 Field.Value。 |
 | `string? note = null` | 表单上方提示。 |
-| `string[]? buttons = null` | 按钮 "标题(_K)&#124;值"，首个为确认（缺省确认值 "ok"）；不支持图标，值不能含 &#124;。 |
+| `string[]? buttons = null` | 按钮 "标题(_K)&#124;值" 或 "[fa:图标]标题(可选说明)&#124;值"，首个为确认（缺省确认值 "ok"）；值不能含 &#124;。 |
 | `string? group = null` | 初始分组。 |
 | `bool enterSubmit = true` | 见本成员和所在域的说明。 |
 | `int width = 0` | 窗口宽度；0 为 500。 |
@@ -563,8 +565,7 @@ object? React(string source, object? input = null, int width = 0, int height = 0
 
 ## 历史版本相关变化
 
-以下为与本页相关的重要变化，当前用法以正文为准。
-
+- [2.3.56](/release-notes#2356)：Ui.Form 的自定义按钮支持图标和悬停说明。
 - [2.3.37](/release-notes#2337--框选贴图选字关联动作与规则分类)：Ui.React 可配置窗口大小调整与最小化、最大化按钮。
 
 更早记录与完整修复列表见[更新记录](/release-notes)。

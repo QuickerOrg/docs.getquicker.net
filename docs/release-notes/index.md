@@ -61,9 +61,19 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.55**，版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.56**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.56 · 自动触发分组、表单按钮与 AI 回答引用 {/* #2356 */}
+
+- [自动运行动作与事件触发](/v2/features/settings#automatic-trigger-rule-groups)可搜索、按分组筛选，也可用右键批量移动规则。
+- [多字段表单](/v2/xaction/modules/form)的自定义按钮可加图标和悬停说明。打开步骤较多的动作时，编辑器按可见范围加载顶层步骤。调试时公共子程序的输入记录去重。[#717](https://github.com/QuickerOrg/Quicker2-issues/issues/717) · [#716](https://github.com/QuickerOrg/Quicker2-issues/issues/716)
+- [AI 工作台](/v2/features/ai-and-agent#annotate-workbench-replies)可对回答片段添加评论，并随下一条消息发送。
+- [检查程序已启动/获取进程信息](/v2/xaction/modules/checkprocessexists)按进程名查询时，单项输出使用匹配列表首项。[#714](https://github.com/QuickerOrg/Quicker2-issues/issues/714)
+- [Markdown 动图](/v2/features/settings#markdown-动图)自动播放，原有的三项 GIF 外观设置已移除。
+- 修复空格作为扩展热键引导键时 Acrobat 无法单按空格滚动、音频设备事件可能阻塞播放、公式对照预览裁切。Windows 应用目录读取失败时，应用搜索仍会扫描其它来源。[#694](https://github.com/QuickerOrg/Quicker2-issues/issues/694)
+- [2.3.56 升级与回退](/v2/migration/upgrade-and-rollback#trigger-groups-and-ai-drafts-2356)说明规则分组、AI 草稿和同名进程查询的兼容边界。
 
 ### 2.3.55 · 外观、WebP 与触发规则 {/* #2355 */}
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04 19:32:21",
+  "generatedAt": "2026-12-06 17:37:38",
   "moduleCount": 176,
   "legacyMappedModuleCount": 0,
   "migratedLegacyModuleCount": 0,
@@ -39570,9 +39570,9 @@
         },
         {
           "key": "pid",
-          "name": "进程ID",
+          "name": "首个匹配进程ID",
           "type": "Integer",
-          "description": "找到的第一个匹配进程的ID"
+          "description": "按进程名查询时，返回本次匹配列表第一项的进程ID，列表顺序没有保证。按有效PID查询时，返回指定进程的ID。未找到时返回0。"
         },
         {
           "key": "pidList",
@@ -44600,7 +44600,7 @@
           "key": "customButtons",
           "name": "自定义按钮",
           "type": "Text",
-          "description": "使用\"标题|返回值\"的形式定义按钮，多个按钮用换行分隔。",
+          "description": "使用\"标题|返回值\"或\"[图标]标题(可选说明)|返回值\"的形式定义按钮，多个按钮用换行分隔。例如：[fa:Regular_RedoAlt]刷新(重新加载数据)|refresh。",
           "isAdvanced": true,
           "defaultValue": "",
           "variableMode": "Input"

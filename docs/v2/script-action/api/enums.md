@@ -39,8 +39,8 @@ sidebar_position: 10
 | `Files.Hash` | `output` | `hex`、`base64` | 否 |
 | `Text.Hash` | `algorithm` | `md5`、`sha1`、`sha256`、`sha384`、`sha512` | 否 |
 | `Text.Hash` | `output` | `hex`、`base64` | 否 |
-| `Img.ToBytes` | `format` | `png`、`jpg`、`bmp` | 否 |
-| `Img.ToBase64` | `format` | `png`、`jpg`、`bmp` | 否 |
+| `Img.ToBytes` | `format` | `png`、`jpg`、`bmp`、`gif`、`tif`、`webp` | 否 |
+| `Img.ToBase64` | `format` | `png`、`jpg`、`bmp`、`gif`、`tif`、`webp` | 否 |
 | `Screen.Capture` | `screen` | `all`、`primary`、`mouse` | 否 |
 | `Screen.CapturePro` | `mode` | `capture`、`captureNow`、`copy`、`pin`、`ocr`、`ocrCopy`、`table`、`formula`、`translate`、`imageTranslate`、`quickSave` | 否 |
 | `Vision.Ocr` | `model` | `tiny`、`small` | 否 |

@@ -111,15 +111,15 @@ Img Invert()
 ## Img.ToBytes
 
 ```csharp
-byte[] ToBytes(string format = "png", int quality = 90)
+byte[] ToBytes(string format = "png", int? quality = null)
 ```
 
 编码为字节（可返回或写入文件）；编码结果最多 256 MiB，编码失败报 IMAGE_ENCODE_FAILED。
 
 | 参数声明 | 说明 |
 |---|---|
-| `string format = "png"` | png&#124;jpg&#124;bmp。 取值：`png`、`jpg`、`bmp`。 |
-| `int quality = 90` | JPEG 质量 1–100（只用于 jpg）。 |
+| `string format = "png"` | png&#124;jpg&#124;bmp&#124;gif&#124;tif&#124;webp。 取值：`png`、`jpg`、`bmp`、`gif`、`tif`、`webp`。 |
+| `int? quality = null` | JPEG/WebP 质量 1–100；WebP 省略时无损、填写时有损。 |
 
 返回类型：`byte[]`。空值、用户取消和异常行为以成员及域说明为准。
 
@@ -128,7 +128,7 @@ byte[] ToBytes(string format = "png", int quality = 90)
 ## Img.ToBase64
 
 ```csharp
-string ToBase64(bool dataUri = false, string format = "png", int quality = 90)
+string ToBase64(bool dataUri = false, string format = "png", int? quality = null)
 ```
 
 编码为 Base64 文本（可返回）；默认 PNG。
@@ -136,8 +136,8 @@ string ToBase64(bool dataUri = false, string format = "png", int quality = 90)
 | 参数声明 | 说明 |
 |---|---|
 | `bool dataUri = false` | 带 data URI 前缀（如 data:image/png;base64,）。 |
-| `string format = "png"` | png&#124;jpg&#124;bmp。 取值：`png`、`jpg`、`bmp`。 |
-| `int quality = 90` | JPEG 质量 1–100（只用于 jpg）。 |
+| `string format = "png"` | png&#124;jpg&#124;bmp&#124;gif&#124;tif&#124;webp。 取值：`png`、`jpg`、`bmp`、`gif`、`tif`、`webp`。 |
+| `int? quality = null` | JPEG/WebP 质量 1–100；WebP 省略时无损、填写时有损。 |
 
 返回类型：`string`。空值、用户取消和异常行为以成员及域说明为准。
 

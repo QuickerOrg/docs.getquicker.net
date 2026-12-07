@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "451610f8984fa9afa5e17309924cc1e8120a7e11",
-  "productVersion": "2.3.51+Branch.codex-docs-export-2351.Sha.451610f8984fa9afa5e17309924cc1e8120a7e11.451610f8984fa9afa5e17309924cc1e8120a7e11",
-  "assemblySha256": "35f950fce95d89b3957f0e1b15d076562dfdf224e4c4a4aaa3d5b403cbd026cb",
+  "sourceCommit": "83f8e9e39e1db3a231aa3b8aba3c4aba7a9f685c",
+  "productVersion": "2.3.56+Branch.codex-docs-v2.3.56-export.Sha.83f8e9e39e1db3a231aa3b8aba3c4aba7a9f685c.83f8e9e39e1db3a231aa3b8aba3c4aba7a9f685c",
+  "assemblySha256": "97095429a2fd79b95a63503b9d7f6764644ba7720185c750c2343147fba5c754",
   "apiVersion": 1,
   "domains": [
     {
@@ -1112,7 +1112,7 @@
               "type": "string[]?",
               "declaration": "string[]? buttons = null",
               "optional": true,
-              "description": "按钮 \"标题(_K)|值\"，首个为确认（缺省确认值 \"ok\"）；不支持图标，值不能含 |。",
+              "description": "按钮 \"标题(_K)|值\" 或 \"[fa:图标]标题(可选说明)|值\"，首个为确认（缺省确认值 \"ok\"）；值不能含 |。",
               "values": null
             },
             {
@@ -4917,7 +4917,7 @@
           "name": "Load",
           "signature": "Img Load(object source)",
           "returns": "Img",
-          "description": "读取图片（png/jpg/gif/bmp/tif/ico，不支持 webp；取第一帧，按 EXIF 方向转正）。路径规则与 qk.Files 相同（可用 UNC），网址最多 32 MiB、30 秒；数据（含 Base64/data URI）最多 64 MiB；ftp:/file: 等其他协议报 INVALID_ARGUMENT，无法解码报 IMAGE_DECODE_FAILED。",
+          "description": "读取图片（png/jpg/gif/bmp/tif/ico/webp；WebP 取首帧合成画布，其他格式按 EXIF 方向转正）。路径规则与 qk.Files 相同（可用 UNC），网址最多 32 MiB、30 秒；数据（含 Base64/data URI）最多 64 MiB；ftp:/file: 等其他协议报 INVALID_ARGUMENT，无法解码报 IMAGE_DECODE_FAILED。",
           "parameters": [
             {
               "name": "source",
@@ -4934,9 +4934,9 @@
         {
           "key": "Image.Save",
           "name": "Save",
-          "signature": "string Save(Img image, string path, int quality = 90, bool overwrite = false)",
+          "signature": "string Save(Img image, string path, int? quality = null, bool overwrite = false)",
           "returns": "string",
-          "description": "保存为文件并返回完整路径；格式按扩展名（png|jpg|jpeg|bmp|gif|tif|tiff）。路径规则与 qk.Files 相同；写同目录临时文件后替换，已存在且未 overwrite 报 FILE_FAILED，编码失败报 IMAGE_ENCODE_FAILED。",
+          "description": "保存为文件并返回完整路径；格式按扩展名（png|jpg|jpeg|bmp|gif|tif|tiff|webp）。路径规则与 qk.Files 相同；写同目录临时文件后替换，已存在且未 overwrite 报 FILE_FAILED，编码失败报 IMAGE_ENCODE_FAILED。",
           "parameters": [
             {
               "name": "image",
@@ -4956,10 +4956,10 @@
             },
             {
               "name": "quality",
-              "type": "int",
-              "declaration": "int quality = 90",
+              "type": "int?",
+              "declaration": "int? quality = null",
               "optional": true,
-              "description": "JPEG 质量 1–100。",
+              "description": "JPEG/WebP 质量 1–100；WebP 省略时无损、填写时有损。",
               "values": null
             },
             {
@@ -9162,7 +9162,7 @@
         {
           "key": "Img.ToBytes",
           "name": "ToBytes",
-          "signature": "byte[] ToBytes(string format = \"png\", int quality = 90)",
+          "signature": "byte[] ToBytes(string format = \"png\", int? quality = null)",
           "returns": "byte[]",
           "description": "编码为字节（可返回或写入文件）；编码结果最多 256 MiB，编码失败报 IMAGE_ENCODE_FAILED。",
           "parameters": [
@@ -9171,24 +9171,27 @@
               "type": "string",
               "declaration": "string format = \"png\"",
               "optional": true,
-              "description": "png|jpg|bmp。",
+              "description": "png|jpg|bmp|gif|tif|webp。",
               "values": {
                 "owner": "Img.ToBytes",
                 "target": "format",
                 "values": [
                   "png",
                   "jpg",
-                  "bmp"
+                  "bmp",
+                  "gif",
+                  "tif",
+                  "webp"
                 ],
                 "open": false
               }
             },
             {
               "name": "quality",
-              "type": "int",
-              "declaration": "int quality = 90",
+              "type": "int?",
+              "declaration": "int? quality = null",
               "optional": true,
-              "description": "JPEG 质量 1–100（只用于 jpg）。",
+              "description": "JPEG/WebP 质量 1–100；WebP 省略时无损、填写时有损。",
               "values": null
             }
           ],
@@ -9198,7 +9201,7 @@
         {
           "key": "Img.ToBase64",
           "name": "ToBase64",
-          "signature": "string ToBase64(bool dataUri = false, string format = \"png\", int quality = 90)",
+          "signature": "string ToBase64(bool dataUri = false, string format = \"png\", int? quality = null)",
           "returns": "string",
           "description": "编码为 Base64 文本（可返回）；默认 PNG。",
           "parameters": [
@@ -9215,24 +9218,27 @@
               "type": "string",
               "declaration": "string format = \"png\"",
               "optional": true,
-              "description": "png|jpg|bmp。",
+              "description": "png|jpg|bmp|gif|tif|webp。",
               "values": {
                 "owner": "Img.ToBase64",
                 "target": "format",
                 "values": [
                   "png",
                   "jpg",
-                  "bmp"
+                  "bmp",
+                  "gif",
+                  "tif",
+                  "webp"
                 ],
                 "open": false
               }
             },
             {
               "name": "quality",
-              "type": "int",
-              "declaration": "int quality = 90",
+              "type": "int?",
+              "declaration": "int? quality = null",
               "optional": true,
-              "description": "JPEG 质量 1–100（只用于 jpg）。",
+              "description": "JPEG/WebP 质量 1–100；WebP 省略时无损、填写时有损。",
               "values": null
             }
           ],
@@ -11155,7 +11161,10 @@
       "values": [
         "png",
         "jpg",
-        "bmp"
+        "bmp",
+        "gif",
+        "tif",
+        "webp"
       ],
       "open": false
     },
@@ -11165,7 +11174,10 @@
       "values": [
         "png",
         "jpg",
-        "bmp"
+        "bmp",
+        "gif",
+        "tif",
+        "webp"
       ],
       "open": false
     },

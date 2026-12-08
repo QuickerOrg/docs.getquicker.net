@@ -14,7 +14,7 @@ comments: true
 
 ### 2.2.16 · 悬浮分组与截图工具栏
 
-- 补充[悬浮分组受控合并与中间拆分](/v2/features/floating-actions#移动和整理)、[搜索引擎 JSON 批量导入导出](/v2/features/tools#自定义搜索引擎的导入导出)。
+- 补充[悬浮分组受控合并与中间拆分](/v2/features/floating-actions#移动和整理)、[搜索引擎 JSON 批量导入导出](/v2/features/search#自定义搜索引擎的导入导出)。
 - 补充[Quicker 截图自定义工具栏可视化编排](/v2/features/screenshot/capture-pro#标注)：拖动排序、添加子程序或动作、设置图标大小；并记录网络路径图标探测、表单多行高度、提示消息、录屏结束和缩略图等修复。
 
 ### 2.2.15 · 面板与贴图细节

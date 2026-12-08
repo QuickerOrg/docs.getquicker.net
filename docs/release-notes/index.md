@@ -86,7 +86,7 @@ comments: true
 
 ### 2.3.56 · 自动触发分组、表单按钮与 AI 回答引用 {/* #2356 */}
 
-- [自动运行动作与事件触发](/v2/features/settings#automatic-trigger-rule-groups)可搜索、按分组筛选，也可用右键批量移动规则。
+- [自动运行动作与事件触发](/v2/features/triggers/automatic-triggers#automatic-trigger-rule-groups)可搜索、按分组筛选，也可用右键批量移动规则。
 - [多字段表单](/v2/xaction/modules/form)的自定义按钮可加图标和悬停说明。打开步骤较多的动作时，编辑器按可见范围加载顶层步骤。调试时公共子程序的输入记录去重。[#717](https://github.com/QuickerOrg/Quicker2-issues/issues/717) · [#716](https://github.com/QuickerOrg/Quicker2-issues/issues/716)
 - [AI 工作台](/v2/features/ai-and-agent#annotate-workbench-replies)可对回答片段添加评论，并随下一条消息发送。
 - [检查程序已启动/获取进程信息](/v2/xaction/modules/checkprocessexists)按进程名查询时，单项输出使用匹配列表首项。[#714](https://github.com/QuickerOrg/Quicker2-issues/issues/714)
@@ -154,11 +154,11 @@ comments: true
 
 - [相关场景合并显示](/v2/features/action-panel/usage#2317--合并显示父子场景动作)补充“面板设置”中的上下文场景选项，说明父场景顺序与分组来源标注；[分组导航](/v2/features/action-panel/usage#group-navigation)同步顶部圆点行的精简显示。软件同版减少场景切换时的按钮创建和重复布局开销。
 - [扩展热键](/v2/features/triggers/powerkeys#global-groups-2349)补充全局规则底部分组标签、横向滚动，以及紧凑键盘预览中的配置边框和数量标识。
-- [事件触发](/v2/features/settings#事件触发)说明编辑类型后列表描述和提示会同步刷新；完整修复记录见官网。
+- [事件触发](/v2/features/triggers/automatic-triggers#事件触发)说明编辑类型后列表描述和提示会同步刷新；完整修复记录见官网。
 
 ### 2.3.48 · 蓝牙断开原因与模型名称
 
-- [蓝牙事件](/v2/features/settings#bluetooth-disconnect-2348)说明关闭电脑蓝牙时的断开触发、断开原因参数及无法区分外设关机原因的边界。
+- [蓝牙事件](/v2/features/triggers/automatic-triggers#bluetooth-disconnect-2348)说明关闭电脑蓝牙时的断开触发、断开原因参数及无法区分外设关机原因的边界。
 - [模型选择](/v2/features/ai/prompt-library-and-sessions#session-recovery-2326)补充输入栏优先显示自定义模型名称、悬停查看 API 模型 ID；[面板设置](/v2/features/action-panel/usage#panel-layout)同步自由格子单组下隐藏创建动作磁贴选项。
 - [Shell文件操作](/v2/xaction/modules/shelloperation#显示系统上下文菜单)补充跨目录文件菜单修复。软件同版修复轮盘图标和标题空白、贴图富文本点击异常，完整记录见官网。
 
@@ -245,7 +245,7 @@ comments: true
 - 新增[屏幕拖选文字](/v2/features/screenshot/screen-text-selection)指南，介绍 Win＋左键预设、引导键配置、复制／编辑／翻译、结果工具条和冲突排查；[高级鼠标触发](/v2/features/triggers/advanced-mouse-triggers#text-and-capture-2336)补充附加修饰键与快速截图后处理。
 - [在线表格识别](/v2/features/screenshot/ocr#hybrid-table-2336)说明本地识字与上传处理的区别、会员和 x64 限制、模式选择、长表恢复及手动列宽；同步修正[基础 OCR](/v2/xaction/modules/basic-ocr#hybrid-table-step-2336)及脚本接口中的旧离线说明。
 - [OCR 结果窗口](/v2/features/screenshot/ocr#ocr-window-and-translation-2336)补充默认关闭的窗口复用及人工译文保护；[截图吸附](/v2/features/screenshot/capture-pro#capture-snap-2336)补充自动吸附开关与整窗轮廓；[录屏提示](/v2/features/screenshot/screen-recording#recording-key-privacy-2336)明确敏感输入保护方式。
-- [触发与引用](/v2/features/actions#trigger-and-reference-2336)说明集中管理、快捷编辑和来源定位；[规则动作列表](/v2/features/scenes#rule-action-list-2336)介绍轮盘、手势配置中的候选筛选；[USB 事件](/v2/features/triggers#usb-events-2336)说明连接周期、过滤及设备标识边界。
+- [触发与引用](/v2/features/actions#trigger-and-reference-2336)说明集中管理、快捷编辑和来源定位；[规则动作列表](/v2/features/scenes#rule-action-list-2336)介绍轮盘、手势配置中的候选筛选；[USB 事件](/v2/features/triggers/automatic-triggers#usb-events-2336)说明连接周期、过滤及设备标识边界。
 - [AI 会话引用与整理](/v2/features/ai/prompt-library-and-sessions#conversation-reference-2336)补充 `@` 引用、彩色标签、关联动作筛选、草稿恢复及整表复制；修正旧文中“草稿不保留任何引用”的描述。
 - [显示菜单](/v2/xaction/modules/showmenu#toolbar-2336)补充横向工具条与脚本接口；[搜索计算器](/v2/features/search#calculator-power-2336)补充 `^^` 乘方；[Mastercam](/v2/features/software-connections/software/mastercam)补充按年度查看在线实例。
 - 组合动作参数和脚本 API 按同一发布快照重新导出，补齐早期参考数据遗漏；同时修正已存在参数却仍写“尚未同步”的旧说明。已有 [CPU 渲染切换](/v2/what's-new/platform-and-compatibility#界面或远程桌面显示异常)说明继续适用。
@@ -507,7 +507,7 @@ comments: true
 - [悬浮分组](/v2/features/floating-actions#保存备份与恢复)：默认启用分组；异常旧布局可从空布局继续，首次保存前备份原文件。
 - [外部文件拖放](/v2/features/action-panel/usage#232--外部文件拖放)：改善跨权限拖放创建动作；流式布局支持多文件，自由格子仅接收空格中的单文件。
 - [多圈轮盘](/v2/features/triggers/circle-menu#232--轮盘基准尺寸)：按两圈基准说明尺寸，更多圈自动缩放，同次弹出切换来源保持统一尺度。
-- [设置多词搜索](/v2/features/tools#232--按路径组合搜索词)：用分类路径和选项标题组合定位，例如「黑名单 快捷键」。
+- [设置多词搜索](/v2/features/settings#232--按路径组合搜索词)：用分类路径和选项标题组合定位，例如「黑名单 快捷键」。
 
 - 补充[管理员启动与输出捕获限制](/v2/xaction/modules/run#限制与排障)，更新模块参数目录；升级、同步和回退边界见[升级与回退](/v2/migration/upgrade-and-rollback#232-键盘黑名单与悬浮分组)。
 
@@ -520,7 +520,7 @@ comments: true
 - [自定义操作窗](/v2/xaction/modules/custompanel#运行时编辑操作窗定义)新增「编辑操作窗定义」「按定义显示操作窗」，可在动作运行时打开设计器并按返回的定义显示窗口。
 - [检查路径/获取文件信息](/v2/xaction/modules/checkpathexists#区分路径不存在与查询失败)可选择查询失败后继续，需先检查是否成功和是否存在。
 - 截图与贴图：[截图内选字与全文编辑](/v2/features/screenshot/ocr#截图内选字与全文编辑)、[序号旁的文字说明](/v2/features/screenshot/capture-pro#序号旁的文字说明)、改版的[图片与录屏历史管理](/v2/features/screenshot/media-history#图片与录屏历史管理)，以及[窗口贴图缩放](/v2/features/screenshot/pin-window#窗口贴图缩放)。
-- [设置搜索](/v2/features/tools#搜索并定位设置)按页面组织结果并定位到选项；[窗口检查器](/v2/features/tools#查看控件树与取消选择)支持展开全部、展开分支和刷新节点，控件选择器可按 `Esc` 取消。
+- [设置搜索](/v2/features/settings#搜索并定位设置)按页面组织结果并定位到选项；[窗口检查器](/v2/features/tools#查看控件树与取消选择)支持展开全部、展开分支和刷新节点，控件选择器可按 `Esc` 取消。
 - [轮盘设置页](/v2/features/triggers/circle-menu#在设置中选择和编辑位置)单击只选中位置，双击或 `F2` 再编辑；[文本指令](/v2/features/triggers/text-commands#多条指令同时匹配)恢复较长指令优先匹配；[选择操作类型](/v2/features/triggers#选择操作类型)恢复为多级菜单。
 - [完整分享窗口](/v2/features/action-sharing#如何选择发布格式)新分享和更新时默认勾选兼容发布格式。WebDAV 目录查询与 301 跳转、长步骤编辑窗顶部出屏、Everything 修改时间排序等修复见[官网版本记录](https://getquicker.net/V2/Versions)。
 
@@ -536,7 +536,7 @@ comments: true
 ### 2.2.26 · 动作编辑 AI 分析、上下文菜单与入口整合
 
 - [动作编辑窗口 AI](/v2/features/ai-and-agent#用-ai-编写和修改动作)支持「运行并分析」：可查看最近运行结果、定位失败步骤并分析运行问题。
-- [上下文菜单](/v2/features/tools#上下文菜单)可按文本、图片、文件分别调整内置功能显隐；「管理关联动作」支持自动显示或手动挑选并调整顺序。
+- [上下文菜单](/v2/features/context-menu#挑选上下文菜单的内容)可按文本、图片、文件分别调整内置功能显隐；「管理关联动作」支持自动显示或手动挑选并调整顺序。
 - [轮盘菜单](/v2/features/triggers/circle-menu#按-f2-编辑指向的动作)显示时可按 `F2` 编辑鼠标指向的动作（默认开启，可在轮盘设置中关闭）；已有 F2 子动作及 F2 重复触发设置优先。回退注意见[升级与回退](/v2/migration/upgrade-and-rollback#2226-轮盘-f2-编辑指向的动作)。
 - 「动作管理」整合到 **设置 → 动作 → 全部动作**，「公共子程序管理」整合到 **设置 → 动作 → 公共子程序**；独立公共子程序窗口已移除。原「场景与动作」管理窗口更名为 **场景、动作与触发**。按键双击管理入口移至 **设置 → 功能快捷键**，原有数据沿用。入口说明见[动作面板](/v2/features/action-panel/usage#侧边栏快捷按钮)、[按键双击](/v2/features/triggers/key-double-click)。
 - [AI 对话](/v2/features/ai/prompt-library-and-sessions#对话界面)合并展示同轮程序变更，支持撤销已记录完整快照的整轮修改，并保留新对话与输入草稿；粘贴附件与图片文字识别改为按需处理。

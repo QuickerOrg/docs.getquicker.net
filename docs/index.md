@@ -35,7 +35,7 @@ Quicker 是 Windows 上的效率工具。你可以从面板运行动作，也可
   {href: '/v2/xaction/modules', label: '组合动作模块参考', description: '按分类查找步骤，查看参数、输出和使用说明。'},
   {href: '/v2/script-action', label: '脚本动作', description: '用 C# 语法与 qk API 编写、调试和分享动作。'},
   {href: '/v2/features/software-connections', label: '软件连接', description: '通过 Bridge 连接设计、建模和办公软件。'},
-  {href: '/v2/features/ai-and-agent', label: 'AI 与 Agent', description: '配置模型，用 AI 编写动作，连接外部助手。'},
+  {href: '/v2/features/ai', label: 'AI 使用', description: '配置模型，用 AI 编写动作，连接外部助手。'},
 ]} />
 
 <div className="docs-landing__more">

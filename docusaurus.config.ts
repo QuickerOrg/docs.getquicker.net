@@ -315,7 +315,6 @@ const config: Config = {
                   'v2/features/screenshot/index',
                   'v2/features/search',
                   'v2/features/displays-and-desktops',
-                  'v2/features/tools',
                 ],
               },
               {
@@ -335,6 +334,7 @@ const config: Config = {
                   'v2/features/account-and-sync',
                   'v2/features/license',
                   'v2/features/settings',
+                  'v2/features/tools',
                 ],
               },
             ];

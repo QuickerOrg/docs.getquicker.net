@@ -44,6 +44,8 @@ comments: true
 
 ## 反馈
 
+动作运行失败、触发异常或 Quicker 卡顿时，可先查看[维护与诊断](./features/tools.md)，按现象检查运行记录、日志或采集诊断报告。
+
 软件内的反馈入口、讨论区：[https://getquicker.net/QA](https://getquicker.net/QA)。报告问题时请带上 Windows 版本、Quicker 版本，以及能否稳定复现。
 
 ## 相关链接

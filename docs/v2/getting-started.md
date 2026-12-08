@@ -67,7 +67,7 @@ Quicker V2 提供四种主要编写方式，按任务复杂度和习惯选择即
 ## 还可以先用这些
 
 - [Quicker 截图](./features/screenshot/capture-pro.md)：选区、标注、复制、贴图。
-- [快速触发概览](./features/triggers/index.md)：手势、轮盘、快捷键、选中文本工具条等入口怎么选。
+- [触发方式](./features/triggers/index.md)：在快捷键、手势等手动入口和定时运行、事件触发之间选择。
 - [选中文本工具条](./features/triggers/text-selection-toolbar.md)：划词后出现一排动作。
 - [动作与动作面板](./features/actions.md)：运行、整理和引用关系。
 

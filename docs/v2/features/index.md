@@ -21,7 +21,7 @@ hide_table_of_contents: true
 <RelatedDocs layout="cards" items={[
   {href: '/v2/features/action-panel/', label: '动作面板', description: '打开面板、查找和运行动作，使用暂存区。'},
   {href: '/v2/features/scenes', label: '场景与分组', description: '按当前程序或网址组织动作，让常用入口出现在合适的位置。'},
-  {href: '/v2/features/triggers/', label: '快捷键与鼠标触发', description: '快捷键、手势、轮盘、划词工具条和其他触发方式。'},
+  {href: '/v2/features/triggers/', label: '触发方式', description: '选择快捷键、手势等手动入口，或配置启动后、定时和事件触发。'},
   {href: '/v2/features/floating-actions', label: '悬浮动作与分组', description: '把动作留在桌面上，整理悬浮布局或跟随程序窗口。'},
   {href: '/v2/features/actions', label: '动作的运行与管理', description: '了解动作、面板入口和引用关系，避免误删动作本体。'},
   {href: '/v2/features/template-actions', label: '动作模板与模板动作', description: '将公共子程序设为模板，用不同参数复用同一流程。'},
@@ -44,7 +44,6 @@ hide_table_of_contents: true
   {href: '/v2/features/screenshot/', label: '截图与贴图', description: '截图、标注、OCR 识别、桌面录屏与贴图窗口。'},
   {href: '/v2/features/search', label: '搜索功能与设置定位', description: '使用搜索插件查找动作与设置，配置触发词与直达词。'},
   {href: '/v2/features/displays-and-desktops', label: '显示器与虚拟桌面', description: '查询显示器、调整亮度，管理 Windows 虚拟桌面。'},
-  {href: '/v2/features/tools', label: '内置工具', description: '查找截图、搜索、选中文本及动作运行记录等工具入口。'},
 ]} />
 
 ## AI 与外部连接
@@ -62,6 +61,7 @@ hide_table_of_contents: true
   {href: '/v2/features/account-and-sync', label: '账号、登录与数据同步', description: '了解账号隔离、首次登录、同步范围和离线使用。'},
   {href: '/v2/features/license', label: '专业版权益与版本限制', description: '了解专业版账号权益、版本限制说明与主要受限功能。'},
   {href: '/v2/features/settings', label: '设置页面与功能入口', description: '按当前设置页查找启动、快捷键、输入、动作设计、自动触发与维护选项。'},
+  {href: '/v2/features/tools', label: '维护与诊断', description: '查看动作运行、触发记录和日志，采集诊断报告，执行维护操作。'},
 ]} />
 
 </div>

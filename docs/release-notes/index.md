@@ -61,9 +61,19 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.56**，版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.57**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.57 · 登录自启动、工作台批注与贴图复制 {/* #2357 */}
+
+- [开机自启动](/v2/features/settings#quicker-startup)可在默认的 Windows 启动项与计划任务之间切换。
+- [AI 工作台](/v2/features/ai-and-agent#annotate-workbench-replies)在调整窗口大小或重开对话时重新定位未发送的批注。带评论的引用显示评论图标。
+- [贴图窗口](/v2/features/screenshot/pin-window#pin-interaction-2324)对无选区的文本贴图默认复制全文，右键可复制为图片。[显示当前组贴图](/v2/features/screenshot/pin-window#pin-groups-2322)更名后明确了显示范围，批量显示时保留当前窗口焦点。
+- [新版动作面板](/v2/features/action-panel/usage#自由格子布局)按格子位置排列，并修复同组内拖动动作可能失败的问题。[AI 服务](/v2/features/ai/services-and-models)的可用模型列表可按输入筛选，并用键盘选择。
+- [HTTP 与 WebSocket 服务](/v2/features/http-websocket#https-域名与地址)会复用本机的有效安全证书，获取证书失败后会在网络恢复时重试。
+- [录屏](/v2/features/screenshot/screen-recording)修复裁剪后导出到含中文的目录时声音可能提前结束、录屏混音可能丢失尾段的问题。「关于」页的图标资源链接也已修复。
+- [2.3.57 升级与回退](/v2/migration/upgrade-and-rollback#startup-and-workbench-2357)说明计划任务自启动和本机批注定位的兼容边界。
 
 ### 2.3.56 · 自动触发分组、表单按钮与 AI 回答引用 {/* #2356 */}
 

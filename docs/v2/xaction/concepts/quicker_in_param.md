@@ -37,6 +37,8 @@ quicker:runaction:动作名称或ID或动作库ID?参数内容
 
 **自定义右键菜单**：点菜单等于运行动作并传入该项的参数。见 [自定义右键菜单](/v2/xaction/concepts/action-custom-context-menu)。
 
+**屏幕选字固定动作**会在点击选字结果工具条上的动作按钮时，将本次识别文字传入 `quicker_in_param`。配置和测试步骤见[屏幕选字的固定动作示例](/v2/features/screenshot/screen-text-selection#pinned-actions-2341)。
+
 ## 怎么读取
 
 **方式 1**：读内置变量 `{quicker_in_param}`。

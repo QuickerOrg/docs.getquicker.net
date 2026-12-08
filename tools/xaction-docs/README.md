@@ -60,6 +60,32 @@ npm run docs:xaction:test
 npm run build
 ```
 
+## 导出、同步与发布的分工
+
+维护入口由本仓 `AGENTS.md` 的“组合动作模块文档”一节约定，再按本文执行。更新发布版本文档时，以已发布标签对应的源码快照为基线；是否重新导出由模块定义的变化和核对需要决定，不要求每次发布无条件重导出。
+
+### Quicker 侧：从真实模块定义导出
+
+`Tools/docs/Export-StepMetadataDocs.ps1` 是常规入口：设置 `STEP_METADATA_EXPORT_DIR`，通过 `Tools/dev/build.ps1 -Test` 执行 `StepMetadataDocumentExportTests`。其中的 `ExportStepMetadataDocuments` 创建真实的 `StepRunnerService`，由 `StepMetadataDocumentExportService` 读取注册模块并生成 `catalog.json`、模块 Markdown 等文件。
+
+这里的测试既负责验证，也作为受控的导出入口。未设置 `STEP_METADATA_EXPORT_DIR` 时，该导出用例按未配置处理，不会在普通测试中自动生成文档。导出失败、模块为空或存在导出错误时不能继续同步；成功标记 `export-dir.txt` 指向本次导出目录，调用方以此定位输入。
+
+若在已持有租约的独立工作树中直接调用构建脚本，应保留相同的环境变量与测试筛选，并传入自己的 `-LeaseToken`；这是常规入口的等价调用，不是另一套导出机制。
+
+### 文档侧：导入事实数据，保留使用说明
+
+`node tools/xaction-docs/sync.mjs --generated <导出目录>` 消费上一阶段的结果，刷新 `data/xaction/catalog.json`、`modules/*.json`、索引和 `changes.json`。内部测试模块 `sys:test` 会被过滤，因此程序导出数与用户文档模块数可能不同。
+
+人工维护模块页的用法、示例、限制和排障；`<XActionModuleMeta moduleKey="…" />` 根据模块 Key 加载同步后的单模块 JSON，呈现参数和选项。页面原有 `metadataGeneratedAt` 不作为当前参数数据的新旧依据，当前导出时间以总目录的 `generatedAt` 为准。
+
+同步后的 `docs:xaction:check` / `docs:xaction:test` 检查仓库数据与页面的一致性，不会自行读取最新 Quicker 源码；还需按本文要求完成站点构建。提交、推送以及发布均需相应授权。
+
+### 云端入口与网站发布
+
+Quicker 仓的 `Docs xaction sync` workflow 是上述本地导出、同步工具的可选云端封装：`check` 报告差异，`import` 创建文档 PR，不直接发布网站。本地维护可以完成相同的数据更新，不依赖该 workflow 运行。
+
+文档变更进入 `main` 后，正式站由 Jenkins 构建并通过 MSDeploy 发布到 IIS；Cloudflare Pages 有独立构建。导出成功、同步成功、Git 提交成功和正式站生效是四个不同阶段，发布后仍需检查正式域名的实际页面。
+
 ## AI 维护流程
 
 1. 参数变更：先看 `data/xaction/changes.json` 与对应 `modules/*.json`。

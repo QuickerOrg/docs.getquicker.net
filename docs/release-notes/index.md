@@ -61,9 +61,18 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.57**，版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.58**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.58 · 快速截图后运行动作、屏幕选字与左键辅助 {/* #2358 */}
+
+- [高级鼠标触发](/v2/features/triggers/advanced-mouse-triggers/#quick-capture-after)可为每条快速截图规则指定目标动作。截图完成后，目标动作会收到图片和选区。
+- [Quicker 截图](/v2/features/screenshot/capture-pro/#capture-copy-and-sync-2320)复制时附带的 PNG 使用较短的时间戳文件名，同秒生成的文件用序号区分。
+- [屏幕选字](/v2/features/screenshot/screen-text-selection/#使用范围与排障)在本地识别可能漏行时尝试扩展范围重试，并改善复制时的跨行合并。
+- [左键辅助](/v2/features/triggers/left-button-plus/#一次按住连续执行)的多键序列可混用字母、数字、标点、空格和小键盘按键。
+- [新版动作面板](/v2/features/action-panel/usage/#窗口尺寸)的标题栏空白处更容易拖动。组合动作编辑器修复了单击嵌套步骤时列表可能跳动并误拖步骤的问题。 [#721](https://github.com/QuickerOrg/Quicker2-issues/issues/721)
+- [2.3.58 升级与回退](/v2/migration/upgrade-and-rollback/#mouse-rules-2358)说明两类新触发规则在 2.3.57 中的限制和保留配置的方法。
 
 ### 2.3.57 · 登录自启动、工作台批注与贴图复制 {/* #2357 */}
 

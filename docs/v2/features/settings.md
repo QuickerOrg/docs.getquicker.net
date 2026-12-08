@@ -46,7 +46,7 @@ comments: true
 
 如果 Quicker 没有自动启动，先确认开关已开启并重新登录测试。使用 **Windows 启动项（默认）** 时，可以到 Windows 的「启动应用」确认 Quicker 没有被禁用。两种方式都可能受到安全软件或系统策略限制。
 
-使用计划任务的电脑若要回退到 2.3.56，请先切回 **Windows 启动项（默认）**。详见[升级与回退](/v2/migration/upgrade-and-rollback#startup-and-workbench-2357)。
+使用计划任务的电脑若要回退到 2.3.56，请先切回 **Windows 启动项（默认）**。详见[升级与回退](/v2/migration/upgrade-and-rollback/#startup-and-workbench-2357)。
 
 <a id="FunctionHotkeys" />
 
@@ -225,7 +225,7 @@ Markdown 中的 GIF 和动态 WebP 打开后自动播放，包括 Windows 关闭
 
 ## 历史版本相关变化
 
-- [2.3.57](/release-notes#2357)：开机自启动新增「计划任务」方式。
+- [2.3.57](/release-notes/#2357)：开机自启动新增「计划任务」方式。
 - [2.3.56](/release-notes#2356)：自动运行动作和事件触发支持规则搜索、分组筛选及批量移动。
 - [2.3.55](/release-notes#2355)：面板主题配色与布局分开管理，增加恢复默认外观设置。
 - [2.3.53](/release-notes#2353)：增加暂停期间的自动运行和事件触发开关，仪表盘快捷键移至「1.x兼容功能」，「识别与翻译」调整为「文字识别与翻译」。

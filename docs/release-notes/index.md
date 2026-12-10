@@ -61,9 +61,16 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.58**，版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.59**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.59 · AI 模型参数、贴图快捷键与扩展热键 {/* #2359 */}
+
+- [AI 服务](/v2/features/ai/services-and-models/#additional-request-parameters)可为模型配置附加请求参数，例如服务商托管搜索。[设置助手](/v2/features/ai-and-agent/#232--窗口助手)可用 `@` 引用已保存的动作。 [#723](https://github.com/QuickerOrg/Quicker2-issues/issues/723)
+- [贴图窗口](/v2/features/screenshot/pin-window/#pin-interaction-2324)可绑定穿透和自动折叠快捷键。[屏幕选字](/v2/features/screenshot/screen-text-selection/#结果工具条)的结果工具条更靠近鼠标松手点。
+- [扩展热键](/v2/features/triggers/powerkeys/#copy-rules)可选择如何粘贴重复规则。[程序黑名单](/v2/features/triggers/#程序黑名单与全屏禁用)可分别从窗口选取桌面和任务栏。 [#724](https://github.com/QuickerOrg/Quicker2-issues/issues/724)
+- [升级与回退](/v2/migration/upgrade-and-rollback/#ai-model-params-2359)补充模型参数同步及 AI 动作草稿的兼容说明。
 
 ### 2.3.58 · 快速截图后运行动作、屏幕选字与左键辅助 {/* #2358 */}
 

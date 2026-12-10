@@ -54,7 +54,7 @@
       "key": "windowHandle",
       "name": "窗口上下文",
       "type": "Integer",
-      "description": "-1 不附带；0 为执行本步骤时的前台窗口；其它有效句柄指定窗口。仅附带背景，不获取选区；遵守现有确认设置。",
+      "description": "-1 不附带；0 为执行本步骤时的前台窗口；其它有效句柄指定窗口。窗口背景可能包含当前路径、网址或选中内容，会随问题发送。窗口上下文全局禁用时不可附带。",
       "isAdvanced": true,
       "defaultValue": "-1",
       "variableMode": "UseVarOrInput"

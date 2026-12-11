@@ -8012,7 +8012,7 @@
     },
     {
       "name": "Speech",
-      "description": "Quicker云端语音识别，共用全局录音和桌面指示。首次须同意上传；文本方法返回最终文字，无文字返回空字符串，失败报SOUND_FAILED。",
+      "description": "将录音上传至 Quicker 进行云端语音识别，共用全局录音和桌面指示。须登录云账号；文本方法返回最终文字，无文字返回空字符串，失败报SOUND_FAILED。",
       "methods": [
         {
           "key": "Speech.Recognize",

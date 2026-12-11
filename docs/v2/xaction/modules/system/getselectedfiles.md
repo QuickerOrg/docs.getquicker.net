@@ -35,7 +35,7 @@ legacyContentUpdatedAt: "2022-11-12T11:46:07.000Z"
 
 ### 获取选择的文件
 
-支持资源管理器、桌面，或其它文件管理软件。接口拿不到时，会尝试模拟 Ctrl+C 再读剪贴板。
+可从 Windows 资源管理器、桌面和部分[第三方文件管理器](/v2/features/settings/#file-managers)读取。在普通权限下，Quicker 可直接读取已识别的 Arke 窗口的选中文件。接口拿不到时，步骤可通过模拟 Ctrl+C 读取剪贴板，具体取决于当前程序是否支持复制选中文件。
 
 <ModuleParamPreview
   moduleKey="sys:getSelectedFiles"

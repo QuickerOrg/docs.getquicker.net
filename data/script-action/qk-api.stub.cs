@@ -585,7 +585,7 @@ namespace Quicker.ScriptActions.Stubs
             public static extern PerfInfo GetPerf();
         }
 
-        /// <summary>Quicker云端语音识别，共用全局录音和桌面指示。首次须同意上传；文本方法返回最终文字，无文字返回空字符串，失败报SOUND_FAILED。</summary>
+        /// <summary>将录音上传至 Quicker 进行云端语音识别，共用全局录音和桌面指示。须登录云账号；文本方法返回最终文字，无文字返回空字符串，失败报SOUND_FAILED。</summary>
         public static class Speech
         {
             /// <summary>开始录音，说话后静音结束并返回最终文字；未开口等待8秒，采集最长118秒。</summary>

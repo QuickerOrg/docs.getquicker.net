@@ -25,7 +25,7 @@ legacyContentUpdatedAt: "2022-11-12T12:17:59.000Z"
 
 <ModuleParamPreview moduleKey="sys:SelectFileInExplorer" />
 
-运行后会打开所在目录并选中目标：
+运行时会请求打开所在目录并定位目标。定位使用[默认的资源管理器软件](/v2/features/settings/#file-managers)，自定义「打开所在位置」命令优先。X-Dir、Arke 和 Files 可接收单项定位请求。
 
 ![](./img/selectfileinexplorer-002-a80c04e0f4.png)
 
@@ -37,7 +37,7 @@ legacyContentUpdatedAt: "2022-11-12T12:17:59.000Z"
 
 ## 输出
 
-- **是否成功**：是否打开并选中成功。
+- **是否成功**反映本步骤是否完成。使用第三方文件管理器时，程序接受定位请求后仍需以实际窗口选中结果为准。
 
 ## 限制与排障
 

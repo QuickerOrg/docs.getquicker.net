@@ -61,9 +61,20 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.59**，版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.60**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.60 · 长按左键语音输入与第三方文件管理器 {/* #2360 */}
+
+- [左键辅助](/v2/features/triggers/left-button-plus/#hold-to-dictate)可在本机开启长按左键听写。按住不动开始录音，松开后提交给 Quicker 识别。组合动作和脚本的 Quicker 语音识别取消了单独的上传授权提示与撤回入口。详见[语音识别用法](/v2/xaction/modules/recordsound#quicker-speech)。
+- [文件管理器](/v2/features/settings/#file-managers)可选 X-Dir、Arke 或 Files 定位单个项目，也可单独开启用所选程序打开文件夹。组合动作可读取 Arke 当前窗格的目录和选中文件。
+- [搜索](/v2/features/search/#send-path-to-file-dialog)优化了路径送入文件对话框的目标识别，并修复文件搜索结果的右键菜单卡顿。
+- [组合动作编辑器](/v2/xaction/concepts/xaction-editor/#referenced-action-preview)可预览固定目标动作的图标和名称，并直接打开该动作。
+- [外部助手与 MCP](/v2/features/ai/mcp-and-external-agents/#mcp-action-open-failure)会区分动作打开失败的原因，并保留已有工作副本供读取和备份。
+- 修复录屏标注文字的数字键被拦截，以及浏览器控制的 MV3 后台脚本回调成功后仍超时的问题。提示消息文字跟随全局界面字体。
+- 修复等待局域网 WebSocket 证书时，可能阻塞蓝牙事件监听等后台服务启动的问题。 [#686](https://github.com/QuickerOrg/Quicker2-issues/issues/686)
+- [升级与回退](/v2/migration/upgrade-and-rollback/#speech-and-file-managers-2360)说明录音上传行为变化和回退时如何保留本机偏好。
 
 ### 2.3.59 · AI 模型参数、贴图快捷键与扩展热键 {/* #2359 */}
 
@@ -142,7 +153,7 @@ comments: true
 
 ### 2.3.51 · 语音输入与独立暂存区 {/* #2351 */}
 
-- [录制声音/语音识别](/v2/xaction/modules/recordsound#quicker-speech)和[脚本动作](/v2/script-action/api/speech)可在静音后结束识别，也可跨动作开始、结束或取消录音。常驻语音按钮能将每次识别的文字交给子程序或脚本处理。首次上传前需登录并同意，可在「基本工具」中撤回授权。
+- [录制声音/语音识别](/v2/xaction/modules/recordsound#quicker-speech)和[脚本动作](/v2/script-action/api/speech)可在静音后结束识别，也可跨动作开始、结束或取消录音。常驻语音按钮能将每次识别的文字交给子程序或脚本处理。当时首次上传需另外同意，可在「基本工具」撤回。现行方式见 [2.3.60](#2360)。
 - [本机动作暂存区](/v2/features/action-panel/action-drafts)可在主面板和独立窗口之间切换，也可通过功能快捷键、组合动作或脚本打开。
 - [文本窗口](/v2/xaction/modules/showtext)追加内容时可保留阅读位置、光标和选区。翻译语言代码、浏览器事件名和哈希算法恢复自定义输入。
 - [桌面录屏](/v2/features/screenshot/screen-recording)在录制期间静默处理音频回退，预览时可查看音轨故障。截图工具栏分组按钮的快捷键提示跟随当前操作。

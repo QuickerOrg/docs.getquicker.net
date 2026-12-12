@@ -42,6 +42,8 @@ legacyContentUpdatedAt: "2025-01-20T02:46:30.000Z"
 - 动作名称。必须完全匹配，且不能有重名。
 - 动作库中的 ID（仅「运行动作」）：已从动作库安装的，或本机分享到动作库的。
 
+「运行动作」也可填写[本机暂存动作的 ID](/v2/features/action-panel/action-drafts/#draft-action-id)，运行最近保存的版本。正式动作库有同 ID 的动作时，优先运行正式动作。
+
 ![](./img/runaction-002-2be955ab7f.png)
 
 **仅显示动作的自定义菜单**：仅「显示动作右键菜单」。不显示编辑、复制等系统项。见[为动作设计自定义右键菜单](/v2/xaction/concepts/action-custom-context-menu)。

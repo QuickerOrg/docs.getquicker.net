@@ -369,7 +369,7 @@ legacyContentUpdatedAt: "2024-08-20T01:16:01.000Z"
 
 ### 根据ID获取动作信息
 
-按动作 ID 读取动作信息。此时 **动作ID或名称** 只能填动作 ID，不能填名称。
+在 **动作ID或名称** 中填写完整动作 ID，可以读取正式动作或[本机暂存动作](/v2/features/action-panel/action-drafts/#draft-action-id)的信息。有相同 ID 时优先读取正式动作。
 
 ## 输出
 

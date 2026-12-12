@@ -25,7 +25,7 @@ legacyContentUpdatedAt: "2022-11-12T12:17:59.000Z"
 
 <ModuleParamPreview moduleKey="sys:SelectFileInExplorer" />
 
-运行时会请求打开所在目录并定位目标。定位使用[默认的资源管理器软件](/v2/features/settings/#file-managers)，自定义「打开所在位置」命令优先。X-Dir、Arke 和 Files 可接收单项定位请求。
+运行时会请求打开所在目录并定位目标。定位使用[默认的资源管理器软件](/v2/features/settings/#file-managers)，自定义「打开所在位置」命令优先。X-Dir、Arke、Files 和 Pulse 可接收单项定位请求。使用 Pulse 时，路径需为带盘符的绝对路径。
 
 ![](./img/selectfileinexplorer-002-a80c04e0f4.png)
 

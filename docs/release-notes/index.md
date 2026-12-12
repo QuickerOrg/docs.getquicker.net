@@ -61,9 +61,18 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.60**，版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.61**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.61 · 常驻场景、暂存动作与 Pulse {/* #2361 */}
+
+- [动作面板](/v2/features/action-panel/usage/#全局区)补充常驻场景的添加、移除、排序，以及从「场景、动作与触发管理」切换常驻显示的操作。
+- [轮盘菜单](/v2/features/triggers/circle-menu/#可视子动作)说明如何在轮盘保持打开时重复执行可视子动作，以及怎样为只有标题的父项添加首个子动作。
+- [本机动作暂存区](/v2/features/action-panel/action-drafts/#draft-action-id)说明按动作 ID 搜索、运行和查询，以及复制到面板和「保留到场景」的区别。
+- [文件管理器设置](/v2/features/settings/#file-managers)补充 Pulse 的单项定位、打开文件夹和路径限制，也说明如何查找当前账号正在运行的第三方文件管理器。
+- [AI 指令与记忆](/v2/features/ai/memory/#暂停使用记忆)说明关闭记忆后，已保存的用户指令仍会应用。
+- [升级与回退](/v2/migration/upgrade-and-rollback/#pulse-and-draft-actions-2361)列出回退前需要保留的 Pulse 设置，以及暂存动作引用的版本要求。
 
 ### 2.3.60 · 长按左键语音输入与第三方文件管理器 {/* #2360 */}
 

@@ -155,6 +155,7 @@ Markdown 中的 GIF 和动态 WebP 打开后自动播放，包括 Windows 关闭
 
 三款新增程序的选择、程序路径和打开文件夹开关只在本机生效。同账号的其他设备可分别选择。回退前请参阅[本机偏好的保留方法](/v2/migration/upgrade-and-rollback/#speech-and-file-managers-2360)。
 
+文件管理器开发者可参考[第三方文件管理器接入协议 v1（公开评审稿）](https://github.com/QuickerOrg/Quicker2-issues/blob/main/docs/integrations/file-manager-protocol-v1.md)，了解打开目录、定位文件和读写当前窗口的接口要求。Quicker 端的通用接入功能尚在设计中。
 
 <a id="ActionManagementPage" />
 

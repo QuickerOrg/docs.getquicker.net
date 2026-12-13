@@ -61,9 +61,18 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.61**，版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.62**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.62 · 文件管理器接入与远程输入兼容 {/* #2362 */}
+
+- [文件管理器设置](/v2/features/settings/#file-managers)说明如何添加支持协议的程序、测试连接和验证窗口。动作可按程序支持的功能[读取目录](/v2/xaction/modules/getexplorerpath)或[获取选中文件](/v2/xaction/modules/getselectedfiles)。回退前请[备份本机接入列表](/v2/migration/upgrade-and-rollback/#file-managers-2362)。
+- [远程输入兼容](/v2/features/triggers/#remote-input)介绍如何在被控电脑上识别远控软件的鼠标和键盘输入。
+- [高级鼠标触发](/v2/features/triggers/advanced-mouse-triggers/#仅使用规则黑名单)说明如何用 `[LOCAL]` 让指定规则只使用自己的黑名单。
+- [轮盘菜单](/v2/features/triggers/circle-menu/#按-f2-编辑指向的动作)说明用 F2 编辑规则父场景动作时会影响哪些程序。
+- [AI 助手](/v2/features/ai-and-agent/#annotate-workbench-replies)补充在动作编辑器中引用回答和给选中文字添加批注的方法。
+- [布尔判断表达式助手](/v2/xaction/concepts/expression-adv/#布尔表达式助手)补充判断变量和参数变量的筛选示例。
 
 ### 2.3.61 · 常驻场景、暂存动作与 Pulse {/* #2361 */}
 

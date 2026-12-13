@@ -24,6 +24,12 @@ toc_max_heading_level: 2
 
 ## 数据与多设备
 
+### 2.3.62 · 接入其他资源管理器 {/* #file-managers-2362 */}
+
+如果通过[接入其他资源管理器](/v2/features/settings/#file-managers)添加了程序，回退到 2.3.61 前，请先把默认资源管理器切回内置选项，退出 Quicker，备份本机数据目录中的 `global/local-app-settings.json`。
+
+旧版保存本机设置时会清除接入列表。该列表不随账号同步，重新升级后可逐个添加程序并重新选择默认项。备份文件还包含其它本机设置，如已在旧版调整过这些设置，请避免直接覆盖整个文件。
+
 ### 2.3.61 · Pulse 与暂存动作引用 {/* #pulse-and-draft-actions-2361 */}
 
 - **Pulse 本机设置**。2.3.60 无法使用 Pulse，会改用旧版支持的定位方式。旧版保存本机设置时会丢弃手填的 Pulse 程序路径。回退前可备份 Quicker 数据目录下的 `global/local-app-settings.json`，或记下程序路径。重新升级后可重新选择 Pulse 并填写路径。这些偏好按设备保存。

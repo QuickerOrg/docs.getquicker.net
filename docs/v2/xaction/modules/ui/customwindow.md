@@ -291,6 +291,22 @@ XAML 属性值里的特殊字符要转义（尤其是 `&`）：
 <TextBox Margin="10" Text="{Binding [number1]}" />
 ```
 
+### 在窗口中编辑多行文本 {/* #text-editor */}
+
+用 `qk:TextEditor` 显示或编辑多行文本。窗口根节点需声明 `xmlns:qk="https://getquicker.net"`。下面的控件将内容双向绑定到窗口数据 `content`，每次修改都会更新窗口内的数据。
+
+```xml
+<qk:TextEditor Name="Editor"
+               Text="{Binding [content], Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+               SyntaxHighlighting="C#" ShowLineNumbers="True" WordWrap="False" />
+```
+
+可用 `WordWrap="True"` 自动换行，或用 `IsReadOnly="True"` 允许查看和复制。语法着色仅用于显示代码。需要 C# 补全、诊断或格式化时，请使用[脚本动作编辑器](/v2/script-action/editor/)。
+
+使用「显示窗口并等待关闭」编辑内容时，建议把原文复制到草稿变量，并在 **数据映射** 填写 `content:{draft}`。为确认和取消按钮分别设置 `qk:Att.Action="close:ok"` 和 `qk:Att.Action="close:cancel"`。将 **窗口结果** 输出到变量，只有读到 `ok` 才把草稿覆盖回原文。点击取消或直接关闭也会结束窗口，数据映射仍可把内容写回草稿。
+
+`qk:TextEditor` 需要 Quicker 2.3.63 或更新版本。分享动作前请核对目标版本，详见[升级与回退](/v2/migration/upgrade-and-rollback/#custom-window-2363)。
+
 ## 如何运行子程序
 
 ### 声明式调用
@@ -387,7 +403,7 @@ XAML 属性值里的特殊字符要转义（尤其是 `&`）：
 
 ## 历史版本相关变化
 
-以下为与本页相关的重要变化，当前用法以正文为准。
+- [2.3.63](/release-notes/#2363)：XAML 支持 `qk:TextEditor`，显示类操作按是否等待关闭返回对应输出。
 
 - [2.2.10](/release-notes/archive-2-1-2-2#2210--面板轮盘与编辑器)：提供指针右上定位与鼠标定位偏移。
 

@@ -61,9 +61,16 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.62**，版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.63**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.63 · 文本编辑器与旧面板兼容 {/* #2363 */}
+
+- [脚本动作编辑器](/v2/script-action/editor/#source-search-2322)说明如何从右键菜单或通过 `Shift+Alt+F` 格式化代码。
+- [自定义窗口](/v2/xaction/modules/customwindow/#text-editor)提供 `qk:TextEditor` 的 XAML 绑定示例。需要回退或与旧版设备混用时，请先看[窗口兼容说明](/v2/migration/upgrade-and-rollback/#custom-window-2363)。
+- [动作面板](/v2/features/action-panel/usage/#启用新面板窗口)补充旧面板和动作页入口的恢复条件及设置位置。
+- [高级鼠标触发](/v2/features/triggers/advanced-mouse-triggers/#远程控制时的鼠标触发)、[文件管理器](/v2/features/settings/#file-managers)和[录屏预览](/v2/features/screenshot/screen-recording/#recording-edit-2333)补充了远控拖动、普通权限启动及导出画质的使用说明。
 
 ### 2.3.62 · 文件管理器接入与远程输入兼容 {/* #2362 */}
 

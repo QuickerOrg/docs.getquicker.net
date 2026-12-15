@@ -74,7 +74,7 @@ legacyContentUpdatedAt: "2024-05-18T08:56:35.000Z"
 
 **重试次数**：找不到时再试几次，每次间隔 300ms。
 
-**跳过WindowsOCR引擎**：仅找字。
+**跳过WindowsOCR引擎** 仅用于查找文字。默认选「否」，先用 Windows OCR。选「是」可直接使用 Quicker 本地 OCR。
 
 **忽略背景色**：仅找图。查找图四个顶点颜色一样时，把这种颜色当背景忽略。默认开启。
 
@@ -167,7 +167,11 @@ legacyContentUpdatedAt: "2024-05-18T08:56:35.000Z"
 
 ## 屏幕找字
 
-按从上到下、从左到右，找指定文字第一次出现的位置。引擎是 Windows 内置 OCR + [基础OCR](/v2/xaction/modules/basic-ocr)。面向专业版；免费版能用，但半速。
+按从上到下、从左到右的顺序，查找指定文字第一次出现的位置。免费版也能使用，速度为专业版的一半。
+
+默认先用 Windows 内置 OCR，找到目标文字就返回。没找到或识别出错时，再用 Quicker 本地 OCR。要直接用本地模型，请将 **跳过WindowsOCR引擎** 设为 **是**。
+
+使用本地 OCR 时，屏幕找字固定使用 **PP-OCRv6 标准模型（small）**，不会调用在线 OCR。即使在截图工具栏或[基础OCR](/v2/xaction/modules/basic-ocr)步骤中选择了快速模型（tiny），也不会改变屏幕找字使用的模型。
 
 使用条件：
 
@@ -175,7 +179,7 @@ legacyContentUpdatedAt: "2024-05-18T08:56:35.000Z"
 
 ![](./img/searchbmp-007-fdc32919ef.png)
 
-- 离线 OCR 只要 64 位系统，CPU 支持 AVX。
+- 本地 OCR 需要 64 位系统和支持 AVX 的 CPU。首次使用时，如果尚未安装标准模型，请按提示下载。
 
 注意：目标区域里不要有多处相近文字，必要时用坐标范围收窄；少用标点、空格，OCR 容易认错；找字本身有一定失败率。
 
@@ -234,7 +238,7 @@ legacyContentUpdatedAt: "2024-05-18T08:56:35.000Z"
     {
       href: '/v2/xaction/modules/basic-ocr',
       label: '基础OCR',
-      description: '找字用的离线识别引擎。',
+      description: '了解本地 OCR（中英）的模型和安装要求。',
     },
   ]}
 />
@@ -242,8 +246,6 @@ legacyContentUpdatedAt: "2024-05-18T08:56:35.000Z"
 <a id="更新历史" />
 
 ## 历史版本相关变化
-
-以下为与本页相关的重要变化，当前用法以正文为准。
 
 - [2.1.26](/release-notes/archive-2-1-2-2)：指定图片支持路径或图片变量，指定窗口可返回相对坐标。
 - [2.1.25](/release-notes/archive-2-1-2-2)：查找范围增加指定窗口与指定图片。

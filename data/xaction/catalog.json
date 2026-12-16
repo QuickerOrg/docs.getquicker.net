@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06 17:37:38",
+  "generatedAt": "2026-12-16 05:03:22",
   "moduleCount": 176,
   "legacyMappedModuleCount": 0,
   "migratedLegacyModuleCount": 0,
@@ -41734,7 +41734,7 @@
             },
             {
               "value": "ToggleLockPanel",
-              "name": "锁定/解锁 动作页自动切换"
+              "name": "锁定/解锁面板自动切换"
             },
             {
               "value": "editAction",
@@ -44015,12 +44015,20 @@
               "name": "BAT"
             },
             {
+              "value": "Boo",
+              "name": "Boo"
+            },
+            {
               "value": "C#",
               "name": "C#"
             },
             {
               "value": "C++",
               "name": "C++"
+            },
+            {
+              "value": "Coco",
+              "name": "Coco"
             },
             {
               "value": "CSS",
@@ -46761,6 +46769,16 @@
           "key": "windowHandle",
           "name": "窗口句柄",
           "type": "Integer",
+          "validForList": [
+            "Show"
+          ],
+          "condition": "仅：Show"
+        },
+        {
+          "key": "windowObject",
+          "name": "窗口对象",
+          "type": "Object",
+          "description": "当前自定义窗口的 WPF 对象。访问窗口或控件时需在该窗口的 UI 线程执行。",
           "validForList": [
             "Show"
           ],

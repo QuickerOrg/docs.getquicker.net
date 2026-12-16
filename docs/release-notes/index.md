@@ -61,9 +61,16 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.63**，版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.64**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.64 · 规则动作、脚本导航与截图选区 {/* #2364 */}
+
+- [命令工具生成的动作](/v2/features/scenes/#rule-actions)可直接拖放或粘贴到轮盘、手势和触发规则。移除规则时可选择是否同时删除动作。多设备使用前请查看[规则动作组和窗口对象的回退说明](/v2/migration/upgrade-and-rollback/#rules-2364)。
+- [脚本编辑器](/v2/script-action/editor/#symbols)支持搜索符号、转到定义和查找引用。选中代码后可请 [AI 助手](/v2/script-action/assistant/#一轮修改后的检查)解释或修改，再查看修改前后的对照。
+- [Quicker 截图](/v2/features/screenshot/capture-pro/#capture-size-2325)可按住 `Shift` 拖出正方形，双击比例直接应用。[屏幕找字](/v2/xaction/modules/searchbmp)使用本地 OCR 时固定选择标准模型。
+- [自定义窗口](/v2/xaction/modules/customwindow/#输出)在不等待关闭时可返回窗口对象。[设置边框颜色](/v2/xaction/modules/windowoperations/#设置边框颜色)补充了系统版本要求。
 
 ### 2.3.63 · 文本编辑器与旧面板兼容 {/* #2363 */}
 

@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "baselineCreated": false,
-  "fromGeneratedAt": "2026-12-04 19:32:21",
-  "toGeneratedAt": "2026-12-06 17:37:38",
+  "fromGeneratedAt": "2026-12-06 17:37:38",
+  "toGeneratedAt": "2026-12-16 05:03:22",
   "summary": {
     "addedModules": 0,
     "removedModules": 0,
-    "changedModules": 2
+    "changedModules": 3
   },
   "addedModules": [],
   "removedModules": [],
   "changedModules": [
     {
-      "key": "sys:checkProcessExists",
-      "name": "检查程序已启动/获取进程信息",
+      "key": "sys:quickeroperations",
+      "name": "Quicker操作",
       "changedFields": [],
       "inputs": {
         "added": [],
@@ -23,59 +23,968 @@
       "outputs": {
         "added": [],
         "removed": [],
-        "changed": [
-          {
-            "key": "pid",
-            "before": {
-              "key": "pid",
-              "name": "进程ID",
-              "type": "Integer",
-              "description": "找到的第一个匹配进程的ID"
-            },
-            "after": {
-              "key": "pid",
-              "name": "首个匹配进程ID",
-              "type": "Integer",
-              "description": "按进程名查询时，返回本次匹配列表第一项的进程ID，列表顺序没有保证。按有效PID查询时，返回指定进程的ID。未找到时返回0。"
-            }
-          }
-        ]
+        "changed": []
       },
-      "selectionsChanged": false
+      "selectionsChanged": true,
+      "selections": {
+        "before": {
+          "type": {
+            "name": "类型",
+            "items": [
+              {
+                "value": "showPanel",
+                "name": "显示面板"
+              },
+              {
+                "value": "showSearch",
+                "name": "显示搜索框"
+              },
+              {
+                "value": "closeSearch",
+                "name": "关闭搜索框"
+              },
+              {
+                "value": "showCircleMenu",
+                "name": "显示轮盘菜单 (点击)"
+              },
+              {
+                "value": "showTextSelectionToolbar",
+                "name": "显示选中文本工具条"
+              },
+              {
+                "value": "togglePause",
+                "name": "切换暂停状态"
+              },
+              {
+                "value": "runLastAction",
+                "name": "运行最后使用的动作"
+              },
+              {
+                "value": "startAppVoiceInput",
+                "name": "启动App语音输入"
+              },
+              {
+                "value": "stopAllActions",
+                "name": "停止运行中的动作"
+              },
+              {
+                "value": "reinstallMouseHook",
+                "name": "重新加载键鼠挂钩"
+              },
+              {
+                "value": "ResetKeyboard",
+                "name": "重置键盘状态"
+              },
+              {
+                "value": "showDashboardWindow",
+                "name": "显示仪表盘窗口"
+              },
+              {
+                "value": "showConfigWindow",
+                "name": "显示设置窗口"
+              },
+              {
+                "value": "showExeSettingWindow",
+                "name": "显示场景、动作与触发管理窗口"
+              },
+              {
+                "value": "closeAllFloatWindow",
+                "name": "关闭所有悬浮按钮"
+              },
+              {
+                "value": "loadProfile",
+                "name": "加载动作页"
+              },
+              {
+                "value": "loadExeProfiles",
+                "name": "加载场景动作（锁定切换）"
+              },
+              {
+                "value": "loadExeProfilesNoLock",
+                "name": "加载场景动作（不锁定切换）"
+              },
+              {
+                "value": "ToggleLockPanel",
+                "name": "锁定/解锁 动作页自动切换"
+              },
+              {
+                "value": "editAction",
+                "name": "编辑动作"
+              },
+              {
+                "value": "RestartQuicker",
+                "name": "重启Quicker"
+              },
+              {
+                "value": "SetPushActiveClient",
+                "name": "推送服务：设置为活动客户端"
+              },
+              {
+                "value": "StartSearchWithAction",
+                "name": "使用当前动作进行实时搜索"
+              },
+              {
+                "value": "SearchWithCertainAction",
+                "name": "使用指定动作进行实时搜索"
+              },
+              {
+                "value": "operation_show_context_menu",
+                "name": "显示剪贴板上下文菜单"
+              },
+              {
+                "value": "LoadSkin",
+                "name": "切换主题（专业版功能）"
+              },
+              {
+                "value": "ExitQuicker",
+                "name": "退出Quicker"
+              },
+              {
+                "value": "FloatAction",
+                "name": "悬浮动作(专业版功能)"
+              },
+              {
+                "value": "ToggleFloatButtons",
+                "name": "切换所有悬浮按钮显示"
+              },
+              {
+                "value": "ShowHideImageWindows",
+                "name": "显示或隐藏所有图片窗口"
+              },
+              {
+                "value": "RemoveAction",
+                "name": "删除当前动作"
+              },
+              {
+                "value": "GetActionInfo",
+                "name": "根据ID获取动作信息"
+              },
+              {
+                "value": "GetLastEditedAction",
+                "name": "获取最后打开编辑器的动作"
+              },
+              {
+                "value": "showFloatingGroupManager",
+                "name": "打开悬浮分组管理"
+              },
+              {
+                "value": "GetRecentActions",
+                "name": "获取最近使用的动作列表"
+              },
+              {
+                "value": "showActionDrafts",
+                "name": "打开暂存区"
+              },
+              {
+                "value": "setPaused",
+                "name": "暂停Quicker"
+              },
+              {
+                "value": "setResumed",
+                "name": "恢复Quicker"
+              }
+            ]
+          },
+          "theme": {
+            "name": "主题模式",
+            "items": [
+              {
+                "value": "",
+                "name": "不改变"
+              },
+              {
+                "value": "auto",
+                "name": "跟随Windows"
+              },
+              {
+                "value": "light",
+                "name": "浅色"
+              },
+              {
+                "value": "dark",
+                "name": "暗色"
+              },
+              {
+                "value": "toggle",
+                "name": "切换浅色和暗色"
+              }
+            ]
+          },
+          "viewMode": {
+            "name": "显示状态",
+            "items": [
+              {
+                "value": "HideAll",
+                "name": "隐藏全部"
+              },
+              {
+                "value": "ByProcess",
+                "name": "自动(按关联进程切换)"
+              },
+              {
+                "value": "ShowAll",
+                "name": "显示全部"
+              },
+              {
+                "value": "ToggleHideAndAuto",
+                "name": "切换隐藏和自动"
+              }
+            ]
+          }
+        },
+        "after": {
+          "type": {
+            "name": "类型",
+            "items": [
+              {
+                "value": "showPanel",
+                "name": "显示面板"
+              },
+              {
+                "value": "showSearch",
+                "name": "显示搜索框"
+              },
+              {
+                "value": "closeSearch",
+                "name": "关闭搜索框"
+              },
+              {
+                "value": "showCircleMenu",
+                "name": "显示轮盘菜单 (点击)"
+              },
+              {
+                "value": "showTextSelectionToolbar",
+                "name": "显示选中文本工具条"
+              },
+              {
+                "value": "togglePause",
+                "name": "切换暂停状态"
+              },
+              {
+                "value": "runLastAction",
+                "name": "运行最后使用的动作"
+              },
+              {
+                "value": "startAppVoiceInput",
+                "name": "启动App语音输入"
+              },
+              {
+                "value": "stopAllActions",
+                "name": "停止运行中的动作"
+              },
+              {
+                "value": "reinstallMouseHook",
+                "name": "重新加载键鼠挂钩"
+              },
+              {
+                "value": "ResetKeyboard",
+                "name": "重置键盘状态"
+              },
+              {
+                "value": "showDashboardWindow",
+                "name": "显示仪表盘窗口"
+              },
+              {
+                "value": "showConfigWindow",
+                "name": "显示设置窗口"
+              },
+              {
+                "value": "showExeSettingWindow",
+                "name": "显示场景、动作与触发管理窗口"
+              },
+              {
+                "value": "closeAllFloatWindow",
+                "name": "关闭所有悬浮按钮"
+              },
+              {
+                "value": "loadProfile",
+                "name": "加载动作页"
+              },
+              {
+                "value": "loadExeProfiles",
+                "name": "加载场景动作（锁定切换）"
+              },
+              {
+                "value": "loadExeProfilesNoLock",
+                "name": "加载场景动作（不锁定切换）"
+              },
+              {
+                "value": "ToggleLockPanel",
+                "name": "锁定/解锁面板自动切换"
+              },
+              {
+                "value": "editAction",
+                "name": "编辑动作"
+              },
+              {
+                "value": "RestartQuicker",
+                "name": "重启Quicker"
+              },
+              {
+                "value": "SetPushActiveClient",
+                "name": "推送服务：设置为活动客户端"
+              },
+              {
+                "value": "StartSearchWithAction",
+                "name": "使用当前动作进行实时搜索"
+              },
+              {
+                "value": "SearchWithCertainAction",
+                "name": "使用指定动作进行实时搜索"
+              },
+              {
+                "value": "operation_show_context_menu",
+                "name": "显示剪贴板上下文菜单"
+              },
+              {
+                "value": "LoadSkin",
+                "name": "切换主题（专业版功能）"
+              },
+              {
+                "value": "ExitQuicker",
+                "name": "退出Quicker"
+              },
+              {
+                "value": "FloatAction",
+                "name": "悬浮动作(专业版功能)"
+              },
+              {
+                "value": "ToggleFloatButtons",
+                "name": "切换所有悬浮按钮显示"
+              },
+              {
+                "value": "ShowHideImageWindows",
+                "name": "显示或隐藏所有图片窗口"
+              },
+              {
+                "value": "RemoveAction",
+                "name": "删除当前动作"
+              },
+              {
+                "value": "GetActionInfo",
+                "name": "根据ID获取动作信息"
+              },
+              {
+                "value": "GetLastEditedAction",
+                "name": "获取最后打开编辑器的动作"
+              },
+              {
+                "value": "showFloatingGroupManager",
+                "name": "打开悬浮分组管理"
+              },
+              {
+                "value": "GetRecentActions",
+                "name": "获取最近使用的动作列表"
+              },
+              {
+                "value": "showActionDrafts",
+                "name": "打开暂存区"
+              },
+              {
+                "value": "setPaused",
+                "name": "暂停Quicker"
+              },
+              {
+                "value": "setResumed",
+                "name": "恢复Quicker"
+              }
+            ]
+          },
+          "theme": {
+            "name": "主题模式",
+            "items": [
+              {
+                "value": "",
+                "name": "不改变"
+              },
+              {
+                "value": "auto",
+                "name": "跟随Windows"
+              },
+              {
+                "value": "light",
+                "name": "浅色"
+              },
+              {
+                "value": "dark",
+                "name": "暗色"
+              },
+              {
+                "value": "toggle",
+                "name": "切换浅色和暗色"
+              }
+            ]
+          },
+          "viewMode": {
+            "name": "显示状态",
+            "items": [
+              {
+                "value": "HideAll",
+                "name": "隐藏全部"
+              },
+              {
+                "value": "ByProcess",
+                "name": "自动(按关联进程切换)"
+              },
+              {
+                "value": "ShowAll",
+                "name": "显示全部"
+              },
+              {
+                "value": "ToggleHideAndAuto",
+                "name": "切换隐藏和自动"
+              }
+            ]
+          }
+        }
+      }
     },
     {
-      "key": "sys:form",
-      "name": "多字段表单",
+      "key": "sys:showText",
+      "name": "文本窗口",
       "changedFields": [],
       "inputs": {
         "added": [],
         "removed": [],
-        "changed": [
-          {
-            "key": "customButtons",
-            "before": {
-              "key": "customButtons",
-              "name": "自定义按钮",
-              "type": "Text",
-              "description": "使用\"标题|返回值\"的形式定义按钮，多个按钮用换行分隔。",
-              "isAdvanced": true,
-              "defaultValue": "",
-              "variableMode": "Input"
-            },
-            "after": {
-              "key": "customButtons",
-              "name": "自定义按钮",
-              "type": "Text",
-              "description": "使用\"标题|返回值\"或\"[图标]标题(可选说明)|返回值\"的形式定义按钮，多个按钮用换行分隔。例如：[fa:Regular_RedoAlt]刷新(重新加载数据)|refresh。",
-              "isAdvanced": true,
-              "defaultValue": "",
-              "variableMode": "Input"
-            }
-          }
-        ]
+        "changed": []
       },
       "outputs": {
         "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "selectionsChanged": true,
+      "selections": {
+        "before": {
+          "type": {
+            "name": "操作类型",
+            "items": [
+              {
+                "value": "NO_WAIT",
+                "name": "显示窗口，不等待关闭（立即开始执行后续的步骤）"
+              },
+              {
+                "value": "WAIT",
+                "name": "显示窗口，等待关闭"
+              },
+              {
+                "value": "CLOSE_WINDOW",
+                "name": "关闭窗口"
+              },
+              {
+                "value": "GET_WIN_INFO",
+                "name": "获取窗口信息"
+              },
+              {
+                "value": "APPEND_TEXT",
+                "name": "追加内容"
+              },
+              {
+                "value": "ACTIVATE_WINDOW",
+                "name": "显示和激活窗口"
+              },
+              {
+                "value": "WAIT_CLOSE",
+                "name": "等待窗口关闭"
+              },
+              {
+                "value": "GET_ALL_WINDOWS",
+                "name": "获取所有文本窗口"
+              },
+              {
+                "value": "GET_ACTION_WINDOWS",
+                "name": "获取当前动作创建的所有文本窗口"
+              }
+            ]
+          },
+          "winLocation": {
+            "name": "窗口位置类型",
+            "items": [
+              {
+                "value": "WithMouse1",
+                "name": "跟随鼠标（指针周围）"
+              },
+              {
+                "value": "WithMouse2",
+                "name": "跟随鼠标（指针右下）"
+              },
+              {
+                "value": "CenterScreen",
+                "name": "屏幕中间"
+              },
+              {
+                "value": "TopLeft",
+                "name": "屏幕左上"
+              },
+              {
+                "value": "TopCenter",
+                "name": "屏幕中上"
+              },
+              {
+                "value": "TopRight",
+                "name": "屏幕右上"
+              },
+              {
+                "value": "LeftCenter",
+                "name": "屏幕左中"
+              },
+              {
+                "value": "RightCenter",
+                "name": "屏幕右中"
+              },
+              {
+                "value": "BottomLeft",
+                "name": "屏幕左下"
+              },
+              {
+                "value": "BottomCenter",
+                "name": "屏幕中下"
+              },
+              {
+                "value": "BottomRight",
+                "name": "屏幕右下"
+              },
+              {
+                "value": "FullScreen",
+                "name": "全屏"
+              },
+              {
+                "value": "Maximized",
+                "name": "最大化"
+              },
+              {
+                "value": "Manual",
+                "name": "自定义位置"
+              }
+            ]
+          },
+          "highlight": {
+            "name": "语法高亮",
+            "items": [
+              {
+                "value": "",
+                "name": "无"
+              },
+              {
+                "value": "ActionScript3",
+                "name": "ActionScript3"
+              },
+              {
+                "value": "ASP/XHTML",
+                "name": "ASP/XHTML"
+              },
+              {
+                "value": "BAT",
+                "name": "BAT"
+              },
+              {
+                "value": "C#",
+                "name": "C#"
+              },
+              {
+                "value": "C++",
+                "name": "C++"
+              },
+              {
+                "value": "CSS",
+                "name": "CSS"
+              },
+              {
+                "value": "F#",
+                "name": "F#"
+              },
+              {
+                "value": "HLSL",
+                "name": "HLSL"
+              },
+              {
+                "value": "HTML",
+                "name": "HTML"
+              },
+              {
+                "value": "INI",
+                "name": "INI"
+              },
+              {
+                "value": "Java",
+                "name": "Java"
+              },
+              {
+                "value": "JavaScript",
+                "name": "JavaScript"
+              },
+              {
+                "value": "Json",
+                "name": "Json"
+              },
+              {
+                "value": "LOG",
+                "name": "LOG"
+              },
+              {
+                "value": "MarkDown",
+                "name": "MarkDown"
+              },
+              {
+                "value": "MarkDownWithFontSize",
+                "name": "MarkDownWithFontSize"
+              },
+              {
+                "value": "Pascal",
+                "name": "Pascal"
+              },
+              {
+                "value": "Patch",
+                "name": "Patch"
+              },
+              {
+                "value": "PHP",
+                "name": "PHP"
+              },
+              {
+                "value": "PLSQL",
+                "name": "PLSQL"
+              },
+              {
+                "value": "PowerShell",
+                "name": "PowerShell"
+              },
+              {
+                "value": "Python",
+                "name": "Python"
+              },
+              {
+                "value": "QuickerExpression",
+                "name": "QuickerExpression"
+              },
+              {
+                "value": "QuickerInterpolation",
+                "name": "QuickerInterpolation"
+              },
+              {
+                "value": "Ruby",
+                "name": "Ruby"
+              },
+              {
+                "value": "Scheme",
+                "name": "Scheme"
+              },
+              {
+                "value": "Squirrel",
+                "name": "Squirrel"
+              },
+              {
+                "value": "TeX",
+                "name": "TeX"
+              },
+              {
+                "value": "TSQL",
+                "name": "TSQL"
+              },
+              {
+                "value": "TXT",
+                "name": "TXT"
+              },
+              {
+                "value": "VB",
+                "name": "VB"
+              },
+              {
+                "value": "VTL",
+                "name": "VTL"
+              },
+              {
+                "value": "XML",
+                "name": "XML"
+              },
+              {
+                "value": "XmlDoc",
+                "name": "XmlDoc"
+              }
+            ]
+          }
+        },
+        "after": {
+          "type": {
+            "name": "操作类型",
+            "items": [
+              {
+                "value": "NO_WAIT",
+                "name": "显示窗口，不等待关闭（立即开始执行后续的步骤）"
+              },
+              {
+                "value": "WAIT",
+                "name": "显示窗口，等待关闭"
+              },
+              {
+                "value": "CLOSE_WINDOW",
+                "name": "关闭窗口"
+              },
+              {
+                "value": "GET_WIN_INFO",
+                "name": "获取窗口信息"
+              },
+              {
+                "value": "APPEND_TEXT",
+                "name": "追加内容"
+              },
+              {
+                "value": "ACTIVATE_WINDOW",
+                "name": "显示和激活窗口"
+              },
+              {
+                "value": "WAIT_CLOSE",
+                "name": "等待窗口关闭"
+              },
+              {
+                "value": "GET_ALL_WINDOWS",
+                "name": "获取所有文本窗口"
+              },
+              {
+                "value": "GET_ACTION_WINDOWS",
+                "name": "获取当前动作创建的所有文本窗口"
+              }
+            ]
+          },
+          "winLocation": {
+            "name": "窗口位置类型",
+            "items": [
+              {
+                "value": "WithMouse1",
+                "name": "跟随鼠标（指针周围）"
+              },
+              {
+                "value": "WithMouse2",
+                "name": "跟随鼠标（指针右下）"
+              },
+              {
+                "value": "CenterScreen",
+                "name": "屏幕中间"
+              },
+              {
+                "value": "TopLeft",
+                "name": "屏幕左上"
+              },
+              {
+                "value": "TopCenter",
+                "name": "屏幕中上"
+              },
+              {
+                "value": "TopRight",
+                "name": "屏幕右上"
+              },
+              {
+                "value": "LeftCenter",
+                "name": "屏幕左中"
+              },
+              {
+                "value": "RightCenter",
+                "name": "屏幕右中"
+              },
+              {
+                "value": "BottomLeft",
+                "name": "屏幕左下"
+              },
+              {
+                "value": "BottomCenter",
+                "name": "屏幕中下"
+              },
+              {
+                "value": "BottomRight",
+                "name": "屏幕右下"
+              },
+              {
+                "value": "FullScreen",
+                "name": "全屏"
+              },
+              {
+                "value": "Maximized",
+                "name": "最大化"
+              },
+              {
+                "value": "Manual",
+                "name": "自定义位置"
+              }
+            ]
+          },
+          "highlight": {
+            "name": "语法高亮",
+            "items": [
+              {
+                "value": "",
+                "name": "无"
+              },
+              {
+                "value": "ActionScript3",
+                "name": "ActionScript3"
+              },
+              {
+                "value": "ASP/XHTML",
+                "name": "ASP/XHTML"
+              },
+              {
+                "value": "BAT",
+                "name": "BAT"
+              },
+              {
+                "value": "Boo",
+                "name": "Boo"
+              },
+              {
+                "value": "C#",
+                "name": "C#"
+              },
+              {
+                "value": "C++",
+                "name": "C++"
+              },
+              {
+                "value": "Coco",
+                "name": "Coco"
+              },
+              {
+                "value": "CSS",
+                "name": "CSS"
+              },
+              {
+                "value": "F#",
+                "name": "F#"
+              },
+              {
+                "value": "HLSL",
+                "name": "HLSL"
+              },
+              {
+                "value": "HTML",
+                "name": "HTML"
+              },
+              {
+                "value": "INI",
+                "name": "INI"
+              },
+              {
+                "value": "Java",
+                "name": "Java"
+              },
+              {
+                "value": "JavaScript",
+                "name": "JavaScript"
+              },
+              {
+                "value": "Json",
+                "name": "Json"
+              },
+              {
+                "value": "LOG",
+                "name": "LOG"
+              },
+              {
+                "value": "MarkDown",
+                "name": "MarkDown"
+              },
+              {
+                "value": "MarkDownWithFontSize",
+                "name": "MarkDownWithFontSize"
+              },
+              {
+                "value": "Pascal",
+                "name": "Pascal"
+              },
+              {
+                "value": "Patch",
+                "name": "Patch"
+              },
+              {
+                "value": "PHP",
+                "name": "PHP"
+              },
+              {
+                "value": "PLSQL",
+                "name": "PLSQL"
+              },
+              {
+                "value": "PowerShell",
+                "name": "PowerShell"
+              },
+              {
+                "value": "Python",
+                "name": "Python"
+              },
+              {
+                "value": "QuickerExpression",
+                "name": "QuickerExpression"
+              },
+              {
+                "value": "QuickerInterpolation",
+                "name": "QuickerInterpolation"
+              },
+              {
+                "value": "Ruby",
+                "name": "Ruby"
+              },
+              {
+                "value": "Scheme",
+                "name": "Scheme"
+              },
+              {
+                "value": "Squirrel",
+                "name": "Squirrel"
+              },
+              {
+                "value": "TeX",
+                "name": "TeX"
+              },
+              {
+                "value": "TSQL",
+                "name": "TSQL"
+              },
+              {
+                "value": "TXT",
+                "name": "TXT"
+              },
+              {
+                "value": "VB",
+                "name": "VB"
+              },
+              {
+                "value": "VTL",
+                "name": "VTL"
+              },
+              {
+                "value": "XML",
+                "name": "XML"
+              },
+              {
+                "value": "XmlDoc",
+                "name": "XmlDoc"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "sys:customwindow",
+      "name": "自定义窗口",
+      "changedFields": [],
+      "inputs": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "outputs": {
+        "added": [
+          {
+            "key": "windowObject",
+            "name": "窗口对象",
+            "type": "Object",
+            "description": "当前自定义窗口的 WPF 对象。访问窗口或控件时需在该窗口的 UI 线程执行。",
+            "validForList": [
+              "Show"
+            ],
+            "condition": "仅：Show"
+          }
+        ],
         "removed": [],
         "changed": []
       },

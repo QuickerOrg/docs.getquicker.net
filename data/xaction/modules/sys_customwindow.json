@@ -231,6 +231,16 @@
       "condition": "仅：Show"
     },
     {
+      "key": "windowObject",
+      "name": "窗口对象",
+      "type": "Object",
+      "description": "当前自定义窗口的 WPF 对象。访问窗口或控件时需在该窗口的 UI 线程执行。",
+      "validForList": [
+        "Show"
+      ],
+      "condition": "仅：Show"
+    },
+    {
       "key": "windowLocation",
       "name": "关闭时窗口位置",
       "type": "Text",

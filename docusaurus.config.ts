@@ -314,6 +314,7 @@ const config: Config = {
                 itemIds: [
                   'v2/features/screenshot/index',
                   'v2/features/search',
+                  'v2/features/text-editor',
                   'v2/features/displays-and-desktops',
                 ],
               },

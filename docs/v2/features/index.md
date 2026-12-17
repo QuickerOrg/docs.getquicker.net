@@ -43,6 +43,7 @@ hide_table_of_contents: true
 <RelatedDocs layout="cards" items={[
   {href: '/v2/features/screenshot/', label: '截图与贴图', description: '截图、标注、OCR 识别、桌面录屏与贴图窗口。'},
   {href: '/v2/features/search', label: '搜索功能与设置定位', description: '使用搜索插件查找动作与设置，配置触发词与直达词。'},
+  {href: '/v2/features/text-editor', label: '文本编辑器快捷键与使用技巧', description: '查找替换、调整整行顺序，用多光标或矩形选区批量修改文字。'},
   {href: '/v2/features/displays-and-desktops', label: '显示器与虚拟桌面', description: '查询显示器、调整亮度，管理 Windows 虚拟桌面。'},
 ]} />
 

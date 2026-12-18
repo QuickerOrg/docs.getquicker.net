@@ -24,6 +24,12 @@ toc_max_heading_level: 2
 
 ## 数据与多设备
 
+### 2.3.65 · 截图保存偏好 {/* #capture-save-follow-up-2365 */}
+
+「保存图片」记住的后续操作只保存在本机。回退到 2.3.64 后，旧版重新写入本机截图配置时可能清掉这项偏好。已保存的图片和其他设备的偏好不受影响。再次升级后，可从[更多保存选项](/v2/features/screenshot/capture-pro/#save-image)重新选择。
+
+需要保留这项偏好时，退出 Quicker 后备份 `%LOCALAPPDATA%\Quicker\ScreenCapture\settings\capture-preferences-v1.json`。回退期间尽量避免重新保存本机截图设置。
+
 ### 2.3.64 · 规则动作组与窗口对象 {/* #rules-2364 */}
 
 - 使用[规则动作](/v2/features/scenes/#rule-actions)前，建议先升级所有会编辑该场景的电脑。旧客户端把「规则动作」组当作普通组。回退后请勿删除该组或将它合并到别组，否则原组的管理标记会随分组消失，变化还可能同步到其他设备。手动建同名组不能恢复原组身份。必须在旧版整理分组时，先备份场景配置。

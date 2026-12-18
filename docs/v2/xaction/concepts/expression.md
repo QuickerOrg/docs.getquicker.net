@@ -362,7 +362,7 @@ Select()/Where()/ToList() 是C#中[System.Linq.Enumerable](https://docs.microsof
 
 ## 表达式的辅助编写
 
-表达式编辑器提供自动补全和语法校验。补全出现后用方向键选择，`Tab` 或回车确认。需联网；提示仅供参考，以实际运行为准。补全录屏与设置开关见 [表达式高级话题](/v2/xaction/concepts/expression-adv)。
+表达式编辑器提供自动补全和语法校验。补全出现后用方向键明确选中候选项，可按 `Tab`、`Enter` 或 `Shift+Enter` 确认。检查嵌套表达式时，把光标移到括号旁，编辑器会高亮与之匹配的括号。需联网；提示仅供参考，以实际运行为准。补全录屏与设置开关见 [表达式高级话题](/v2/xaction/concepts/expression-adv)。
 
 ## 限制与排障
 

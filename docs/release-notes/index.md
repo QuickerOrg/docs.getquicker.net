@@ -61,9 +61,18 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.64**，版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.65**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.65 · 截图保存、编辑器与第三方资源管理器 {/* #2365 */}
+
+- [Quicker 截图](/v2/features/screenshot/capture-pro/#悬停高亮与框选)可在确认选区前按快捷键直接复制、贴图或打开保存窗口。开启「复制时附带 PNG 文件」后可减少复制大图的等待。[保存图片](/v2/features/screenshot/capture-pro/#save-image)可选择定位、复制文件或复制路径，主按钮记住上次所选操作。保存窗口在后台估算文件大小。回退前请查看[截图保存偏好](/v2/migration/upgrade-and-rollback/#capture-save-follow-up-2365)。
+- [文本编辑器](/v2/features/text-editor/)恢复 `Shift+Enter` 确认已选中的补全项，表达式编辑器可高亮匹配的括号。相邻查找结果分别高亮，正文缩放时查找栏字号保持固定。 [#733](https://github.com/QuickerOrg/Quicker2-issues/issues/733)
+- [文本窗口](/v2/xaction/modules/showtext/#快捷键)中，`Tab` 可替换一行中的部分选区，选中整行或跨行时用于缩进。[脚本编辑器](/v2/script-action/editor/#symbols)改进脚本内方法的定义和引用查找，悬浮提示可显示方法注释。
+- [HTTP请求](/v2/xaction/modules/http/)在读取响应时也响应取消与超时。[下载文件](/v2/xaction/modules/download/)可随动作取消，并按未收到数据的间隔判断超时。[多步骤输入](/v2/xaction/modules/inputscript/#编辑窗口)可直接删除空白的「输入文本」步骤。 [#2299](https://github.com/cuiliang/Quicker/issues/2299)
+- [内容上下文菜单](/v2/features/context-menu/#处理选中文字)按选区显示大小写转换，Base64 解码支持带空格或换行的内容。修复「软件更新」区域的更新通道下拉框被裁切的问题。
+- [第三方资源管理器](/v2/features/settings/#file-managers)使用 Quicker 当前运行权限调用。需要普通权限时，请以普通权限启动 Quicker。
 
 ### 2.3.64 · 规则动作、脚本导航与截图选区 {/* #2364 */}
 

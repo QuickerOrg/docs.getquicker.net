@@ -525,7 +525,7 @@ namespace Quicker.ScriptActions.Stubs
             public static extern bool CancelReminder(string id);
         }
 
-        /// <summary>纯计算的文本工具（哈希、拼音、HTML 解析）；显示文本见 qk.Ui.ShowText。</summary>
+        /// <summary>哈希、拼音和 HTML 解析在本机处理。DetectLanguage 会将文本发送到 Quicker 在线服务。显示文本见 qk.Ui.ShowText。</summary>
         public static class Text
         {
             /// <summary>计算哈希或 HMAC，如 Hash("abc", "md5") == "900150983cd24fb0d6963f7d28e17f72"；API 签名常用 Hash(body, "sha256", secret, "base64")。文件内容的哈希请用 qk.Files.Hash(path)（流式计算，不受 16 MiB 限制）。</summary>
@@ -534,6 +534,8 @@ namespace Quicker.ScriptActions.Stubs
             public static extern string ToPinyin(string text, bool initials = false, bool allReadings = false, string? separator = null);
             /// <summary>text 是否匹配 query（包含、全拼、首字母或混合；空格分隔的多个词须都匹配、顺序不限；忽略大小写；query 为空返回 true），与 Quicker 搜索同一规则。如 "中文输入法" 匹配 "zwsrf"、"zhongwen"、"srf zw"。</summary>
             public static extern bool MatchPinyin(string text, string query);
+            /// <summary>登录后在线检测文本的主语言。例如 qk.Text.DetectLanguage("Hello world") 返回 en。无法判断时返回 und，请求失败或超时会抛出异常。</summary>
+            public static extern string DetectLanguage(string text);
             /// <summary>HTML 转纯文本（同“文本处理”步骤的 html2text）：去掉 script/style/注释、解码实体，只有 p/br 换行；只解析传入的字符串（网址/路径也按文本处理）；最多 16 M 字符、嵌套 1000 层。</summary>
             public static extern string HtmlToText(string html);
             /// <summary>用 XPath 1.0 查询 HTML（以 / 、( 或 . 开头；不支持 CSS 选择器；元素名与属性名用小写），每个匹配节点返回一个字符串；"//a/@href" 等同 attribute: "href"；无匹配返回空数组；XPath 错误报 INVALID_ARGUMENT；最多 10000 个结果。</summary>

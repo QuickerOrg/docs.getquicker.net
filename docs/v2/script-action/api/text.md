@@ -8,7 +8,7 @@ sidebar_position: 10
 
 {/* script-api:start */}
 
-纯计算的文本工具（哈希、拼音、HTML 解析）；显示文本见 qk.Ui.ShowText。
+哈希、拼音和 HTML 解析在本机处理。DetectLanguage 会将文本发送到 Quicker 在线服务。显示文本见 qk.Ui.ShowText。
 
 <a id="text-hash" />
 
@@ -64,6 +64,22 @@ text 是否匹配 query（包含、全拼、首字母或混合；空格分隔的
 | `string query` | 见本成员和所在域的说明。 |
 
 返回类型：`bool`。空值、用户取消和异常行为以成员及域说明为准。
+
+<a id="text-detectlanguage" />
+
+## Text.DetectLanguage
+
+```csharp
+string DetectLanguage(string text)
+```
+
+登录后在线检测文本的主语言。例如 qk.Text.DetectLanguage("Hello world") 返回 en。无法判断时返回 und，请求失败或超时会抛出异常。
+
+| 参数声明 | 说明 |
+|---|---|
+| `string text` | 将发送到 Quicker 在线服务的原文，请先确认可以上传。 |
+
+返回类型：`string`。空值、用户取消和异常行为以成员及域说明为准。
 
 <a id="text-htmltotext" />
 

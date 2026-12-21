@@ -2505,11 +2505,11 @@
     },
     "sys:translation": {
       "name": "机器翻译/词典",
-      "description": "调用第三方服务翻译文字到指定的语言。此功能需要单独付费使用，详情请参考文档。",
+      "description": "在线翻译、查询英汉词典或检测文本语言。登录后单独使用 Quicker 翻译免费，有每日额度和频率限制。第三方及混合翻译按原规则计费。",
       "stepType": "Action",
       "inputLabels": {
         "operation": "操作类型",
-        "text": "待翻译文本内容或单词。",
+        "text": "待处理的文本或单词",
         "srcLang": "源语言",
         "dstLang": "目标语言",
         "vendor": "厂商",
@@ -2522,13 +2522,15 @@
         "rawData": "原始响应",
         "vendorResult": "各厂商翻译结果",
         "vendorRawData": "各厂商原始响应",
-        "costPoints": "消耗点数"
+        "costPoints": "消耗点数",
+        "detectedLanguage": "语言代码"
       },
       "inputEnums": {
         "operation": {
           "single": "单厂商文字翻译",
           "multiple": "多厂商文字翻译",
-          "en2zh_dict": "英汉词典"
+          "en2zh_dict": "英汉词典",
+          "detect": "检测语言（在线）"
         },
         "srcLang": {
           "Auto": "自动",

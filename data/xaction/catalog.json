@@ -16488,7 +16488,7 @@
       "legacySlug": "translation",
       "ownsLegacyContent": true,
       "name": "机器翻译/词典",
-      "description": "调用第三方服务翻译文字到指定的语言。此功能需要单独付费使用，详情请参考文档。",
+      "description": "在线翻译、查询英汉词典或检测文本语言。登录后单独使用 Quicker 翻译免费，有每日额度和频率限制。第三方及混合翻译按原规则计费。",
       "category": "Network",
       "categoryName": "网络服务",
       "stepType": "Action",
@@ -16505,7 +16505,7 @@
         },
         {
           "key": "text",
-          "name": "待翻译文本内容或单词。",
+          "name": "待处理的文本或单词",
           "type": "Text",
           "defaultValue": "",
           "variableMode": "UseVarOrInput"
@@ -16572,6 +16572,16 @@
       ],
       "outputs": [
         {
+          "key": "detectedLanguage",
+          "name": "语言代码",
+          "type": "Text",
+          "description": "主语言代码，例如 en、zh、ja。无法判断时返回 und。",
+          "validForList": [
+            "detect"
+          ],
+          "condition": "仅：detect"
+        },
+        {
           "key": "isSuccess",
           "name": "是否成功",
           "type": "Boolean",
@@ -16581,7 +16591,11 @@
           "key": "resultText",
           "name": "结果文本",
           "type": "Text",
-          "description": "翻译结果文本。多厂商翻译时自动组合各厂商结果"
+          "description": "翻译结果文本。多厂商翻译时自动组合各厂商结果",
+          "invalidForList": [
+            "detect"
+          ],
+          "condition": "排除：detect"
         },
         {
           "key": "rawData",
@@ -16641,6 +16655,10 @@
             {
               "value": "en2zh_dict",
               "name": "英汉词典"
+            },
+            {
+              "value": "detect",
+              "name": "检测语言（在线）"
             }
           ]
         },

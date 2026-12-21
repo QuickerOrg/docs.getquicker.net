@@ -47,6 +47,7 @@
 - [AI 助手提示词库、会话历史与工作区](https://docs.getquicker.net/v2/features/ai/prompt-library-and-sessions): 管理按场景分类的 AI 提示词库、集中查看与归档会话历史、独立工作目录、会话引用及对话界面操作。
 - [统一 AI 服务与模型设置](https://docs.getquicker.net/v2/features/ai/services-and-models): 配置 Quicker 的 AI 服务连接、模型用途、能力、超时和 API 凭据，并在动作中调用 AI。
 - [基础操作：输入、打开与运行](https://docs.getquicker.net/v2/features/basic-actions): 选择输入、运行程序、打开文件、网址、链接动作及切换动作页等操作。
+- [剪贴板历史](https://docs.getquicker.net/v2/features/clipboard-history): 找回复制过的文字、图片和文件，连续复制后按顺序填写表单，用收藏夹复用常用内容，并设置 Win+V、应用排除和自动清理。
 - [内容上下文菜单](https://docs.getquicker.net/v2/features/context-menu): 配置文本、图片和文件的上下文菜单，以及搜索服务网址和文件移动目标。
 - [显示器与虚拟桌面](https://docs.getquicker.net/v2/features/displays-and-desktops): 在组合动作中查询显示器、调整硬件亮度，以及管理 Windows 虚拟桌面。
 - [悬浮动作与分组](https://docs.getquicker.net/v2/features/floating-actions): 将常用动作放在桌面上，使用悬浮分组整理布局、关联程序、跟随窗口，并备份和恢复悬浮状态。
@@ -362,7 +363,7 @@
 - [远程文件（`sys:remoteFile`）](https://docs.getquicker.net/v2/xaction/modules/remotefile): 通过 WebDAV 或 S3 上传、下载、查询和批量传输远程文件。
 - [SMTP发送邮件（`sys:smtp`）](https://docs.getquicker.net/v2/xaction/modules/smtp): 使用SMTP协议发送邮件
 - [临时云存储（`sys:tempcloudstore`）](https://docs.getquicker.net/v2/xaction/modules/tempcloudstore): 将文本、文件、图片临时保存到云端并得到网址。
-- [机器翻译/词典（`sys:translation`）](https://docs.getquicker.net/v2/xaction/modules/translation): 调用第三方服务翻译文字到指定的语言。此功能需要单独付费使用，详情请参考文档。
+- [机器翻译/词典（`sys:translation`）](https://docs.getquicker.net/v2/xaction/modules/translation): 在线翻译、查询英汉词典或检测文本语言。登录后单独使用 Quicker 翻译免费，有每日额度和频率限制。第三方及混合翻译按原规则计费。
 - [Websocket（`sys:websocket`）](https://docs.getquicker.net/v2/xaction/modules/websocket): Websocket相关操作
 - [3ds Max控制（`sys:3dsmaxcontrol`）](https://docs.getquicker.net/v2/xaction/modules/3dsmaxcontrol): 通过 3ds Max Python 插件发送命令；仅有一个在线连接时直接使用，多个连接时按动作触发窗口定位。
 - [Adobe系列软件控制（`sys:adobesoftscontrol`）](https://docs.getquicker.net/v2/xaction/modules/adobesoftscontrol): Adobe系列软件控制模块的参数、输出与使用说明。

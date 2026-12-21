@@ -61,9 +61,16 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.65**，版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.66**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.66 · 剪贴板历史、采集历史与在线语言检测 {/* #2366 */}
+
+- 新版主面板的「更多功能」可按需启用[剪贴板历史](/v2/features/clipboard-history/)和[采集历史](/v2/features/screenshot/media-history/#capture-panel)。前者支持连续复制、逐项粘贴和收藏夹，后者集中查找截图、OCR 正文和录屏。两项默认关闭，升级或回退前请查看[数据兼容说明](/v2/migration/upgrade-and-rollback/#panel-plugins-2366)。
+- [OCR](/v2/features/screenshot/ocr/) 可翻译手动修订的文档排版结果。组合动作的[机器翻译/词典](/v2/xaction/modules/translation/#detect)可在线检测文本的主语言。脚本动作可调用 [qk.Text.DetectLanguage](/v2/script-action/api/text/#textdetectlanguage)。
+- [场景、动作与触发](/v2/features/action-panel/usage/#跨场景整理)中可按 Delete 确认删除选中的面板动作，Shift+Delete 跳过确认。暂存区取消了超过 30 天未活动的清理提示。
+- 修复 AI 助手等待回答时，发送新消息后上一次任务偶尔仍继续执行的问题。
 
 ### 2.3.65 · 截图保存、编辑器与第三方资源管理器 {/* #2365 */}
 

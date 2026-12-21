@@ -7243,7 +7243,7 @@
     },
     {
       "name": "Text",
-      "description": "纯计算的文本工具（哈希、拼音、HTML 解析）；显示文本见 qk.Ui.ShowText。",
+      "description": "哈希、拼音和 HTML 解析在本机处理。DetectLanguage 会将文本发送到 Quicker 在线服务。显示文本见 qk.Ui.ShowText。",
       "methods": [
         {
           "key": "Text.Hash",
@@ -7371,6 +7371,25 @@
               "declaration": "string query",
               "optional": false,
               "description": null,
+              "values": null
+            }
+          ],
+          "usesDesktopInput": false,
+          "cleanup": false
+        },
+        {
+          "key": "Text.DetectLanguage",
+          "name": "DetectLanguage",
+          "signature": "string DetectLanguage(string text)",
+          "returns": "string",
+          "description": "登录后在线检测文本的主语言。例如 qk.Text.DetectLanguage(\"Hello world\") 返回 en。无法判断时返回 und，请求失败或超时会抛出异常。",
+          "parameters": [
+            {
+              "name": "text",
+              "type": "string",
+              "declaration": "string text",
+              "optional": false,
+              "description": "将发送到 Quicker 在线服务的原文，请先确认可以上传。",
               "values": null
             }
           ],

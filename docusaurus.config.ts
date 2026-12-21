@@ -313,7 +313,7 @@ const config: Config = {
                 collapsed: true,
                 itemIds: [
                   'v2/features/screenshot/index',
-                  'v2/features/clipboard-history',
+                  'v2/features/clipboard-history/index',
                   'v2/features/search',
                   'v2/features/text-editor',
                   'v2/features/displays-and-desktops',

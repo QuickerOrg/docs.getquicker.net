@@ -8,7 +8,9 @@ comments: true
 
 # 剪贴板历史
 
-Quicker 剪贴板历史支持按**粘贴目标程序**查找和置顶记录。多条内容可以连续粘贴、合并为表格或放进悬浮窗。图片可直接贴图、识别文字，Quicker 动作步骤也能预览和复用。
+启用剪贴板历史后，Quicker 会自动记录复制过的文字、图片和文件路径，方便随时查找和再次粘贴。
+
+你可以按目标程序查看和置顶粘贴过的内容，也可以将多条记录逐项粘贴、合并粘贴或放入悬浮窗。历史中的图片可直接贴图或识别文字，Quicker 动作步骤也能预览和复用。
 
 <div style={{maxWidth: 630, padding: 8, border: "1px solid var(--ifm-color-emphasis-300)", borderRadius: 10, background: "white", margin: "1rem auto"}}>
 

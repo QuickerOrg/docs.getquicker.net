@@ -7,6 +7,8 @@
     "start": "docusaurus start",
     "prebuild": "node tools/ensure-git-history.mjs",
     "build": "docusaurus build",
+    "postbuild": "node tools/check-admonitions.mjs",
+    "docs:admonitions:test": "node --test tools/check-admonitions.test.mjs",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
@@ -46,7 +48,7 @@
     "docs:export:test": "node --test plugins/docs-service-export/test.js",
     "docs:git-history:test": "node --test tools/ensure-git-history.test.mjs",
     "docs:search:eval": "node tools/search-eval/eval.mjs",
-    "check:all": "npm run typecheck && npm run docs:xaction:check && npm run docs:xaction:test && npm run docs:xaction:validate-json && npm run docs:xaction:validate-json:test && npm run docs:bridges:check && npm run docs:bridges:test && npm run docs:script:check && npm run docs:script:test && npm run docs:script:stub:check && npm run docs:emphasis:check && npm run docs:emphasis:test && npm run docs:screenshot:check && npm run docs:export:test && npm run docs:llms:check && npm run docs:git-history:test"
+    "check:all": "npm run docs:admonitions:test && npm run typecheck && npm run docs:xaction:check && npm run docs:xaction:test && npm run docs:xaction:validate-json && npm run docs:xaction:validate-json:test && npm run docs:bridges:check && npm run docs:bridges:test && npm run docs:script:check && npm run docs:script:test && npm run docs:script:stub:check && npm run docs:emphasis:check && npm run docs:emphasis:test && npm run docs:screenshot:check && npm run docs:export:test && npm run docs:llms:check && npm run docs:git-history:test"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.1",

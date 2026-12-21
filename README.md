@@ -26,6 +26,10 @@ npm run build
 
 构建产物输出到 `build/`。
 
+提示框标题用 `:::caution[标题]`，结束标记 `:::` 单独占一行。演示语法时请用代码块或行内代码。
+
+运行 `npm run build` 后会自动检查全部 HTML 页面。如果正文中仍显示提示框标记，构建会失败并列出对应页面。可用 `node tools/check-admonitions.mjs` 复查已有产物，检查器的回归测试已纳入 `npm run check:all`。
+
 ## 发布
 
 正式域名由 Jenkins 任务 `docs.getquicker.net` 构建，并通过 MSDeploy 发布到 IIS；Cloudflare Pages 同时提供独立部署：

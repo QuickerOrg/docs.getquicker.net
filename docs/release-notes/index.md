@@ -61,9 +61,19 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.66**，版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.67**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.67 · 面板页、快速粘贴与在线图片翻译 {/* #2367 */}
+
+- [面板页](/v2/features/action-panel/pages/)可把多个场景放在同一页，按标签切换。每页可单独调整布局与交互，未调整的项目跟随主面板。
+- [快速粘贴](/v2/features/clipboard-history/find/#quick)支持数字键粘贴前十条记录、打开完整面板继续查看。在「全部」中可用多个关键词同时搜索历史和收藏夹。
+- 右键记录可以[模拟输入、把文字或图片粘贴为文件、显示二维码或贴到屏幕](/v2/features/clipboard-history/tools/#text)。可按需开启[复制提示](/v2/features/clipboard-history/#notice)。修复 QQ 一次复制可能被重复收集的问题。
+- [图片翻译](/v2/features/screenshot/image-translate/)可使用 Quicker 在线服务进行中英文互译，支持切换引擎、对照原图和采用译图。使用在线服务前请留意上传内容与图片额度。
+- 截图首次框选提速，减少标注、重选时的白闪和工具栏位置跳动。[采集历史](/v2/features/screenshot/media-history/#capture-panel)支持双击预览截图和滚轮切换分类。
+- [运行其它动作](/v2/features/basic-actions/#链接与运行其它动作)可直接搜索目标动作。[下载文件](/v2/xaction/modules/download/#输出)可判断是否由用户取消。[蓝牙设备触发](/v2/features/triggers/automatic-triggers/#bluetooth-disconnect-2348)会在设备暂未就绪时重试获取。
+- 准备回退或混用版本时，请先阅读[面板页、剪贴板设置与译图的兼容说明](/v2/migration/upgrade-and-rollback/#changes-2367)。
 
 ### 2.3.66 · 剪贴板历史、采集历史与在线语言检测 {/* #2366 */}
 

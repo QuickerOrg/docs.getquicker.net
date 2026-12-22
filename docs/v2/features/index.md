@@ -19,7 +19,7 @@ hide_table_of_contents: true
 ## 运行动作与整理入口
 
 <RelatedDocs layout="cards" items={[
-  {href: '/v2/features/action-panel/', label: '动作面板', description: '打开面板、查找和运行动作，使用暂存区。'},
+  {href: '/v2/features/action-panel/', label: '动作面板', description: '打开面板、查找和运行动作，创建面板页，使用暂存区。'},
   {href: '/v2/features/scenes', label: '场景与分组', description: '按当前程序或网址组织动作，让常用入口出现在合适的位置。'},
   {href: '/v2/features/triggers/', label: '触发方式', description: '选择快捷键、手势等手动入口，或配置启动后、定时和事件触发。'},
   {href: '/v2/features/floating-actions', label: '悬浮动作与分组', description: '把动作留在桌面上，整理悬浮布局或跟随程序窗口。'},
@@ -42,7 +42,7 @@ hide_table_of_contents: true
 
 <RelatedDocs layout="cards" items={[
   {href: '/v2/features/screenshot/', label: '截图与贴图', description: '截图、标注、OCR 识别、桌面录屏与贴图窗口。'},
-  {href: '/v2/features/clipboard-history', label: '剪贴板历史', description: '用 Win+V 找回提示词、图片和步骤，按程序置顶，连续填表或打开收藏夹悬浮窗。'},
+  {href: '/v2/features/clipboard-history', label: '剪贴板历史', description: '用 Win+V 找回提示词、图片和步骤，按程序固定，连续填表或打开收藏夹悬浮窗。'},
   {href: '/v2/features/search', label: '搜索功能与设置定位', description: '使用搜索插件查找动作与设置，配置触发词与直达词。'},
   {href: '/v2/features/text-editor', label: '文本编辑器快捷键与使用技巧', description: '查找替换、调整整行顺序，用多光标或矩形选区批量修改文字。'},
   {href: '/v2/features/displays-and-desktops', label: '显示器与虚拟桌面', description: '查询显示器、调整亮度，管理 Windows 虚拟桌面。'},

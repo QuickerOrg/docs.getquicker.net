@@ -1,6 +1,6 @@
 ---
 title: 动作面板（新面板）
-description: Quicker V2 新面板窗口是什么、何时用、以及使用说明 / 暂存区 / 常见问题入口。
+description: Quicker V2 新面板窗口是什么、何时用、以及使用说明 / 面板页 / 暂存区 / 常见问题入口。
 sidebar_position: 1
 quickerDocKey: v2/features/action-panel
 comments: true
@@ -42,6 +42,7 @@ flowchart LR
 | 页面 | 内容 |
 | --- | --- |
 | [使用说明](./usage.md) | 启用、结构、查找运行、双击导航、整理分组、显示方式 |
+| [面板页](./pages.md) | 把多个场景放在同一页，调整标签顺序，单独设置布局与交互 |
 | [本机动作暂存区](./action-drafts.md) | 暂存、用 AI 写、保留到场景、本机边界 |
 | [常见问题](./faq.md) | 迁移、批量整理、置顶、查找不到动作等 |
 

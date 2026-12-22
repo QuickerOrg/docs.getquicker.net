@@ -47,7 +47,7 @@ Quicker 提供一套完整的屏幕截取与后续处理能力，可在动作中
     {
       href: '/v2/features/screenshot/image-translate',
       label: '图片翻译',
-      description: '截图 / 贴图图到图翻译；配置百度或有道图片翻译 API（本机 Key）。',
+      description: '在线中英文互译、对比译图，或配置百度与有道图片翻译。',
     },
     {
       href: '/v2/features/screenshot/toolbar-script',

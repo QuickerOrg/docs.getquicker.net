@@ -61,9 +61,20 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.67**，版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.68**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.68 · 剪贴板预览、贴图翻译与侧栏排序 {/* #2368 */}
+
+- [剪贴板历史](/v2/features/clipboard-history/find/#filter)可切换悬停预览的格式，用组合键和滚轮调整字号或图片大小。从 QQ 重新复制的内容可[按原格式粘贴](/v2/features/clipboard-history/find/#format)。
+- [贴图翻译](/v2/features/screenshot/image-translate/#贴图)可按住 Tab 对照原图，并复制全部原文、译文或双语对照。点击翻译会直接发送请求，在线服务可能消耗额度。[优化截图速度](/v2/features/screenshot/capture-pro/)开启时，远程桌面首次截图可更快开始框选。
+- 新版主面板的[左侧导航入口](/v2/features/action-panel/usage/#sidebar-navigation-order)可拖动排序，顺序随账号同步。嵌入主面板的插件页沿用主面板背景。
+- 修复未修改内容关闭弹出编辑器后选区和滚动位置丢失、长文折行时定位不准的问题。[多字段表单](/v2/xaction/modules/form/)的多行文本框可用 Shift+Enter 换行。[#739](https://github.com/QuickerOrg/Quicker2-issues/issues/739)
+- [搜索窗口](/v2/features/search/#查找与运行)可用上下方向键预览网络搜索建议，按 Esc 恢复之前的输入。[#740](https://github.com/QuickerOrg/Quicker2-issues/issues/740)
+- 修复重新开启 Windows 蓝牙后部分设备的[连接状态触发](/v2/features/triggers/automatic-triggers/#bluetooth-disconnect-2348)可能无法恢复的问题。[#686](https://github.com/QuickerOrg/Quicker2-issues/issues/686)
+- AI 助手对话的汉字间距略有加宽。组合动作的[问问AI](/v2/xaction/modules/askai/)步骤补充了使用说明入口。
+- 回退前请备份剪贴板历史、收藏和本机设置。多设备排序以及 QQ 原格式的影响见[2.3.68 升级与回退](/v2/migration/upgrade-and-rollback/#changes-2368)。
 
 ### 2.3.67 · 面板页、快速粘贴与在线图片翻译 {/* #2367 */}
 

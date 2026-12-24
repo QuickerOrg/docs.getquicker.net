@@ -61,9 +61,17 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.68**，版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.69**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.69 · 按序号粘贴、连续填表与快速测试 {/* #2369 */}
+
+- [剪贴板动作](/v2/features/clipboard-history/tools/#内置动作与快捷键)可按复制顺序粘贴第 N 条，鼠标手势可显示待粘贴的内容摘要。[连续粘贴](/v2/features/clipboard-history/batch/#queue)可从最近记录启动，并在每项粘贴后发送指定按键。
+- [Win+V 快速粘贴](/v2/features/clipboard-history/find/#quick)可在输入光标附近打开。剪贴板历史可合并 QQ 分阶段提供的同一条正文。修复从表达式编辑器复制后缺少来源的问题。[#735](https://github.com/QuickerOrg/Quicker2-issues/issues/735)
+- [贴图翻译](/v2/features/screenshot/image-translate/#贴图)支持按住 `Ctrl+Tab` 对照原图。从轮盘菜单、鼠标手势或动作菜单触发截图时，先等待触发界面隐藏。
+- [多步骤输入](/v2/features/basic-actions/#测试多步骤输入)可跳过测试倒计时，测试后自动恢复仍最小化的编辑器。[普通多行编辑器](/v2/features/text-editor/#常用快捷键速查)恢复 `Shift+Enter` 换行。[#739](https://github.com/QuickerOrg/Quicker2-issues/issues/739)
+- 降级或在多台电脑使用剪贴板动作前，见[2.3.69 升级与回退](/v2/migration/upgrade-and-rollback/#changes-2369)。
 
 ### 2.3.68 · 剪贴板预览、贴图翻译与侧栏排序 {/* #2368 */}
 

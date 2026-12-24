@@ -13,6 +13,7 @@ comments: true
 | --- | --- |
 | 查找 / 替换 | `Ctrl+F` / `Ctrl+H` |
 | 确认已选中的补全候选项 | `Enter` 或 `Shift+Enter` |
+| 多行正文换行 | 未选中补全候选项时按 `Enter` 或 `Shift+Enter` |
 | 跳到指定行 | `Ctrl+G`，输入行号后按 `Enter` |
 | 加选下一处相同文字 / 选中所有匹配项 | `Ctrl+D` / `Ctrl+Shift+L` |
 | 在另一处添加光标 / 矩形选区 | 按住 `Alt` 单击 / 拖动 |
@@ -89,4 +90,5 @@ comments: true
 
 ## 历史版本相关变化
 
+- [2.3.69](/release-notes/#2369)：普通多行编辑器恢复 `Shift+Enter` 换行。
 - [2.3.65](/release-notes/#2365)：恢复 `Shift+Enter` 确认补全，表达式编辑器支持高亮匹配的括号。

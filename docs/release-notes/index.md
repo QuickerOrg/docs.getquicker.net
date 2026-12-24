@@ -61,9 +61,17 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.69**，版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.70**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.70 · 便捷粘贴与彩色预览 {/* #2370 */}
+
+- [便捷粘贴](/v2/features/clipboard-history/find/#hold-paste)可通过快捷键选中最近记录，松开修饰键粘贴。Win+V 快速粘贴可在多选文本后[选择合并方式](/v2/features/clipboard-history/find/#quick)。
+- [剪贴板悬停预览](/v2/features/clipboard-history/find/#filter)在切换格式时保持尺寸，可显示带色 HTML 和 Markdown 内容。图片缩放只作用于本次预览。来源程序退出后仍可通过[本机路径](/v2/features/clipboard-history/privacy/)显示应用图标。
+- [剪贴板动作](/v2/features/clipboard-history/tools/#内置动作与快捷键)在添加到鼠标手势时会先打开参数编辑。[代码编辑器](/v2/features/text-editor/)新增使用文档入口。
+- 动作菜单移除「粘贴为链接动作」。可在目标场景用[同时添加到这里](/v2/features/action-panel/usage/#复制后同时添加与删除关联)共享同一个动作。修复规则列表用 Shift 多选时触发输入法切换的问题。[#744](https://github.com/QuickerOrg/Quicker2-issues/issues/744)
+- 回退前请参阅[便捷粘贴设置的保留方法](/v2/migration/upgrade-and-rollback/#changes-2370)。
 
 ### 2.3.69 · 按序号粘贴、连续填表与快速测试 {/* #2369 */}
 

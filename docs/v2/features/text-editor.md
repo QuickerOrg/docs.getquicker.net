@@ -9,6 +9,8 @@ comments: true
 
 在自定义窗口中使用文本编辑器，可参考[在窗口中编辑多行文本](../xaction/modules/ui/customwindow.md#text-editor)中的 `qk:TextEditor` 示例。
 
+可点击「代码编辑器」工具栏的 **使用文档** 按钮回到本页。
+
 ## 常用快捷键速查
 
 | 想做什么 | 快捷键 |
@@ -92,5 +94,6 @@ comments: true
 
 ## 历史版本相关变化
 
+- [2.3.70](/release-notes/#2370) 代码编辑器新增使用文档入口。
 - [2.3.69](/release-notes/#2369)：普通多行编辑器恢复 `Shift+Enter` 换行。
 - [2.3.65](/release-notes/#2365)：恢复 `Shift+Enter` 确认补全，表达式编辑器支持高亮匹配的括号。

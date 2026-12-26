@@ -137,7 +137,7 @@ comments: true
 | 停用一条本地规则 | 只排除该条规则，不会自动屏蔽上级其它鼠标规则 |
 | 需要在某个场景完全关闭高级鼠标触发 | 使用场景级禁用开关 |
 
-这和 [动作快捷键](/v2/features/triggers/action-hotkeys)「停用本地同键则整键不回退」不同；[左键辅助](/v2/features/triggers/left-button-plus)会跳过停用项，但按完整序列确定覆盖关系。
+[左键辅助](/v2/features/triggers/left-button-plus)也会跳过停用项，按完整序列确定覆盖关系。
 
 ## 触发目标与延迟执行
 

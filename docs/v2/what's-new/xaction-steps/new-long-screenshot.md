@@ -21,4 +21,4 @@ displayed_sidebar: docsSidebar
 
 采集工具栏增加 **保存** 按钮，可直接保存当前长图；按住 `Ctrl` 点击可使用系统“另存为”。保存成功后结束本次长截图；取消或保存失败保留拼接内容，并恢复原暂停状态。
 
-完整操作见[长截图编辑与保存](/v2/features/screenshot/capture-pro#long-capture-save-2326)。
+完整操作见[长截图编辑与保存](/v2/features/screenshot/long-capture#long-capture-save-2326)。

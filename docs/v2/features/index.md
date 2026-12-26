@@ -25,7 +25,7 @@ hide_table_of_contents: true
   {href: '/v2/features/floating-actions', label: '悬浮动作与分组', description: '把动作留在桌面上，整理悬浮布局或跟随程序窗口。'},
   {href: '/v2/features/actions', label: '动作的运行与管理', description: '了解动作、面板入口和引用关系，避免误删动作本体。'},
   {href: '/v2/features/template-actions', label: '动作模板与模板动作', description: '将公共子程序设为模板，用不同参数复用同一流程。'},
-  {href: '/v2/features/quick-operations', label: '快速操作与操作类型', description: '为轮盘、文本指令、超级键和触发规则选择操作。'},
+  {href: '/v2/features/quick-operations', label: '快速操作与操作类型', description: '为轮盘、文本指令、扩展热键和触发规则选择操作。'},
   {href: '/v2/features/basic-actions', label: '基础操作：输入、打开与运行', description: '选择输入、运行程序、打开文件、网址和链接动作等操作。'},
   {href: '/v2/features/context-menu', label: '内容上下文菜单', description: '配置文本、图片和文件上下文菜单、搜索网址与文件移动目标。'},
 ]} />
@@ -45,6 +45,7 @@ hide_table_of_contents: true
   {href: '/v2/features/clipboard-history', label: '剪贴板历史', description: '用 Win+V 找回提示词、图片和步骤，按程序固定，连续填表或打开收藏夹悬浮窗。'},
   {href: '/v2/features/search', label: '搜索功能与设置定位', description: '使用搜索插件查找动作与设置，配置触发词与直达词。'},
   {href: '/v2/features/text-editor', label: '文本编辑器快捷键与使用技巧', description: '查找替换、调整整行顺序，用多光标或矩形选区批量修改文字。'},
+  {href: '/v2/features/file-managers', label: '第三方文件管理器', description: '使用其他文件管理器打开文件夹、定位文件，或在动作里读取选区。'},
   {href: '/v2/features/displays-and-desktops', label: '显示器与虚拟桌面', description: '查询显示器、调整亮度，管理 Windows 虚拟桌面。'},
 ]} />
 

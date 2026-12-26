@@ -70,7 +70,7 @@ comments: true
 - 内置 AI 助手和 MCP 可[整理指定场景的新版面板](/v2/features/action-panel/usage/#ai-panel-arrangement)，支持批量调整分组、按使用情况排序、预览确认和本机撤销。公开反馈见 [#748](https://github.com/QuickerOrg/Quicker2-issues/issues/748)。
 - [AI 工作台](/v2/features/ai-and-agent#ask-quicker-docs)可查阅 Quicker 官方使用文档。[动作右键菜单](/v2/features/actions/#pin-action-menu-commands)可把常用命令固定到首层，新版面板的分组菜单可分别选择保留动作或连同动作本体一起删除。
 - [快速粘贴](/v2/features/clipboard-history/find/#quick-favorites)可同时显示常用收藏夹，悬停记录时可用复制、固定和删除按钮。「快速粘贴窗口」动作可指定初始显示。[便捷粘贴](/v2/features/clipboard-history/find/#hold-paste)可按住修饰键连续点击粘贴。
-- [长截图](/v2/features/screenshot/capture-pro/#编辑拼接结果)改善了带固定头尾的内部滚动列表拼接，并在从「打开 Quicker 截图」进入时，按截图设置处理完成结果。
+- [长截图](/v2/features/screenshot/long-capture/#编辑拼接结果)改善了带固定头尾的内部滚动列表拼接，并在从「打开 Quicker 截图」进入时，按截图设置处理完成结果。
 - 使用旧动作页工具、混用旧设备或回退前，请查看[兼容与备份说明](/v2/migration/upgrade-and-rollback/#changes-2371)。
 
 ### 2.3.70 · 便捷粘贴与彩色预览 {/* #2370 */}
@@ -433,7 +433,7 @@ comments: true
 
 ### 2.3.26 · 长截图保存、通用标签与 AI 会话恢复
 
-- [长截图直接保存](../v2/features/screenshot/capture-pro.md#long-capture-save-2326)：采集工具栏增加保存按钮，`Ctrl` 点击使用系统“另存为”；取消或保存失败后保留拼接内容。
+- [长截图直接保存](../v2/features/screenshot/long-capture.md#long-capture-save-2326)：采集工具栏增加保存按钮，`Ctrl` 点击使用系统“另存为”；取消或保存失败后保留拼接内容。
 - [通用场景标签显示](../v2/features/action-panel/usage.md#common-scene-tab-2326)：可关闭通用标签常驻显示，默认开启，随账号同步；说明兜底显示与旧版使用边界。
 - [AI 会话恢复与图片原图](/v2/features/ai/prompt-library-and-sessions#session-recovery-2326)：暂存动作转正后原聊天可继续，失效模型引用尝试恢复，图片附件使用系统查看器打开原图；访问权限与冲突检查仍保留。
 - [暂存动作悬浮](../v2/features/action-panel/action-drafts.md#float-saved-draft-2326)：修复编辑器保存后仍无法悬浮，说明首次保存及使用已保存内容的边界。（[#634](https://github.com/QuickerOrg/Quicker2-issues/issues/634)）
@@ -640,7 +640,7 @@ comments: true
 - 新增 [脚本动作](/v2/script-action)：用 C# 语法编写动作，通过内置 API 处理文本、文件、网络、窗口和键鼠，并可调用其他动作与公共子程序。编辑器支持 AI 辅助、代码检查、断点与单步调试、运行轨迹和变量变化查看；可最小化后延迟运行。安全与授权见 [脚本动作安全与授权](/v2/script-action/security)；回退注意见[升级与回退](/v2/migration/upgrade-and-rollback#230-脚本动作)。
 - [设置与场景窗口中的 AI 助手](/v2/features/ai-and-agent#设置与场景窗口中的-ai-助手)：可用自然语言协助调整设置和触发规则。
 - [内嵌子程序](/v2/xaction/concepts/subprogram#检查内嵌子程序的来源更新)支持从来源检查和应用更新，并可撤销、重做更新。
-- [长截图自动滚动](/v2/features/screenshot/capture-pro#长截图自动滚动)与速度调整；选区外增加采集状态提示。
+- [长截图自动滚动](/v2/features/screenshot/long-capture#长截图自动滚动)与速度调整；选区外增加采集状态提示。
 - [二维码与条形码](/v2/features/screenshot/capture-pro#二维码与条形码)识别扩展为多种常见码制；自动预览优先快速显示，手动识别执行完整扫描。
 - 选择操作类型时支持搜索和分类筛选（完整说明见[官网版本记录](https://getquicker.net/V2/Versions)）。
 
@@ -681,7 +681,7 @@ comments: true
 - [管理和排序列表](/v2/xaction/modules/managelist#用子程序自定义添加和编辑)支持通过子程序自定义添加、编辑列表项，可用多字段表单处理复杂内容。使用该能力的动作需要 **2.2.22 或更高版本**，详见[升级注意](/v2/migration/upgrade-and-rollback#2222-列表项自定义子程序与提示消息默认设置)。
 - [提示消息](/v2/xaction/modules/notify#默认位置与停留时间)可在「设置 → 模块功能选项」配置默认显示位置和停留时间，并随账号同步；步骤里单独指定的位置或时长仍优先。
 - [表单多选列表](/v2/xaction/modules/form#多选列表已选标签图标)的已选标签会显示选项图标。
-- [长截图](/v2/features/screenshot/capture-pro#长截图编辑)支持「重来」；截图、贴图和录屏标注中 `Ctrl+Shift+Z` 改为重做，「清空全部标注」改用 `Shift+Delete`，详见[快捷键说明](/v2/features/screenshot/capture-pro#快捷键一览)。
+- [长截图](/v2/features/screenshot/long-capture#长截图编辑)支持「重来」；截图、贴图和录屏标注中 `Ctrl+Shift+Z` 改为重做，「清空全部标注」改用 `Shift+Delete`，详见[快捷键说明](/v2/features/screenshot/capture-pro#快捷键一览)。
 - 主面板「最新动作」会包含在编辑器中打开查看过的动作；更多对话框可用 `Esc` 取消。完整改动见[官网版本记录](https://getquicker.net/V2/Versions)。
 - 补充[列表自定义编辑的变量类型和表单示例](/v2/xaction/modules/managelist#用子程序自定义添加和编辑)、[键鼠脚本提示选项](/v2/xaction/modules/automationscript#提示选项)，以及[Agent 对话文件导入导出和步骤加入对话](/v2/features/ai-and-agent)。
 

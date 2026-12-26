@@ -20,6 +20,11 @@ Quicker 提供一套完整的屏幕截取与后续处理能力，可在动作中
       featured: true,
     },
     {
+      href: '/v2/features/screenshot/long-capture',
+      label: '长截图',
+      description: '滚动采集超出一屏的内容，编辑拼接结果并复制、保存或贴图。',
+    },
+    {
       href: '/v2/features/screenshot/ocr',
       label: '文字识别（OCR）与表格识别',
       description: '原图选字、OCR 结果窗、在线表格识别、翻译校对与本地 OCR 保活设置。',
@@ -61,8 +66,8 @@ Quicker 提供一套完整的屏幕截取与后续处理能力，可在动作中
     },
     {
       href: '/v2/xaction/modules/long-screenshot',
-      label: '长截图',
-      description: '在选区内滚动或移动，自动拼接成长图。',
+      label: '长截图步骤',
+      description: '在组合动作中框选滚动区域，拼接并取得长图。',
     },
     {
       href: '/v2/xaction/modules/screen-recording-ui',

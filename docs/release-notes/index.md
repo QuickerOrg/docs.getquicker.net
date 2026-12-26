@@ -61,9 +61,17 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.70**，版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.71**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.71 · AI 整理面板与双列快速粘贴 {/* #2371 */}
+
+- 内置 AI 助手和 MCP 可[整理指定场景的新版面板](/v2/features/action-panel/usage/#ai-panel-arrangement)，支持批量调整分组、按使用情况排序、预览确认和本机撤销。公开反馈见 [#748](https://github.com/QuickerOrg/Quicker2-issues/issues/748)。
+- [AI 工作台](/v2/features/ai-and-agent#ask-quicker-docs)可查阅 Quicker 官方使用文档。[动作右键菜单](/v2/features/actions/#pin-action-menu-commands)可把常用命令固定到首层，新版面板的分组菜单可分别选择保留动作或连同动作本体一起删除。
+- [快速粘贴](/v2/features/clipboard-history/find/#quick-favorites)可同时显示常用收藏夹，悬停记录时可用复制、固定和删除按钮。「快速粘贴窗口」动作可指定初始显示。[便捷粘贴](/v2/features/clipboard-history/find/#hold-paste)可按住修饰键连续点击粘贴。
+- [长截图](/v2/features/screenshot/capture-pro/#编辑拼接结果)改善了带固定头尾的内部滚动列表拼接，并在从「打开 Quicker 截图」进入时，按截图设置处理完成结果。
+- 使用旧动作页工具、混用旧设备或回退前，请查看[兼容与备份说明](/v2/migration/upgrade-and-rollback/#changes-2371)。
 
 ### 2.3.70 · 便捷粘贴与彩色预览 {/* #2370 */}
 

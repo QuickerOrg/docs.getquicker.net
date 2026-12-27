@@ -61,9 +61,19 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.71**，版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.72**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.72 · 剪贴板拖放、自定义按钮与文字卡片 {/* #2372 */}
+
+- 剪贴板历史和 Win+V 快速粘贴可[拖出文字、图片和文件记录](/v2/features/clipboard-history/tools/#drag-history)，也可[批量拖入收藏夹](/v2/features/clipboard-history/favorites/#drag-to-favorites)。可自定义[条目按钮](/v2/features/clipboard-history/find/#row-buttons)并添加 Quicker 动作。独立历史窗口会记住位置和大小。
+- 修复快速粘贴切换条目时右键菜单可能无法打开的问题，减少剪贴板文字暂时读不到时的漏记。列表第十条显示为 10，仍可按数字键 0 粘贴。[#735](https://github.com/QuickerOrg/Quicker2-issues/issues/735)
+- 剪贴板文字新增[文字卡片](/v2/features/clipboard-history/tools/#text-card)样式。截图选区边框更细，修复首次开启贴图[局部显示](/v2/features/screenshot/pin-window/#显示与局部显示)时可能仍显示整张图的问题。
+- 问问 AI 改善正文显示清晰度，减少滚动重绘，并修复选中文字时的批注定位。
+- 修复 Windows 应用及文件搜索的 Internet 快捷方式图标，创建打开此类快捷方式的动作时也会保留专属图标。[#751](https://github.com/QuickerOrg/Quicker2-issues/issues/751)
+- [功能快捷键](/v2/features/settings/#功能快捷键)可关闭停止动作时的提示。[新版主面板](/v2/features/action-panel/usage/)记住文字分组栏宽度。桌面组合动作的常用步骤、采集历史中的截图与识别图标已更新。
+- 回退到 2.3.71 或混用旧版设备前，请查看[设置保留与贴图备份](/v2/migration/upgrade-and-rollback/#changes-2372)。
 
 ### 2.3.71 · AI 整理面板与双列快速粘贴 {/* #2371 */}
 

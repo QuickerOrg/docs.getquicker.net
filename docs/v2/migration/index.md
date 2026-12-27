@@ -40,8 +40,13 @@ comments: false
       description: '对照查看新旧面板、设置入口搬家与触发习惯差异',
     },
     {
+      href: '/v2/migration/old-and-new-panels',
+      label: '5. 旧面板里有的动作，新面板里怎么找不到？',
+      description: '分清「面板动作」和「动作页」，挑几个动作拖过来，或一次补齐当前场景',
+    },
+    {
       href: '/v2/migration/action-authors',
-      label: '5. 动作作者迁移指南',
+      label: '6. 动作作者迁移指南',
       description: '为已分享动作选择 V1/V2 支持范围与保留旧版修订',
     },
     {

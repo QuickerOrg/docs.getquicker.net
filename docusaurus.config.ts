@@ -335,6 +335,7 @@ const config: Config = {
                 collapsed: true,
                 itemIds: [
                   'v2/features/account-and-sync',
+                  'v2/features/batch-config-sharing',
                   'v2/features/license',
                   'v2/features/settings',
                   'v2/features/tools',

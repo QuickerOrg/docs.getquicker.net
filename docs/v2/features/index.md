@@ -62,6 +62,7 @@ hide_table_of_contents: true
 
 <RelatedDocs layout="cards" items={[
   {href: '/v2/features/account-and-sync', label: '账号、登录与数据同步', description: '了解账号隔离、首次登录、同步范围和离线使用。'},
+  {href: '/v2/features/batch-config-sharing', label: '批量分享 Quicker 配置', description: '分享整套已同步配置，了解领取、替换、恢复和撤销。'},
   {href: '/v2/features/license', label: '专业版权益与版本限制', description: '了解专业版账号权益、版本限制说明与主要受限功能。'},
   {href: '/v2/features/settings', label: '设置页面与功能入口', description: '按当前设置页查找启动、快捷键、输入、动作设计、自动触发与维护选项。'},
   {href: '/v2/features/tools', label: '维护与诊断', description: '查看动作运行、触发记录和日志，采集诊断报告，执行维护操作。'},

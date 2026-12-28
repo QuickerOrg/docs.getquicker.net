@@ -1,7 +1,7 @@
 ---
 title: 批量分享 Quicker 配置
 description: 创建 Quicker 2.x 配置分享链接，领取和同步整套配置，了解覆盖、恢复与撤销的影响。
-sidebar_position: 41
+sidebar_position: 90
 quickerDocKey: v2/features/batch-config-sharing
 comments: true
 ---

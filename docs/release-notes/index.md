@@ -61,9 +61,17 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.72**，版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.73**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.73 · 多页轮盘、旧面板布局与图片处理 {/* #2373 */}
+
+- [轮盘菜单](/v2/features/triggers/circle-menu/#circle-menu-pages) 可为全局和各场景配置多页。打开后用滚轮翻页或查看上级来源。沿同一方向划过不同圈层时，可视子动作的切换和松键选取更稳定。
+- 在新面板中可[应用旧面板布局并恢复](/v2/features/action-panel/classic-layout/#一键应用旧面板布局)。应用后可通过顶部圆点或滚轮翻页。
+- 组合动作可用[交互截图](/v2/xaction/modules/screen-capture-pro/#capture-context-image)直接处理图片上下文中的整张图，也可在[发送文本到窗口](/v2/xaction/modules/outputtext/)时选择保留到 Quicker 剪贴板历史。
+- [便捷粘贴](/v2/features/clipboard-history/find/#hold-paste)窗口增加边框和阴影。录屏预览跨不同缩放比例的屏幕拖动时，修复了闪烁和跳动。
+- 使用多页轮盘前，请先升级会编辑轮盘的同步设备。旧客户端回写的影响及备份方法见[升级与回退](/v2/migration/upgrade-and-rollback/#changes-2373)。
 
 ### 2.3.72 · 剪贴板拖放、自定义按钮与文字卡片 {/* #2372 */}
 

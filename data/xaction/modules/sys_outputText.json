@@ -79,9 +79,22 @@
     },
     {
       "key": "hideInHistory",
-      "name": "从剪贴板历史中隐藏",
+      "name": "从Win剪贴板历史中隐藏",
       "type": "Boolean",
-      "description": "Win+v 是否允许看到本条历史",
+      "description": "为本次写入添加 Windows 剪贴板历史的隐私标记。开启后，Windows 和 Quicker 的剪贴板历史均不记录本次内容。",
+      "validForList": [
+        "paste"
+      ],
+      "condition": "仅：paste",
+      "defaultValue": "false",
+      "defaultValueRaw": false,
+      "variableMode": "Input"
+    },
+    {
+      "key": "keepInQuickerHistory",
+      "name": "保留到 Quicker 剪贴板历史",
+      "type": "Boolean",
+      "description": "允许 Quicker 记录本次粘贴写入，仍受记录设置、隐私标记和应用排除规则限制。",
       "validForList": [
         "paste"
       ],

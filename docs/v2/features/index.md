@@ -35,7 +35,7 @@ hide_table_of_contents: true
 <RelatedDocs layout="cards" items={[
   {href: '/v2/features/action-sharing', label: '分享动作与公共子程序', description: '发布、安装和更新动作，了解 V1 / V2 格式与版本历史。'},
   {href: '/v2/features/action-history', label: '动作历史版本、备份与恢复', description: '使用本地、手动网络和自动网络备份找回正式动作的旧版本。'},
-  {href: '/v2/features/action-recyclebin', label: '动作回收站', description: '从本地或云端回收站恢复已删除动作，了解清空范围与限制。'},
+  {href: '/v2/features/action-recyclebin', label: '回收站', description: '找回动作，恢复本机的场景配置、公共子程序和全局文本指令。'},
 ]} />
 
 ## 日常工具

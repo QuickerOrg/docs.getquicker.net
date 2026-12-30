@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "baselineCreated": false,
-  "fromGeneratedAt": "2026-12-16 05:03:22",
-  "toGeneratedAt": "2026-12-28 15:58:42",
+  "fromGeneratedAt": "2026-12-28 15:58:42",
+  "toGeneratedAt": "2026-12-29 15:59:15",
   "summary": {
     "addedModules": 0,
     "removedModules": 0,
@@ -12,72 +12,44 @@
   "removedModules": [],
   "changedModules": [
     {
-      "key": "sys:askAi",
-      "name": "问问AI",
-      "changedFields": [
-        "helpLink"
-      ],
-      "inputs": {
-        "added": [],
-        "removed": [],
-        "changed": []
-      },
-      "outputs": {
-        "added": [],
-        "removed": [],
-        "changed": []
-      },
-      "selectionsChanged": false
-    },
-    {
-      "key": "sys:outputText",
-      "name": "发送文本到窗口",
+      "key": "sys:flauiautomation",
+      "name": "窗口界面控制(FlaUI)",
       "changedFields": [],
       "inputs": {
-        "added": [
-          {
-            "key": "keepInQuickerHistory",
-            "name": "保留到 Quicker 剪贴板历史",
-            "type": "Boolean",
-            "description": "允许 Quicker 记录本次粘贴写入，仍受记录设置、隐私标记和应用排除规则限制。",
-            "validForList": [
-              "paste"
-            ],
-            "condition": "仅：paste",
-            "defaultValue": "false",
-            "defaultValueRaw": false,
-            "variableMode": "Input"
-          }
-        ],
+        "added": [],
         "removed": [],
         "changed": [
           {
-            "key": "hideInHistory",
+            "key": "control",
             "before": {
-              "key": "hideInHistory",
-              "name": "从剪贴板历史中隐藏",
-              "type": "Boolean",
-              "description": "Win+v 是否允许看到本条历史",
+              "key": "control",
+              "name": "控件XPath或Name",
+              "type": "Text",
+              "description": "控件的XPath或Name、AutomationId。XPath以/开始。(可写多个，每行一个，前一个查找失败时会自动尝试下一个)",
               "validForList": [
-                "paste"
+                "TriggerControl",
+                "GetControlInfo",
+                "GetControlTree",
+                "ObserveInteractiveControls"
               ],
-              "condition": "仅：paste",
-              "defaultValue": "false",
-              "defaultValueRaw": false,
-              "variableMode": "Input"
+              "condition": "仅：TriggerControl, GetControlInfo, GetControlTree, ObserveInteractiveControls",
+              "defaultValue": "",
+              "variableMode": "UseVarOrInput"
             },
             "after": {
-              "key": "hideInHistory",
-              "name": "从Win剪贴板历史中隐藏",
-              "type": "Boolean",
-              "description": "为本次写入添加 Windows 剪贴板历史的隐私标记。开启后，Windows 和 Quicker 的剪贴板历史均不记录本次内容。",
+              "key": "control",
+              "name": "控件定位",
+              "type": "Text",
+              "description": "支持 XPath、名称或 AutomationId，每行一个候选。按住 Shift 点击拾取按钮可生成 Win32 定位表达式。",
               "validForList": [
-                "paste"
+                "TriggerControl",
+                "GetControlInfo",
+                "GetControlTree",
+                "ObserveInteractiveControls"
               ],
-              "condition": "仅：paste",
-              "defaultValue": "false",
-              "defaultValueRaw": false,
-              "variableMode": "Input"
+              "condition": "仅：TriggerControl, GetControlInfo, GetControlTree, ObserveInteractiveControls",
+              "defaultValue": "",
+              "variableMode": "UseVarOrInput"
             }
           }
         ]
@@ -85,9 +57,315 @@
       "outputs": {
         "added": [],
         "removed": [],
-        "changed": []
+        "changed": [
+          {
+            "key": "controlXPath",
+            "before": {
+              "key": "controlXPath",
+              "name": "控件XPath",
+              "type": "Text",
+              "validForList": [
+                "GetControlInfo",
+                "GetCursorPointControlInfo",
+                "GetFocusedControlInfo",
+                "GetControlInfoByPosition"
+              ],
+              "condition": "仅：GetControlInfo, GetCursorPointControlInfo, GetFocusedControlInfo, GetControlInfoByPosition"
+            },
+            "after": {
+              "key": "controlXPath",
+              "name": "控件定位表达式",
+              "type": "Text",
+              "description": "返回 UIA XPath 或 Win32 定位表达式。",
+              "validForList": [
+                "GetControlInfo",
+                "GetCursorPointControlInfo",
+                "GetFocusedControlInfo",
+                "GetControlInfoByPosition"
+              ],
+              "condition": "仅：GetControlInfo, GetCursorPointControlInfo, GetFocusedControlInfo, GetControlInfoByPosition"
+            }
+          },
+          {
+            "key": "element",
+            "before": {
+              "key": "element",
+              "name": "原始对象",
+              "type": "Object",
+              "description": "返回控件的AutomationElement对象",
+              "validForList": [
+                "GetControlInfo",
+                "GetCursorPointControlInfo",
+                "GetFocusedControlInfo",
+                "GetControlInfoByPosition"
+              ],
+              "condition": "仅：GetControlInfo, GetCursorPointControlInfo, GetFocusedControlInfo, GetControlInfoByPosition"
+            },
+            "after": {
+              "key": "element",
+              "name": "原始对象",
+              "type": "Object",
+              "description": "返回 UIA 控件的 AutomationElement 对象。Win32 控件没有此输出。",
+              "validForList": [
+                "GetControlInfo",
+                "GetCursorPointControlInfo",
+                "GetFocusedControlInfo",
+                "GetControlInfoByPosition"
+              ],
+              "condition": "仅：GetControlInfo, GetCursorPointControlInfo, GetFocusedControlInfo, GetControlInfoByPosition"
+            }
+          }
+        ]
       },
       "selectionsChanged": false
+    },
+    {
+      "key": "sys:textSelectTools",
+      "name": "辅助选择工具",
+      "changedFields": [],
+      "inputs": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "outputs": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "selectionsChanged": true,
+      "selections": {
+        "before": {
+          "operation": {
+            "name": "选择器",
+            "items": [
+              {
+                "value": "SelectSingleFile",
+                "name": "选取文件"
+              },
+              {
+                "value": "SelectMultiFile",
+                "name": "选取(多个)文件"
+              },
+              {
+                "value": "SelectSingleFolder",
+                "name": "选取文件夹"
+              },
+              {
+                "value": "SelectSavePath",
+                "name": "选择保存路径"
+              },
+              {
+                "value": "SelectProcessPath",
+                "name": "选择窗口的进程路径"
+              },
+              {
+                "value": "SelectProcessName",
+                "name": "选择进程名"
+              },
+              {
+                "value": "SelectProfileExe",
+                "name": "选择场景标识"
+              },
+              {
+                "value": "SelectWindowHandle",
+                "name": "选择窗口句柄"
+              },
+              {
+                "value": "SelectKeyName",
+                "name": "从键盘输入键名"
+              },
+              {
+                "value": "SelectSendKeysData",
+                "name": "从键盘输入模拟按键B的内容"
+              },
+              {
+                "value": "SelectKeyCode",
+                "name": "从键盘输入键码数字"
+              },
+              {
+                "value": "SelectLocationArea",
+                "name": "选取区域"
+              },
+              {
+                "value": "SelectLocationPoint",
+                "name": "选取坐标位置"
+              },
+              {
+                "value": "SelectRelativePoint",
+                "name": "选取窗口坐标位置"
+              },
+              {
+                "value": "CaptureToFile",
+                "name": "截图并获取路径"
+              },
+              {
+                "value": "SelectIcon",
+                "name": "选取矢量图标"
+              },
+              {
+                "value": "SelectActionId",
+                "name": "选取动作ID"
+              },
+              {
+                "value": "SelectActionName",
+                "name": "选取动作名称"
+              },
+              {
+                "value": "SelectControlXPath",
+                "name": "选择窗口控件，获取其XPath"
+              },
+              {
+                "value": "OperationItemEditor",
+                "name": "操作项编辑器"
+              },
+              {
+                "value": "SelectBluetoothDevice",
+                "name": "已配对的蓝牙设备"
+              },
+              {
+                "value": "SelectBluetoothLEDevice",
+                "name": "低功耗蓝牙设备"
+              },
+              {
+                "value": "SelectNetworkProfile",
+                "name": "网络连接"
+              },
+              {
+                "value": "SelectWebElementSelector",
+                "name": "网页元素的CSS选择器"
+              },
+              {
+                "value": "SelectFontFamily",
+                "name": "选择字体名称"
+              },
+              {
+                "value": "SelectMonitor",
+                "name": "选择显示器设备标识"
+              },
+              {
+                "value": "SelectVirtualDesktop",
+                "name": "选择虚拟桌面标识"
+              }
+            ]
+          }
+        },
+        "after": {
+          "operation": {
+            "name": "选择器",
+            "items": [
+              {
+                "value": "SelectSingleFile",
+                "name": "选取文件"
+              },
+              {
+                "value": "SelectMultiFile",
+                "name": "选取(多个)文件"
+              },
+              {
+                "value": "SelectSingleFolder",
+                "name": "选取文件夹"
+              },
+              {
+                "value": "SelectSavePath",
+                "name": "选择保存路径"
+              },
+              {
+                "value": "SelectProcessPath",
+                "name": "选择窗口的进程路径"
+              },
+              {
+                "value": "SelectProcessName",
+                "name": "选择进程名"
+              },
+              {
+                "value": "SelectProfileExe",
+                "name": "选择场景标识"
+              },
+              {
+                "value": "SelectWindowHandle",
+                "name": "选择窗口句柄"
+              },
+              {
+                "value": "SelectKeyName",
+                "name": "从键盘输入键名"
+              },
+              {
+                "value": "SelectSendKeysData",
+                "name": "从键盘输入模拟按键B的内容"
+              },
+              {
+                "value": "SelectKeyCode",
+                "name": "从键盘输入键码数字"
+              },
+              {
+                "value": "SelectLocationArea",
+                "name": "选取区域"
+              },
+              {
+                "value": "SelectLocationPoint",
+                "name": "选取坐标位置"
+              },
+              {
+                "value": "SelectRelativePoint",
+                "name": "选取窗口坐标位置"
+              },
+              {
+                "value": "CaptureToFile",
+                "name": "截图并获取路径"
+              },
+              {
+                "value": "SelectIcon",
+                "name": "选取矢量图标"
+              },
+              {
+                "value": "SelectActionId",
+                "name": "选取动作ID"
+              },
+              {
+                "value": "SelectActionName",
+                "name": "选取动作名称"
+              },
+              {
+                "value": "SelectControlXPath",
+                "name": "拾取窗口控件 XPath。按住 Shift 点击可拾取 Win32 控件。"
+              },
+              {
+                "value": "OperationItemEditor",
+                "name": "操作项编辑器"
+              },
+              {
+                "value": "SelectBluetoothDevice",
+                "name": "已配对的蓝牙设备"
+              },
+              {
+                "value": "SelectBluetoothLEDevice",
+                "name": "低功耗蓝牙设备"
+              },
+              {
+                "value": "SelectNetworkProfile",
+                "name": "网络连接"
+              },
+              {
+                "value": "SelectWebElementSelector",
+                "name": "网页元素的CSS选择器"
+              },
+              {
+                "value": "SelectFontFamily",
+                "name": "选择字体名称"
+              },
+              {
+                "value": "SelectMonitor",
+                "name": "选择显示器设备标识"
+              },
+              {
+                "value": "SelectVirtualDesktop",
+                "name": "选择虚拟桌面标识"
+              }
+            ]
+          }
+        }
+      }
     }
   ]
 }

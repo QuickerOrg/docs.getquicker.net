@@ -249,9 +249,9 @@ Quicker 提供两套窗口界面控制：
   />
 </PreviewMarks>
 
-**控件XPath或Name**：相对窗口的 XPath，或控件名 / AutomationId。XPath 以 `/` 开头。可写多行，前一个找不到时自动试下一行。用名称遍历查找时，限制与基础版相同。
+在 **控件定位** 中填写相对窗口的 XPath、控件名或 AutomationId。XPath 以 `/` 开头。可写多行，前一个找不到时自动试下一行。用名称遍历查找时，限制与基础版相同。
 
-点右侧定位按钮，可从窗口拾取控件并得到 XPath。
+点击右侧定位按钮可拾取 XPath。若目标是原生输入框或按钮，也可以按住 `Shift` 点击该按钮，改用 [Win32 控件定位](/v2/xaction/modules/flauiautomation/#win32)。
 
 <BilibiliPlayer bvid="BV1S54y1J79d" title="视频演示" />
 

@@ -61,9 +61,19 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.73**，版本下载与完整修复记录以官网为准。
+本站已补充到 **2.3.74**，版本下载与完整修复记录以官网为准。
 
 ## 近期文档补充
+
+### 2.3.74 · 快速粘贴、回收站与原生控件 {/* #2374 */}
+
+- 启用剪贴板插件后，`Win+V` 默认打开[快速粘贴窗口](/v2/features/clipboard-history/find/#quick)。远程控制时可允许模拟按键触发（[#752](https://github.com/QuickerOrg/Quicker2-issues/issues/752)）。[复制提示](/v2/features/clipboard-history/#notice)可选择屏幕四角，并遵循全屏禁用设置。
+- [回收站](/v2/features/action-recyclebin/#restore-local)可恢复本机仍保留的应用场景配置、公共子程序和全局文本指令。误删场景后，请先查看回收站，再重新配置该应用。
+- [窗口界面控制(FlaUI)](/v2/xaction/modules/flauiautomation/#win32)支持按住 `Shift` 拾取 Win32 原生控件，可填写输入框、切换复选框、选择单选框或调用按钮。
+- [轮盘菜单](/v2/features/triggers/circle-menu/#circle-menu-pages)可用滚轮循环翻页。在[场景、动作与触发管理](/v2/features/scenes/)中，触发规则未启用时可从提示直达对应设置项。
+- [贴图](/v2/features/screenshot/pin-window/)可在完成标注时复制图片并保留贴图，默认关闭（[反馈 #43426](https://getquicker.net/QA/Question/43426)）。
+- 修复[操作 Excel 工作簿](/v2/xaction/modules/excelobjects/)时可能隐藏或退出用户正在使用的 Excel 窗口，以及缓存写入失败时 Windows 应用搜索结果未更新的问题。
+- 回退前请记下本机剪贴板偏好。旧版保存设置的影响及 Win32 动作兼容要求见[升级与回退](/v2/migration/upgrade-and-rollback/#changes-2374)。
 
 ### 2.3.73 · 多页轮盘、旧面板布局与图片处理 {/* #2373 */}
 

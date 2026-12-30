@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28 15:58:42",
+  "generatedAt": "2026-12-29 15:59:15",
   "moduleCount": 176,
   "legacyMappedModuleCount": 0,
   "migratedLegacyModuleCount": 0,
@@ -21083,9 +21083,9 @@
         },
         {
           "key": "control",
-          "name": "控件XPath或Name",
+          "name": "控件定位",
           "type": "Text",
-          "description": "控件的XPath或Name、AutomationId。XPath以/开始。(可写多个，每行一个，前一个查找失败时会自动尝试下一个)",
+          "description": "支持 XPath、名称或 AutomationId，每行一个候选。按住 Shift 点击拾取按钮可生成 Win32 定位表达式。",
           "validForList": [
             "TriggerControl",
             "GetControlInfo",
@@ -21344,8 +21344,9 @@
         },
         {
           "key": "controlXPath",
-          "name": "控件XPath",
+          "name": "控件定位表达式",
           "type": "Text",
+          "description": "返回 UIA XPath 或 Win32 定位表达式。",
           "validForList": [
             "GetControlInfo",
             "GetCursorPointControlInfo",
@@ -21408,7 +21409,7 @@
           "key": "element",
           "name": "原始对象",
           "type": "Object",
-          "description": "返回控件的AutomationElement对象",
+          "description": "返回 UIA 控件的 AutomationElement 对象。Win32 控件没有此输出。",
           "validForList": [
             "GetControlInfo",
             "GetCursorPointControlInfo",
@@ -44931,7 +44932,7 @@
             },
             {
               "value": "SelectControlXPath",
-              "name": "选择窗口控件，获取其XPath"
+              "name": "拾取窗口控件 XPath。按住 Shift 点击可拾取 Win32 控件。"
             },
             {
               "value": "OperationItemEditor",

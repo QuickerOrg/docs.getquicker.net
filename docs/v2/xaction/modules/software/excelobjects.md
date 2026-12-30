@@ -63,7 +63,7 @@ legacyContentUpdatedAt: "2023-02-16T07:33:45.000Z"
 
 ## 打开工作簿
 
-打开指定的 Excel 文件。浏览器未启动时，Quicker 会尝试启动 Excel。
+打开指定的 Excel 文件。如果 Excel 尚未启动，Quicker 会尝试启动它。
 
 <ModuleParamPreview
   moduleKey="sys:excelObjects"
@@ -76,7 +76,7 @@ legacyContentUpdatedAt: "2023-02-16T07:33:45.000Z"
 
 **参数**：可选，每行一个，只写需要的项：
 
-- `Visible=true/false`：窗口是否可见
+- `Visible=true/false` 控制新启动的 Excel 窗口是否可见。复用已显示的 Excel 时，即使指定 `Visible=false`，已有窗口仍保持可见。
 - `Password=`：文件密码
 - `Readonly=true/false`：是否只读打开
 - `Format=`：打开文本文件时的分隔字符，数字：`1` Tab、`2` 逗号、`3` 空格、`4` 分号、`5` 无
@@ -110,7 +110,7 @@ legacyContentUpdatedAt: "2023-02-16T07:33:45.000Z"
 
 ## 关闭工作簿
 
-关闭指定或当前活动工作簿。若该 Excel 进程里已经没有其他工作簿，会一并退出 Excel。
+关闭指定或当前活动工作簿。只有动作创建的隐藏实例在关闭最后一个工作簿后仍处于隐藏状态且未被用户接管时，才会自动退出。若在保存时显式指定 `CloseApplication=true`，请先确认该实例中没有其他正在使用的工作簿。
 
 <ModuleParamPreview
   moduleKey="sys:excelObjects"

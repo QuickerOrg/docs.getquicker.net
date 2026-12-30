@@ -53,7 +53,7 @@ legacyContentUpdatedAt: "2023-03-26T05:50:32.000Z"
 | 选取矢量图标 | `SelectIcon` |
 | 选取动作ID | `SelectActionId` |
 | 选取动作名称 | `SelectActionName` |
-| 选择窗口控件，获取其XPath | `SelectControlXPath` |
+| 拾取窗口控件 XPath（按住 Shift 点击可[拾取 Win32 控件](/v2/xaction/modules/flauiautomation/#win32)） | `SelectControlXPath` |
 | 操作项编辑器 | `OperationItemEditor` |
 | 已配对的蓝牙设备 | `SelectBluetoothDevice` |
 | 低功耗蓝牙设备 | `SelectBluetoothLEDevice` |

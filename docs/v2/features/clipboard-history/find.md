@@ -12,7 +12,9 @@ comments: true
 
 ## Win+V 快速粘贴 {/* #quick */}
 
-[启用插件](./index.md#enable)后，在 **剪贴板设置 → 常规** 勾选 **使用 Win+V 打开快速粘贴窗口**。该选项默认关闭。启用后替代系统的 `Win+V` 入口，不改变 Windows 历史记录设置。与 Quicker 全局快捷键或扩展热键冲突时，需先调整对应规则。
+[启用插件](./index.md#enable)后，`Win+V` 默认打开 Quicker 快速粘贴窗口。已有设置会沿用。要打开 Windows 剪贴板历史，请在 **剪贴板设置 → 常规 → 快速粘贴** 取消勾选 **使用 Win+V 打开快速粘贴窗口**。这个开关不会更改 Windows 的历史记录设置。若快捷键与全局快捷键或扩展热键冲突，请先调整对应规则。
+
+远程控制时，如果在被控电脑上直接按键能打开窗口，远程发送 `Win+V` 却没有反应，请在被控端保持上述开关开启，再勾选 **允许模拟按键触发 Win+V**。此选项默认关闭。开启后，脚本和宏发送的 `Win+V` 也可能打开窗口。回退旧版前，请查看[剪贴板偏好的保存限制](/v2/migration/upgrade-and-rollback/#changes-2374)。
 
 <div style={{maxWidth: 430, padding: 8, border: "1px solid var(--ifm-color-emphasis-300)", borderRadius: 10, background: "white", margin: "1rem auto"}}>
 
@@ -115,6 +117,7 @@ comments: true
 
 ## 历史版本相关变化
 
+- [2.3.74](/release-notes/#2374)：快速粘贴默认使用 Win+V，可选择允许模拟按键触发。
 - [2.3.72](/release-notes/#2372)：快速粘贴和完整历史列表支持自定义条目按钮。
 - [2.3.71](/release-notes/#2371)：快速粘贴可同时显示常用收藏夹，便捷粘贴支持按住修饰键连续点击粘贴。
 - [2.3.70](/release-notes/#2370) 新增便捷粘贴，快速粘贴可选择合并方式，悬停预览支持带色内容并固定切换尺寸。

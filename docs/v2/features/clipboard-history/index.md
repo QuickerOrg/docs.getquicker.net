@@ -62,6 +62,7 @@ comments: true
 
 ## 常见问题
 
+- [查看当前系统剪贴板有哪些格式](../tools.md#clipboard-viewer)
 - [刚复制的内容没有出现](./privacy.md#diagnose)
 - [查找未复制到剪贴板的截图、识别结果或录屏](../screenshot/media-history.md#capture-panel)
 - [回退旧版前的数据兼容说明](/v2/migration/upgrade-and-rollback/#panel-plugins-2366)

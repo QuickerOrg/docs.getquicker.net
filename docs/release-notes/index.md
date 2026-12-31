@@ -61,9 +61,19 @@ comments: true
 
 多设备使用、降级或回退前，请阅读[升级与回退](/v2/migration/upgrade-and-rollback)。各版本的具体风险也在下方对应条目中标出。
 
-本站已补充到 **2.3.75**。安装包是否可下载及客户端何时收到更新，以官网版本记录为准。
+本站已补充到 **2.3.76**。安装包是否可下载及客户端何时收到更新，以官网版本记录为准。
 
 ## 近期文档补充
+
+### 2.3.76 · 安全马赛克、剪贴板预览与轮盘整理 {/* #2376 */}
+
+- [Quicker 截图](/v2/features/screenshot/capture-pro/#马赛克与智能马赛克)的马赛克工具可用不透明色块遮盖敏感内容，智能马赛克默认使用这一效果。细小标注更容易拖动，桌面边界异常时也能启动交互截图。修复贴图跨不同缩放比例的屏幕拖动时可能卡死的问题（[#753](https://github.com/QuickerOrg/Quicker2-issues/issues/753)）。
+- [剪贴板悬停预览](/v2/features/clipboard-history/find/#filter)可直接滚动正文、缩放图片或点击标签切换格式。使用 Ctrl+滚轮，按指针所在区域调整列表或文字预览字号。主面板的[剪贴板查看器](/v2/features/tools/#clipboard-viewer)可实时查看当前系统剪贴板的格式和预览。
+- [轮盘设置](/v2/features/triggers/circle-menu/#circle-menu-pages)可拖动页码调整顺序，[可视子动作](/v2/features/triggers/circle-menu/#可视子动作)支持多选删除。修复窄窗中轮盘预览和滚动条反复抖动的问题。
+- [最近访问的场景](/v2/features/scenes/#recent-scenes)可从场景搜索框旁打开，并恢复该场景上次查看的设置页。[「使用新面板窗口（推荐）」开关](/v2/features/action-panel/usage/#启用新面板窗口)移到基础选项的首行。
+- [窗口界面控制(FlaUI)](/v2/xaction/modules/flauiautomation/#win32)使用 Win32 定位后，可通过 UI Automation 尝试设置焦点和鼠标点击等操作。修复同时首次执行多个「运行Python代码」步骤时可能崩溃，以及多行输入框的文本工具回填、取色或选点失败后还原窗口的问题。
+- 降低快速截图选框、屏幕取色和选点、录屏键鼠提示以及鼠标手势轨迹和文字提示的绘制开销。
+- 回退前需留意安全马赛克偏好和最近访问记录。跨设备运行动作时，请核对 Win32 补充操作的最低版本，详见[升级与回退](/v2/migration/upgrade-and-rollback/#changes-2376)。
 
 ### 2.3.75 · 快速粘贴留窗、图文拖放与轮盘翻页 {/* #2375 */}
 

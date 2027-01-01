@@ -16,6 +16,7 @@ V2 安装包从 [https://getquicker.net/V2](https://getquicker.net/V2) 下载。
 | [安装 Quicker V2](./windows.md) | 系统要求、下载、首次启动；两代不能同时安装 |
 | [Quicker 安装器与修复工具](./installer.md) | 一键安装 Quicker 及依赖组件、选择历史版本和维护修复 |
 | [更新 Quicker V2](./update.md) | 应用内检查更新、安装流程、校验和安装日志 |
+| [Quicker 安装失败怎么排查](./troubleshooting.md) | 安装向导提前结束、收集 MSI 日志和反馈错误 |
 | [卸载 Quicker V2](./uninstall.md) | 从 Windows 卸载、保留数据重装及清理本机数据 |
 | [数据目录与迁移](./data-location.md) | 本机数据与截图历史的位置、迁移到其他磁盘及迁回 |
 | [运行平台与兼容性](/v2/what's-new/platform-and-compatibility.md) | .NET 10、x64 / ARM64、脚本和组件架构 |
